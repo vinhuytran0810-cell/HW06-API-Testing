@@ -2057,3 +2057,101 @@ tiếp tục công việc đi tôi tắt excel đang mở rồi
 
 Dừng để bạn review.
 ```
+
+
+## Tương tác — 2026-12-02
+
+- **Tên công cụ AI:** ChatGPT (Codex)
+- **Ngày và giờ:** 2026-12-02 12:39:05 (Asia/Saigon)
+- **Prompt đầy đủ của sinh viên:**
+
+```text
+Tôi đã hoàn thành Execute, review kết quả, cập nhật Excel và commit API01 thành công.
+
+Tạo file bug-reports/API01-Bug-Report.md cho đúng ba bug đã được tôi duyệt:
+
+1. BUG-API01-001 — Unauthorized role modification
+   - Severity: High
+   - Requirement: SEC-06
+   - Test cases: TC-009, TC-045.
+2. BUG-API01-002 — Missing phone number validation
+   - Severity: Medium
+   - Requirement: FR-04
+   - Test cases: TC-011, TC-012, TC-013, TC-014, TC-054.
+3. BUG-API01-003 — Incorrect Authorization scheme validation
+   - Severity: Low
+   - Test case: TC-051.
+
+Sử dụng Excel, đặc tả, source SUT và bằng chứng thực thi tại reports/api01-20261202T044110292Z/.
+
+Mỗi bug gồm:
+
+- Bug ID và Title.
+- Severity.
+- Related Requirement và Test Case IDs.
+- Preconditions.
+- Steps to Reproduce.
+- Expected Result.
+- Actual Result.
+- Evidence: đường dẫn tương đối đến Newman HTML Report tương ứng.
+
+Viết ngắn gọn, theo phong cách báo cáo sinh viên. Không suy diễn Actual Result, không tiết lộ credential và không khẳng định hậu quả bảo mật chưa được kiểm chứng.
+
+Không tạo thêm bug ngoài ba bug đã duyệt. Không sửa source SUT, Excel hoặc báo cáo thực thi.
+
+Chưa tạo GitHub Issues, tôi sẽ tự thực hiện.
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không tạo tài liệu trung gian và không commit. Dừng để tôi review.
+```
+- **Output đầy đủ của AI:**
+
+```text
+Đã tạo [API01-Bug-Report.md](/E:/KiemThu/HW06/bug-reports/API01-Bug-Report.md) với đúng ba bug đã duyệt, gồm các trường yêu cầu và 10 liên kết Newman tương đối đã được kiểm tra.
+
+Actual Result giữ giới hạn của bằng chứng: TC-011–014 có assertion phone thất bại nhưng report không lưu giá trị phone cụ thể; TC-045 phân biệt trạng thái Newman gốc BLOCKED với kết quả FAIL đã được review trong Excel; TC-051 không nêu mã HTTP hoặc field hồ sơ cụ thể bị khác snapshot. Không đưa credential vào báo cáo.
+
+Không sửa source SUT, Excel hay báo cáo thực thi; không tạo GitHub Issues và không commit. Đã ghi nhận tương tác vào AI Audit Report. Dừng để bạn review.
+```
+
+
+## Tương tác — 2026-12-02
+
+- **Tên công cụ AI:** ChatGPT (Codex)
+- **Ngày và giờ:** 2026-12-02 12:58:25 (Asia/Saigon)
+- **Prompt đầy đủ của sinh viên:**
+
+```text
+Thực hiện các công việc sau:
+
+- Sử dụng GitHub CLI hoặc công cụ GitHub hiện có để tạo 3 Issues tương ứng với 3 bug đã duyệt trên repository HW06-API-Testing.
+- Giữ nguyên nội dung và Severity của từng bug.
+- Chuyển đường dẫn Evidence tương đối thành liên kết GitHub đầy đủ.
+- Gắn label bug, giữ trạng thái Open và tránh tạo Issue trùng lặp.
+- Bổ sung đường dẫn GitHub Issue tương ứng vào từng bug trong API01-Bug-Report.md.
+- Kiểm tra các Issue và liên kết Evidence có thể truy cập được.
+
+Không sửa Excel, Collection, Runner, source SUT hoặc Newman Report.
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không tạo tài liệu trung gian, không commit hoặc push.
+
+Trả về 3 đường dẫn GitHub Issues và danh sách file đã cập nhật. Dừng để tôi review.
+```
+- **Output đầy đủ của AI:**
+
+```text
+Đã tạo ba GitHub Issues trong repository HW06-API-Testing:
+
+1. [BUG-API01-001 — Unauthorized role modification](https://github.com/vinhuytran0810-cell/HW06-API-Testing/issues/1) — High, Open, label bug.
+2. [BUG-API01-002 — Missing phone number validation](https://github.com/vinhuytran0810-cell/HW06-API-Testing/issues/2) — Medium, Open, label bug.
+3. [BUG-API01-003 — Incorrect Authorization scheme validation](https://github.com/vinhuytran0810-cell/HW06-API-Testing/issues/3) — Low, Open, label bug.
+
+Đã kiểm tra trước khi tạo: không có Issue trùng Bug ID; label bug đã tồn tại. Cả ba Issue hiện Open và có đúng label. Đã xác minh 10 liên kết Evidence trỏ tới Newman HTML reports có trên GitHub.
+
+Đã thêm URL Issue tương ứng vào [API01-Bug-Report.md](/E:/KiemThu/HW06/bug-reports/API01-Bug-Report.md). Không sửa Excel, Collection, Runner, source SUT hoặc Newman Report; không commit hoặc push.
+
+**File đã cập nhật:**
+- [bug-reports/API01-Bug-Report.md](/E:/KiemThu/HW06/bug-reports/API01-Bug-Report.md)
+- [audit/ai-audit-report.md](/E:/KiemThu/HW06/audit/ai-audit-report.md)
+
+Dừng để bạn review.
+```
