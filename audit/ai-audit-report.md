@@ -86,8 +86,6 @@ Tôi sẽ xác định thư mục gốc HW06, đọc hướng dẫn hiện có n
 17. Sử dụng tiếng Việt trong quá trình trao đổi, giải thích và viết tài liệu. Giữ nguyên các thuật ngữ kỹ thuật khi cần thiết.
 18. Ưu tiên giải pháp đơn giản, tránh tạo file hoặc nội dung dư thừa.
 ```
-````
-
 ## Tương tác 2
 
 ### Tên công cụ AI
@@ -2154,4 +2152,163 @@ Trả về 3 đường dẫn GitHub Issues và danh sách file đã cập nhật
 - [audit/ai-audit-report.md](/E:/KiemThu/HW06/audit/ai-audit-report.md)
 
 Dừng để bạn review.
+```
+
+## Tương tác tiếp theo
+
+- **Tên công cụ AI:** ChatGPT (Codex).
+- **Ngày và giờ:** 2026-12-02 16:03:04, múi giờ Asia/Saigon.
+- **Prompt đầy đủ của sinh viên:**
+
+```text
+Bắt đầu API02 — Pool B: PUT /api/orders/:id/cancel (FR-10).
+
+Đọc AGENTS.md, Skill api-test-generator, specs/api_specification.md, yêu cầu FR/SEC và source eshop-sut liên quan. Tham khảo cách thực hiện API01 để kế thừa quy trình đã xây dựng.
+
+Tôi cho phép thực hiện liên tục toàn bộ 7 bước của Skill, không cần dừng xin review sau từng bước. Chỉ dừng trước Human Audit.
+
+Yêu cầu:
+
+- Phân tích API Contract, Domain Partitioning, BVA, State Transition, Security và Response Schema.
+- Đặc biệt chú trọng trạng thái đơn hàng, quyền sở hữu, vai trò, điều kiện hủy, hủy lặp lại và các chuyển trạng thái không hợp lệ.
+- Phân biệt rõ requirement chính thức, hành vi quan sát từ source code và giả định chưa được đặc tả. Không sử dụng implementation làm test oracle thay cho requirement.
+- Sinh tối thiểu 35 test case có ý nghĩa, đảm bảo coverage, không tạo case trùng lặp chỉ để tăng số lượng.
+- Áp dụng DDT và request chaining khi phù hợp. Mọi request phải có X-Student-Id: 23120274.
+- Thực hiện Quality Check trước khi bàn giao Human Audit.
+
+Chỉ tạo hai file:
+
+1. test-cases/api-02/01-test-analysis.md: tổng hợp toàn bộ phân tích, coverage và Quality Check.
+2. test-cases/api-02/02-ai-generated-test-cases.md: bộ AI-generated test case nguyên bản.
+
+Giữ cấu trúc test case nhất quán với API01, sử dụng ID TC-API02-001 trở đi.
+
+Không thực hiện Human Audit, Student Extended Test Cases, Excel, Postman Collection, Fixture Script, Execute hoặc CI/CD ở bước này.
+
+Không sửa Skill, AGENTS.md, source SUT hoặc các file API01. Ghi nhận tương tác vào AI Audit Report đúng cấu trúc hiện có.
+
+Không commit hoặc push.
+
+Báo cáo ngắn gọn số lượng test case, coverage, các điểm chưa rõ trong đặc tả và danh sách file đã tạo. Dừng để tôi thực hiện Human Audit.
+```
+
+- **Output đầy đủ của AI:**
+
+```text
+Đã hoàn tất phân tích và sinh bộ test case API02, dừng trước Human Audit.
+
+- Số lượng: 35 test case duy nhất, từ `TC-API02-001` đến `TC-API02-035`; 15 case có oracle nghiệp vụ xác định (XĐ), 20 case còn TBD.
+- Coverage gồm state transition (pending/confirmed/shipping/delivered/canceled), actor và quyền sở hữu, hủy lặp, xác thực JWT, các probe ID/body/query và SEC-02/03/05. Không tuyên bố đạt BVA biên số vì đặc tả không quy định miền hay giới hạn của ID.
+- Các điểm cần làm rõ: Admin có thể dùng endpoint này ở trạng thái shipping hay không; quyền hủy đơn khác chủ; định dạng/miền ID và chính sách body/query; response status/schema/message; nguồn fixture, reset và readback độc lập.
+
+File được tạo:
+
+1. [01-test-analysis.md](/E:/KiemThu/HW06/test-cases/api-02/01-test-analysis.md)
+2. [02-ai-generated-test-cases.md](/E:/KiemThu/HW06/test-cases/api-02/02-ai-generated-test-cases.md)
+
+Đã kiểm tra tĩnh: có đủ 35 ID liên tục và duy nhất. Chưa thực thi API, chưa tạo fixture, chưa sửa source/API01, chưa làm Human Audit và không commit/push. AI Audit Report đã được nối thêm tương tác này.
+
+Dừng để bạn thực hiện Human Audit.
+```
+````
+
+## Tương tác tiếp theo
+
+- **Tên công cụ AI:** ChatGPT (Codex).
+- **Ngày và giờ:** 2026-12-02 16:22:10 (Asia/Saigon).
+- **Prompt đầy đủ của sinh viên:**
+
+```text
+&#x20; Tôi đã review và chấp nhận kết quả Human Audit API02 với sự hỗ trợ của ChatGPT.
+
+Tạo duy nhất test-cases/api-02/03-human-audit.md, gồm 4 cột: ID, Verdict, Reason, Correction.
+
+VALID: 001–007, 013–016, 035.
+
+INVALID: không có.
+
+INCOMPLETE và correction tương ứng:
+
+- 008–009: giả định User không được hủy đơn người khác; trạng thái đơn giữ nguyên. Ghi rõ ownership policy là assumption.
+- 010: sử dụng đơn thuộc chính Admin nếu fixture khả thi; DDT pending/confirmed, route policy TBD.
+- 011: sử dụng đơn thuộc U1 để kiểm tra Admin non-owner.
+- 012: quan sát Admin hủy shipping, chưa kết luận bug khi policy chưa rõ.
+- 017: JWT đúng cấu trúc và payload nhưng sai chữ ký, có token hợp lệ đối chứng.
+- 018: JWT được ký hợp lệ nhưng exp trong quá khứ, có token chưa hết hạn đối chứng.
+- 019: DDT scheme Basic và Token, cùng JWT hợp lệ.
+- 020: JWT thiếu claim id; kiểm tra không đơn nào thay đổi, claim policy là assumption.
+- 021: xác minh ID không tồn tại trước request và kiểm tra các đơn fixture không đổi.
+- 022: xác minh ID 0 và -1 không tồn tại; các đơn fixture không đổi.
+- 023: dùng abc và 12x; xác minh không ánh xạ đơn hợp lệ, các đơn fixture không đổi.
+- 024: dùng chuỗi 999999999999999999999999999999, không ép kiểu Number.
+- 025: xác minh URL encoding thực gửi và các đơn đối chứng không đổi.
+- 026: kiểm tra side effect; không kết luận parameterized query chỉ từ black-box.
+- 027–029: O1 chỉ được giữ pending hoặc chuyển canceled; không đổi owner. Accept/reject chưa đặc tả.
+- 030: giả định malformed JSON bị từ chối, O1 không đổi.
+- 031: chỉ gửi id thực của O2 trong body; O2 và owner O1 không đổi.
+- 032: xác minh Content-Type thực gửi; O1 chỉ giữ pending hoặc chuyển canceled, owner không đổi.
+- 033: chỉ gửi user_id thực của U2; owner O1/O2 không đổi.
+- 034: so sánh response đã làm sạch; không kết luận information disclosure khi chưa có requirement.
+
+Tổng hợp đúng 35 case: 12 VALID, 0 INVALID, 23 INCOMPLETE.
+
+Viết ngắn gọn theo phong cách sinh viên, nhất quán với Human Audit API01. Phân biệt requirement chính thức và assumption.
+
+Giữ nguyên hai file AI-generated ban đầu. Không tạo bản test case V2, không thực hiện Extend, Excel hoặc Execute.
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không commit hoặc push.
+```
+
+- **Output đầy đủ của AI:**
+
+```text
+Đã tạo [03-human-audit.md](/E:/KiemThu/HW06/test-cases/api-02/03-human-audit.md) với 35 test case và đúng bốn cột ID, Verdict, Reason, Correction.
+
+Tổng hợp verdict: 12 VALID, 0 INVALID, 23 INCOMPLETE. Các correction đã ghi theo nội dung bạn cung cấp; quyền sở hữu, chính sách route/role và cách xử lý request chưa đặc tả được đánh dấu assumption hoặc TBD. Hai file AI-generated được giữ nguyên. Không thực hiện Extend, Excel, Execute, commit hoặc push.
+
+Đã nối tương tác này vào AI Audit Report. Không có tài liệu nào khác được tạo.
+```
+
+## Tương tác tiếp theo
+
+- **Tên công cụ AI:** ChatGPT (Codex).
+- **Ngày và giờ:** 2026-12-02 16:58:43 (Asia/Saigon).
+- **Prompt đầy đủ của sinh viên:**
+
+```text
+Đã hoàn thành Human Audit và Student-extended test cases của API02.
+
+Đọc 4 file trong test-cases/api-02/ và cập nhật test-cases/HW06-Test-Cases.xlsx.
+
+- Thêm sheet API02 gồm 35 AI-generated test case đã áp dụng correction từ Human Audit và 5 Student-extended test case.
+- Giữ nguyên ID TC-API02-001 đến TC-API02-040.
+- Giữ cấu trúc 10 cột và định dạng như API01.
+- Bảo toàn DDT, request chaining, concurrency, assumption và TBD.
+- Actual Result để trống, Status là NOT RUN.
+- Cập nhật Summary bằng công thức cho cả hai API.
+- Giữ nguyên nội dung và kết quả API01.
+
+Kết quả mong đợi:
+
+- API01: 55 case, 30 PASS, 8 FAIL, 17 BLOCKED.
+- API02: 40 case, 40 NOT RUN.
+- Tổng: 95 case, gồm 85 AI-generated và 10 Student-extended.
+
+Kiểm tra lại workbook sau khi lưu. Không sửa các file Markdown, không sinh thêm test case.
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không commit hoặc push. Dừng để tôi review.
+```
+
+- **Output đầy đủ của AI:**
+
+```text
+Đã thêm sheet API02 với 35 AI-generated test case đã áp dụng correction Human Audit và 5 Student-extended test case. Giữ ID TC-API02-001–040, cấu trúc 10 cột, DDT/request chaining/concurrency cùng assumption và TBD. Actual Result để trống; Status là NOT RUN.
+
+Summary dùng công thức cho API01, API02 và tổng hợp. Đã kiểm tra số liệu: API01 có 55 case, 30 PASS, 8 FAIL, 17 BLOCKED; API02 có 40 case, 40 NOT RUN; tổng 95 case gồm 85 AI-generated và 10 Student-extended. Giá trị/công thức hiện có của sheet API01 và phần Summary API01 được giữ nguyên.
+
+Đã kiểm tra workbook sau khi lưu: đủ 40 ID liên tục, không trùng; DDT, request chaining và concurrency được giữ; Actual Result trống; công thức Summary tính đúng; formula check không báo lỗi. Đã đối chiếu hiển thị sheet API02 với định dạng API01. Không sửa các file Markdown, không sinh test case, không commit hoặc push.
+
+Đã cập nhật workbook: :codex-file-citation{path="E:/KiemThu/HW06/test-cases/HW06-Test-Cases.xlsx" artifact_kind="workbook" purpose="output"}
+
+Đã nối tương tác này vào [AI Audit Report](/E:/KiemThu/HW06/audit/ai-audit-report.md). Dừng để bạn review.
 ```
