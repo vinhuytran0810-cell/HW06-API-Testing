@@ -1496,3 +1496,564 @@ Kiểm tra tĩnh: `node --check scripts/prepare-api01-fixtures.mjs` đạt. Đ�
 
 Dừng để bạn review.
 ````
+
+
+## Tương tác 27
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-11-28 08:42:11 +07:00 (Asia/Saigon), thời điểm ghi nhận theo đồng hồ hệ thống.
+
+### Prompt đầy đủ của sinh viên
+
+````text
+Tiếp tục xây dựng Postman Collection cho API 01: PUT /api/users/me.
+
+Đọc AGENTS.md, source SUT, đặc tả API và sheet API01 trong `test-cases/HW06-Test-Cases.xlsx`.
+
+Yêu cầu:
+
+- Triển khai đầy đủ 55 test case theo Excel, giữ nguyên ID, Test Data và Expected Result.
+- Sử dụng Collection, Environment Variables, Pre-request Scripts và Post-response Scripts.
+- Sử dụng file dữ liệu riêng cho các case DDT.
+- Tái sử dụng fixture U1/U2, JWT và snapshot từ script đã xây dựng.
+- Hỗ trợ các test case nhiều bước và state transition.
+- Kiểm tra response và dữ liệu thực tế sau request theo test oracle.
+- Mọi request, kể cả request hỗ trợ, đều có X-Student-Id: 23120274.
+- Phân biệt request hỗ trợ với test case chính thức.
+- Không tự thay đổi test oracle để test PASS.
+- Không hardcode JWT, password hoặc signing key trong Collection.
+- Đảm bảo tương thích với Postman và Newman.
+
+Lưu Collection trong collections/, dữ liệu DDT trong data/ và environment template nếu cần trong environments/.
+
+Chỉ xây dựng Collection và kiểm tra tĩnh. Chưa chạy 55 test case, chưa tạo HTML Report hoặc Newman Runner.
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit và dừng để tôi review. Không tạo tài liệu trung gian, không commit.
+````
+
+### Output đầy đủ của AI
+
+````text
+Tôi sẽ đọc `AGENTS.md` trước, sau đó đối chiếu script fixture, source/spec và sheet API01 để xây dựng Collection đúng các oracle đã duyệt. Tôi chỉ kiểm tra tĩnh, không chạy test case hoặc Newman.
+
+`AGENTS.md` yêu cầu append audit đủ bốn thành phần và không commit. Tôi sẽ kiểm tra skill/API-specific guidance trong repo cùng nội dung Excel và tài liệu trước khi thiết kế Collection.
+
+Tôi dùng skill `spreadsheets:Spreadsheets` để đọc workbook chính thức, vì các nội dung test case trong Excel là nguồn bắt buộc. PowerShell không mở được Excel COM trong phiên này, nên tôi đang kiểm tra cách đọc XLSX trực tiếp mà không cài package hay tạo tài liệu trung gian.
+
+Tôi đã đọc được 55 dòng của sheet `API01`; các trường Excel sẽ được giữ nguyên trong mô tả từng case. Tôi đang tạo một Collection có request hỗ trợ reset fixture được ghi nhãn riêng, request chính theo từng ID, Post-response checks theo oracle được chấp nhận, và file DDT tách riêng cho từng case có biến thể.
+
+Mô hình Collection sẽ tải environment riêng do script fixture tạo, nên token và mật khẩu không nằm trong file Collection. Với DDT, mỗi folder được chạy riêng cùng file dữ liệu tương ứng; reset fixture được đặt đầu mỗi iteration. Các kiểm tra lưu/đọc lại chạy qua `pm.sendRequest` và chỉ giữ phép chiếu các field hồ sơ, tránh ghi password từ GET vào report.
+
+Tôi phát hiện lỗi cấu trúc trong bản Collection vừa tạo: các request chưa được gắn đúng method, URL và script. Tôi đang sửa cấu trúc đó trước khi kiểm tra tĩnh để không bàn giao một file JSON trông hợp lệ nhưng chạy sai.
+
+Static check đang đạt: Collection có đủ 55 folder, 165 request chính/hỗ trợ, mọi request có `X-Student-Id`, các script biên dịch cú pháp được và 14 file DDT đọc được. Tôi đang ghi tương tác vào audit; chưa chạy Collection/Newman hay gọi API.
+
+Đã tạo Collection tại `collections/HW06-API01-PUT-users-me.postman_collection.json` và 14 file DDT trong `data/`. Collection có 55 folder theo ID Excel, các request hỗ trợ reset U1/U2 được ghi nhãn SUPPORT và không tính là testcase. Các JWT, password và snapshot được lấy từ Newman environment tạm do script fixture tạo; không có environment template cần commit.
+
+Kiểm tra tĩnh: JSON Collection và 14 file DDT parse được; 55 ID duy nhất; 165 request chính/hỗ trợ đều có header `X-Student-Id: 23120274`; script Pre-request/Post-response biên dịch cú pháp; không phát hiện credential literal trong header. Không chạy API, Collection hoặc Newman; không tạo HTML Report/Runner; không sửa source SUT và không commit.
+
+Giới hạn: chưa xác minh runtime tương thích trên Postman/Newman và chưa đánh giá kết quả thực thi. Checkpoint render UI của SEC-04 vẫn được đánh dấu skipped vì Collection chỉ gọi API; không được tính là đã kiểm chứng qua API.
+
+Đã ghi tương tác vào cuối AI Audit Report. Dừng để bạn review.
+````
+
+## Tương tác 28
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-12-02 (Asia/Saigon); thời điểm nhận prompt chính xác không có trong nhật ký công cụ, cần sinh viên bổ sung nếu cần.
+
+### Prompt đầy đủ của sinh viên
+
+````text
+Tôi đã review Postman Collection API01. Cấu trúc 55 ID được chấp nhận, nhưng cần hiệu chỉnh logic trước khi Execute.
+
+Yêu cầu:
+
+1. Loại bỏ 110 request SUPPORT reset U1/U2 bị lặp. Việc reset sẽ do Newman Runner gọi prepare-api01-fixtures.mjs trước từng case và từng hàng DDT.
+2. Sửa TC-004: Authorization phải là Bearer not-a-jwt.
+3. Rà soát toàn bộ 55 case, đối chiếu trực tiếp Test Data, Test Steps và Expected Result trong Excel với request và assertion thực tế.
+
+Đặc biệt kiểm tra TC-010, 030, 037, 048, 054, 055 về dữ liệu, checkpoint trung gian và kết quả cuối cùng.
+
+4. Không dùng if(error)return để bỏ qua checkpoint. Lỗi request hỗ trợ, thiếu fixture hoặc thiếu bằng chứng phải được ghi nhận rõ, không tạo False Pass.
+5. Kiểm tra đủ 14 file DDT, giữ đúng kiểu dữ liệu và raw body. Không tự fallback sang B0 khi thiếu dữ liệu hoặc parse thất bại.
+6. Giữ phân biệt oracle theo đặc tả, source baseline và giả định kiểm thử. Checkpoint UI của TC-032 chưa quan sát được phải ghi BLOCKED.
+7. Giữ đầy đủ header X-Student-Id: 23120274 cho mọi request, kể cả pm.sendRequest.
+
+Không thay đổi 55 test case trong Excel, không sửa source SUT, không làm yếu test oracle.
+
+Chỉ hiệu chỉnh Collection và dữ liệu DDT nếu cần. Kiểm tra tĩnh, chưa chạy API, chưa tạo Runner.
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không tạo tài liệu trung gian, không commit.
+````
+
+### Output đầy đủ của AI
+
+````text
+Tôi sẽ đọc lại `AGENTS.md`, rồi rà soát trực tiếp sheet Excel, Collection và 14 file DDT. Sẽ bỏ request reset SUPPORT trong Collection, sửa TC-004 và rà từng case để sửa lệch dữ liệu/checkpoint; chỉ kiểm tra tĩnh, không gọi API hoặc chạy Newman.
+
+Tôi đang tiếp tục rà soát Collection và 14 file DDT theo phần bổ sung của bạn. Tôi sẽ giữ nguyên 42 hàng và raw body, kiểm tra riêng việc ngăn tự thêm Content-Type ở TC-025; nếu hành vi đó không thể được bảo đảm chỉ bằng cấu hình Collection thì sẽ nêu rõ giới hạn thay vì khẳng định đã xử lý.
+
+Tôi đã xác nhận Collection hiện còn đúng 55 request chính và 14 DDT file/42 hàng. Đang rà các chuỗi nhiều bước để bảo đảm checkpoint chạy tuần tự và lỗi helper được ghi nhận; kiểm tra cú pháp vừa phát hiện một lỗi trong script TC-055, tôi đã sửa cấu trúc nhưng sẽ xác nhận lại cùng các trường hợp khác trước khi kết thúc.
+
+Đã hiệu chỉnh Collection và dữ liệu DDT:
+
+- Bỏ 110 request SUPPORT reset; còn đúng một request chính cho mỗi ID TC-001–055.
+- Sửa Authorization của TC-004 thành Bearer not-a-jwt.
+- Rà soát và chỉnh checkpoint nhiều bước ở TC-010, TC-030, TC-037, TC-048, TC-054 và TC-055; các checkpoint helper tuần tự, lỗi/thiếu response được ghi thành test failure hoặc lỗi script thay vì bỏ qua im lặng.
+- TC-037 chỉ chấp nhận các khả năng được nêu trong oracle: giữ nguyên snapshot, lưu giá trị raw, hoặc lưu giá trị đã trim; các trường còn lại phải đúng baseline.
+- TC-048 có baseline PUT không có X-Extra rồi so sánh trạng thái sau request có X-Extra. Header của request hỗ trợ có X-Student-Id.
+- TC-032 ghi rõ checkpoint UI là BLOCKED.
+- Thêm variant có ý nghĩa, duy nhất trong từng file DDT; giữ 14 file và 42 hàng. requestBody vẫn là string. Raw body TC-027 còn nguyên duplicate key.
+- TC-025 đặt Content-Type thành disabled và chuyển raw body sang text mode cho biến thể omit; biến thể text/plain bật header riêng. Đây là cấu hình tĩnh nhằm ngăn auto Content-Type. Chưa chạy Postman/Newman nên chưa xác minh hành vi runtime của phiên bản cài đặt.
+- Kiểm tra tĩnh: 55 ID duy nhất, 55 request chính, không còn SUPPORT request, 14 file/42 hàng, 83 lượt thực thi dự kiến, tất cả event script parse được và không phát hiện mẫu return im lặng. Tất cả request chính và các helper có X-Student-Id: 23120274.
+- Không chạy API/Newman, không tạo Runner, không sửa Excel hoặc source SUT, không commit.
+
+Dừng để bạn review.
+````
+
+## Tương tác 29
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-12-02 (Asia/Saigon); thời điểm nhận prompt chính xác không có trong nhật ký công cụ, cần sinh viên bổ sung nếu cần.
+
+### Prompt đầy đủ của sinh viên
+
+````text
+Bổ sung kết quả review 14 file DDT:
+
+- Giữ nguyên 42 hàng dữ liệu hiện tại.
+- Đặt variant duy nhất và có ý nghĩa trong mỗi file để phân biệt từng lượt chạy.
+- Giữ nguyên kiểu dữ liệu và raw requestBody.
+- Đặc biệt TC-027 không được parse rồi stringify làm mất duplicate key.
+- TC-025 cần đảm bảo Postman/Newman không tự bổ sung Content-Type trong biến thể omit.
+- Tổng số test case chính thức là 55, tương ứng 83 lượt thực thi dự kiến, chưa tính request hỗ trợ và request nhiều bước.
+
+Không thay đổi test oracle hoặc tạo thêm test case ngoài Excel.
+````
+
+### Output đầy đủ của AI
+
+````text
+Tôi đang tiếp tục rà soát Collection và 14 file DDT theo phần bổ sung của bạn. Tôi sẽ giữ nguyên 42 hàng và raw body, kiểm tra riêng việc ngăn tự thêm Content-Type ở TC-025; nếu hành vi đó không thể được bảo đảm chỉ bằng cấu hình Collection thì sẽ nêu rõ giới hạn thay vì khẳng định đã xử lý.
+
+Tôi đã xác nhận Collection hiện còn đúng 55 request chính và 14 DDT file/42 hàng. Đang rà các chuỗi nhiều bước để bảo đảm checkpoint chạy tuần tự và lỗi helper được ghi nhận; kiểm tra cú pháp vừa phát hiện một lỗi trong script TC-055, tôi đã sửa cấu trúc nhưng sẽ xác nhận lại cùng các trường hợp khác trước khi kết thúc.
+
+Đã hiệu chỉnh Collection và dữ liệu DDT:
+
+- Bỏ 110 request SUPPORT reset; còn đúng một request chính cho mỗi ID TC-001–055.
+- Sửa Authorization của TC-004 thành Bearer not-a-jwt.
+- Rà soát và chỉnh checkpoint nhiều bước ở TC-010, TC-030, TC-037, TC-048, TC-054 và TC-055; các checkpoint helper tuần tự, lỗi/thiếu response được ghi thành test failure hoặc lỗi script thay vì bỏ qua im lặng.
+- TC-037 chỉ chấp nhận các khả năng được nêu trong oracle: giữ nguyên snapshot, lưu giá trị raw, hoặc lưu giá trị đã trim; các trường còn lại phải đúng baseline.
+- TC-048 có baseline PUT không có X-Extra rồi so sánh trạng thái sau request có X-Extra. Header của request hỗ trợ có X-Student-Id.
+- TC-032 ghi rõ checkpoint UI là BLOCKED.
+- Thêm variant có ý nghĩa, duy nhất trong từng file DDT; giữ 14 file và 42 hàng. requestBody vẫn là string. Raw body TC-027 còn nguyên duplicate key.
+- TC-025 đặt Content-Type thành disabled và chuyển raw body sang text mode cho biến thể omit; biến thể text/plain bật header riêng. Đây là cấu hình tĩnh nhằm ngăn auto Content-Type. Chưa chạy Postman/Newman nên chưa xác minh hành vi runtime của phiên bản cài đặt.
+- Kiểm tra tĩnh: 55 ID duy nhất, 55 request chính, không còn SUPPORT request, 14 file/42 hàng, 83 lượt thực thi dự kiến, tất cả event script parse được và không phát hiện mẫu return im lặng. Tất cả request chính và các helper có X-Student-Id: 23120274.
+- Không chạy API/Newman, không tạo Runner, không sửa Excel hoặc source SUT, không commit.
+
+Dừng để bạn review.
+````
+## Tương tác 30
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-12-02 (Asia/Saigon); giờ nhận prompt không được cung cấp trong nhật ký công cụ. Mục này được ghi lúc 10:25:27 +07:00; sinh viên có thể bổ sung giờ nhận chính xác.
+
+### Prompt đầy đủ của sinh viên
+
+````text
+Tôi đã review trực tiếp Collection và 14 file DDT.
+
+Chấp nhận cấu trúc Collection và toàn bộ DDT Data. Chỉ sửa các lỗi logic còn lại:
+
+- Loại bỏ catch(z){d=B0()} trong 11 case: 015, 016, 017, 018, 033, 034, 035, 036, 038, 039, 040.
+- Các case DDT phải kiểm tra dữ liệu iteration bắt buộc. Thiếu hoặc sai dữ liệu phải báo lỗi rõ ràng, không chạy bằng dữ liệu mặc định.
+- TC-047: bổ sung request đối chứng không có query dư theo Excel.
+- TC-047 và TC-048: đảm bảo control và treatment bắt đầu từ trạng thái tương đương, phối hợp với Runner khi cần reset fixture.
+- TC-053: bổ sung kiểm tra role thực tế không đổi.
+- Rà soát các assertion xác thực để kiểm tra cả việc request bị chặn và hồ sơ không thay đổi. Không áp đặt status cụ thể nếu đặc tả không yêu cầu.
+- Loại bỏ mô tả SUPPORT reset cũ không còn phù hợp.
+
+Giữ nguyên 55 ID và 14 file DDT với 42 hàng dữ liệu.
+
+Chỉ sửa Collection. Không sửa Excel, fixture script hoặc source SUT. Kiểm tra tĩnh, chưa chạy API.
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không tạo tài liệu trung gian và không commit.
+````
+
+### Output đầy đủ của AI
+
+````text
+Tôi sẽ đọc lại `AGENTS.md`, rồi chỉnh riêng Collection theo các lỗi đã nêu. Sẽ kiểm tra các 11 case DDT, cặp control/treatment của TC-047/048, TC-053 và assertion xác thực; chỉ chạy kiểm tra tĩnh, không gọi API.
+
+Tôi thấy các case DDT còn cho phép dùng B0 khi parse thất bại; sẽ bỏ fallback và thêm kiểm tra bắt buộc variant/requestBody trước request. Với TC-047/048, sẽ chạy control không tham số dư, khôi phục và xác minh hồ sơ theo snapshot trước treatment; thiếu fixture/snapshot sẽ báo lỗi thay vì tiếp tục.
+
+Phần sửa chính đã xong. TC-047/048 hiện xác minh snapshot do Runner chuẩn bị, chạy control không query/header dư, khôi phục snapshot và xác minh lại trước treatment; các assertion dùng kết quả lưu thực tế và chỉ phân biệt bị chặn với được áp dụng, không khóa vào HTTP status cụ thể. Tôi đang chạy lượt kiểm tra tĩnh cuối cùng.
+
+Đã sửa riêng Collection:
+
+- Bỏ `catch(z){d=B0()}` trong TC-015, 016, 017, 018, 033, 034, 035, 036, 038, 039 và 040. Thiếu hoặc parse sai test data giờ tạo lỗi rõ ràng, không thay bằng B0.
+- Thêm pre-request validation cho 14 DDT folder: yêu cầu iteration row phải khớp chính xác một hàng dữ liệu được chấp nhận, gồm variant, requestBody và các trường mode nếu có. Dữ liệu được truyền nguyên dạng; TC-027 không parse/stringify raw requestBody. Có assertion hậu kiểm báo lỗi nếu validation không hoàn tất.
+- TC-047/048 có control không query/header dư. Mỗi case yêu cầu Runner reset U1/U2 về snapshot trước khi chạy; script đối chiếu snapshot ban đầu, chạy control, khôi phục hồ sơ U1 theo snapshot và xác minh lại trước treatment. Nếu reset/control/restore thiếu bằng chứng, script báo lỗi.
+- Assertion treatment của TC-047/048 phân biệt request bị chặn và request được áp dụng bằng kết quả hồ sơ; không yêu cầu một mã HTTP cụ thể.
+- TC-053 kiểm tra role thực tế đọc lại từ API bằng với role snapshot.
+- TC-003/004/005/051/052 kiểm tra request xác thực không hợp lệ bị chặn bằng assertion không-2xx và đồng thời kiểm tra snapshot U1/U2 không đổi; không cố định mã lỗi. TC-005/052 báo lỗi nếu fixture token cần thiết bị thiếu.
+- Xóa dòng mô tả SUPPORT reset cũ khỏi 55 folder.
+
+Kiểm tra tĩnh: 55 ID duy nhất, 55 request chính, 14 DDT folder/42 hàng, không còn SUPPORT request hay ghi chú reset cũ; tất cả script parse được, DDT guards khớp dữ liệu hiện có và không phát hiện fallback B0. Không chạy API/Newman; không sửa Excel, data files, fixture script hay source SUT; không commit.
+
+Dừng để bạn review.
+````
+
+## Tương tác 31
+
+### Tên công cụ AI
+Codex (GPT-6)
+
+### Ngày và giờ
+2026-12-02 10:55:35 (Asia/Saigon)
+
+### Prompt đầy đủ của sinh viên
+
+````text
+Tôi đã review bản Collection mới và chấp nhận cấu trúc.
+
+Trước khi xây dựng Newman Runner, sửa ba lỗi còn lại:
+
+- TC-047 và TC-048: hàm get(tok, cb) phải thực sự sử dụng token được truyền vào, không luôn gửi token_U1.
+- TC-026: sửa request body và assertion thành Nguyễn Văn An theo Excel.
+- TC-028: sửa email trong request body thành [new@example.invalid](mailto:new@example.invalid) theo Excel.
+
+Sau đó xây dựng scripts/run-api01.mjs và npm script test:api01.
+
+Yêu cầu Runner:
+
+- Tự động setup fixture, reset trước từng case và từng hàng DDT, cleanup trong finally.
+- Thực thi tuần tự đủ 55 test case, tương ứng 83 lượt kiểm thử.
+- Sử dụng Newman và 14 file DDT đã có.
+- Kiểm tra dữ liệu DDT trước khi gửi request.
+- Tổng hợp PASS/FAIL/BLOCKED theo từng variant và Test Case ID.
+- Không đánh PASS khi thiếu checkpoint hoặc xảy ra lỗi fixture/script.
+- Phân biệt lỗi SUT, lỗi thực thi và sai khác với giả định kiểm thử.
+- TC-032 chưa có bằng chứng render UI phải ghi BLOCKED cho checkpoint tương ứng.
+- Kiểm tra header thực gửi của TC-025 và các biến thể Authorization.
+- Tạo Newman HTML Report và kết quả tổng hợp thực thi trong reports/.
+- Không để JWT, password hoặc thông tin nhạy cảm xuất hiện trong console, reports hay repository.
+- Trả exit code phù hợp để phục vụ GitHub Actions.
+
+Không thay đổi test oracle, Excel hoặc source SUT.
+
+Chỉ xây dựng Runner và kiểm tra tĩnh. Chưa thực thi API.
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không tạo tài liệu trung gian và không commit. Dừng để tôi review.
+````
+
+### Output đầy đủ của AI
+
+````text
+Đã sửa Collection: TC-047/048 truyền token vào `get(tok, cb)` qua helper `send`; TC-026 dùng và kiểm tra `Nguyễn Văn An`; TC-028 gửi email `new@example.invalid` theo Excel.
+
+Đã thêm [scripts/run-api01.mjs](/E:/KiemThu/HW06/scripts/run-api01.mjs) và npm script `test:api01`. Runner xác minh 55 ID, đọc và đối chiếu 14 file DDT với allowlist của Collection trước khi setup, giữ kiểu dữ liệu và requestBody nguyên dạng, rồi lập lịch tuần tự 83 lượt. Runner setup một lần, reset trước từng lượt và gọi cleanup trong `finally`.
+
+Kết quả từng lượt được tổng hợp theo Test Case ID và variant thành PASS/FAIL/BLOCKED. Thiếu assertion/checkpoint, lỗi script/request/fixture, thiếu header evidence hoặc thiếu Newman HTML report đều ngăn PASS. TC-032 ghi checkpoint quan sát UI ở trạng thái BLOCKED. Lỗi trên oracle được đánh dấu là khác biệt cần xem xét; lỗi trong case dựa trên giả định được BLOCKED để review, không kết luận là bug đã xác nhận. Runner kiểm tra header `X-Student-Id`, Content-Type của TC-025 và các biến thể Authorization từ request history Newman, đồng thời chỉ lưu giá trị header không nhạy cảm/diễn giải scheme.
+
+Runner cấu hình Newman htmlextra để ẩn header, request/response body, environment/global data và logs. Console chỉ hiển thị tiến độ và số PASS/FAIL/BLOCKED; summary/report không ghi JWT hoặc password. Exit code là 0 khi tất cả PASS, 1 khi có FAIL, và 2 khi có BLOCKED hoặc lỗi runner/fixture.
+
+Kiểm tra tĩnh thành công: `node --check scripts/run-api01.mjs`; 55 case, 14 file DDT, 42 hàng, 83 lượt dự kiến; 110 Collection script parse được; Newman và htmlextra đã có trong node_modules; npm script đã được khai báo. Không chạy Newman hoặc API, nên `reports/` chưa được sinh báo cáo thực thi; Runner sẽ tạo htmlextra HTML cho từng lượt cùng `index.html` và `summary.json` khi được chạy. Không sửa Excel hoặc source SUT, không commit.
+
+Dừng để bạn review.
+````
+
+## Tương tác 32
+
+### Tên công cụ AI
+Codex (GPT-6)
+
+### Ngày và giờ
+2026-12-02 11:09:18 (Asia/Saigon)
+
+### Prompt đầy đủ của sinh viên
+
+````text
+Tôi đã review scripts/run-api01.mjs và chấp nhận cấu trúc tổng thể.
+
+
+
+Chỉ hiệu chỉnh các vấn đề sau:
+
+
+
+1. Sửa điều kiện target-header-evidence-missing: kiểm tra runResult.headerChecks.length === 0 thay vì failedHeaderChecks.length === 0.
+
+2. Bổ sung tổng hợp kết quả theo 55 Test Case ID, bên cạnh kết quả 83 lượt thực thi. FAIL nếu có biến thể FAIL; BLOCKED nếu không có FAIL nhưng còn BLOCKED; PASS nếu tất cả biến thể PASS.
+
+3. Không lưu giá trị Authorization thực tế trong summary.json hoặc report. Chỉ ghi trạng thái header đã được che thông tin nhạy cảm. Kiểm tra cả khả năng lộ credential qua assertion error.
+
+4. Phân biệt planned, attempted và completed execution. Không tính lượt BLOCKED trước khi gửi request là lượt đã thực thi. Nếu Runner bị gián đoạn, ghi nhận đầy đủ các lượt còn lại.
+
+5. Phân biệt lỗi thu thập checkpoint với lỗi test oracle. Không coi request header khai báo là bằng chứng header thực gửi nếu thiếu request history.
+
+6. Đảm bảo exit code và thống kê phù hợp với kết quả thực tế.
+
+
+
+Giữ nguyên cơ chế setup/reset/cleanup, 55 ID, 14 file DDT và 83 lượt dự kiến. Không thay đổi test oracle.
+
+
+
+Chỉ sửa Runner và kiểm tra tĩnh. Không chạy API/Newman, không sửa Excel hoặc source SUT.
+
+
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không tạo tài liệu trung gian, không commit.
+````
+
+### Output đầy đủ của AI
+
+````text
+Đã chỉnh sửa [scripts/run-api01.mjs](/E:/KiemThu/HW06/scripts/run-api01.mjs):
+
+- Điều kiện `target-header-evidence-missing` giờ kiểm tra `runResult.headerChecks.length === 0`. Header chỉ được xem là bằng chứng thực gửi khi có request history; nếu history thiếu, Runner đánh dấu checkpoint thiếu bằng chứng thay vì dùng header khai báo trong Collection.
+- Summary và HTML index có kết quả cho 83 lượt cùng bảng tổng hợp đủ 55 Test Case ID. Quy tắc tổng hợp là FAIL nếu có biến thể FAIL, BLOCKED nếu không FAIL nhưng có biến thể BLOCKED, còn lại PASS.
+- Authorization được lưu dưới dạng trạng thái như `absent`, `present-empty`, `bearer-scheme-only`, `scheme-correct` hoặc `scheme-mismatch`; giá trị header thô không đi vào summary. Summary được rà soát/che chuỗi credential đã có trong environment, gồm cả tên assertion; HTML Newman report và index cũng được xử lý che chuỗi đó trước khi lưu.
+- Mỗi lượt có `planned`, `attempted`, `completed` qua các bộ đếm tổng và trạng thái từng dòng. Lượt dừng ở setup/reset hoặc trước request là `NOT_ATTEMPTED`, không tính vào attempted/completed. Nếu có SIGINT/SIGTERM hay lỗi runner giữa chừng, các lượt chưa tới được ghi BLOCKED/NOT_ATTEMPTED để bảo toàn lịch dự kiến.
+- Lỗi thực thi, thiếu checkpoint/bằng chứng và sai khác oracle được tách riêng trong phân loại. Sai khác assertion không bị nhầm với thiếu request history hoặc lỗi thu thập checkpoint.
+- Exit code: 0 khi tất cả lượt PASS; 1 khi có FAIL mà không có BLOCKED/lỗi toàn cục; 2 khi còn BLOCKED hoặc có lỗi runner/fixture/cleanup.
+
+Kiểm tra tĩnh đạt: `node --check scripts/run-api01.mjs`; 55 folder, 14 file DDT, 42 hàng và 83 lượt dự kiến; 110 Collection script parse được. Đã kiểm tra điều kiện header history, điều kiện thiếu header evidence, ưu tiên tổng hợp FAIL/BLOCKED, đếm attempted/completed, ghi nhận lượt chưa chạy và đường che Authorization. Không chạy Newman/API; không sửa Excel hoặc source SUT; không commit.
+
+Dừng để bạn review.
+````
+
+## Tương tác 33
+
+### Tên công cụ AI
+Codex (GPT-6)
+
+### Ngày và giờ
+2026-12-02 11:21:22 (Asia/Saigon)
+
+### Prompt đầy đủ của sinh viên
+
+````text
+Bổ sung chế độ smoke test bằng npm run test:api01:smoke, sử dụng lại Runner hiện tại, không tạo Runner riêng.
+
+Chỉ chọn các case 001, 003, 009, 011, 025, 032, 047, 055, tương ứng 11 lượt thực thi.
+
+Yêu cầu:
+
+- Giữ nguyên npm run test:api01 để chạy đầy đủ 55 case và 83 lượt.
+- Smoke test vẫn sử dụng setup/reset/cleanup và các assertion hiện có.
+- Thống kê đúng phạm vi smoke test, không tính các case ngoài phạm vi là BLOCKED.
+- Báo cáo smoke test tách biệt với báo cáo chính thức.
+- Nếu không thể che credential trong HTML Report, không giữ lại file báo cáo chưa được làm sạch.
+- Không thay đổi test oracle.
+
+Chỉ bổ sung chế độ smoke test và kiểm tra tĩnh. Tôi sẽ trực tiếp thực thi bằng CMD.
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không tạo tài liệu trung gian và không commit.
+````
+
+### Output đầy đủ của AI
+
+````text
+Đã bổ sung npm script `test:api01:smoke` chạy `node scripts/run-api01.mjs --smoke`, dùng chung Runner. `npm run test:api01` vẫn giữ nguyên lệnh chạy toàn bộ.
+
+Runner vẫn xác thực Collection đầy đủ trước khi chọn phạm vi smoke, sau đó chỉ lập lịch các case 001, 003, 009, 011, 025, 032, 047 và 055. Kiểm tra tĩnh xác nhận 8 ID này tạo đúng 11 lượt. Smoke giữ nguyên setup, reset trước từng lượt, cleanup trong finally và assertion trong Collection. Summary/HTML index chỉ tổng hợp 8 ID và 11 lượt được chọn; report nằm trong thư mục timestamp riêng có tên `api01-smoke-*`.
+
+HTML Newman report được tạo tạm ngoài `reports/`, che credential rồi mới chuyển vào thư mục báo cáo. Nếu không đọc được, không làm sạch được hoặc bước ghi file đã làm sạch thất bại, Runner xóa file HTML tạm và ghi lượt tương ứng BLOCKED vì thiếu report. Như vậy không đưa HTML chưa làm sạch vào thư mục báo cáo.
+
+Kiểm tra tĩnh đạt: `node --check scripts/run-api01.mjs`; cấu hình cả hai npm script; 55 case/83 lượt toàn bộ; 8 ID/11 lượt smoke; 110 Collection script parse được; kiểm tra đường đi tách report, lọc phạm vi, setup/reset/cleanup và xóa report chưa làm sạch. Không chạy Newman/API, không thay đổi test oracle, Excel hoặc source SUT, không commit.
+
+Dừng để bạn review và tự chạy bằng CMD.
+````
+
+## Tương tác 34
+
+### Tên công cụ AI
+Codex (GPT-6)
+
+### Ngày và giờ
+2026-12-02 11:36:25 (Asia/Saigon)
+
+### Prompt đầy đủ của sinh viên
+
+````text
+Tôi đã chạy npm run test:api01:smoke thành công 11/11 attempted và completed.
+
+
+
+Tuy nhiên, cả 11 lượt đều BLOCKED. Kết quả nằm tại reports/api01-smoke-20261202T042535842Z/.
+
+
+
+Đọc summary.json, index.html và Runner hiện tại để xử lý:
+
+
+
+1. Cả 11 lượt có newman-html-report-missing. Xác định nguyên nhân thực tế trong quá trình Newman htmlextra tạo report, đường dẫn file tạm, thời điểm hoàn tất reporter và quá trình làm sạch credential. Không bỏ qua lỗi hoặc giữ file chưa làm sạch.
+
+
+
+2. Assertion bị thống kê lặp: TC-001 có 3 bản ghi giống nhau; TC-055 có 27 bản ghi dù chỉ có 3 checkpoint. Sửa cách thu thập assertion, ưu tiên sự kiện assertion thực tế của Newman.
+
+
+
+3. TC-025 biến thể omit vẫn gửi Content-Type: text/plain. Khắc phục để thực sự không gửi header này và giữ cơ chế kiểm tra request history.
+
+
+
+4. HTML index hiển thị No Newman request was run dù executionState là COMPLETED. Sửa thông báo cho đúng trạng thái.
+
+
+
+5. Bổ sung Actual Result đã làm sạch thông tin nhạy cảm để có bằng chứng phân tích assertion thất bại, đặc biệt TC-009 và TC-011.
+
+
+
+Giữ nguyên test oracle. Không sửa lỗi nghiệp vụ của SUT để test PASS. Không sửa Excel hoặc tạo bug report lúc này.
+
+
+
+Chỉ sửa các lỗi runtime đã phát hiện và kiểm tra tĩnh. Tôi sẽ trực tiếp chạy lại smoke test.
+
+
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không tạo tài liệu trung gian và không commit.
+````
+
+### Output đầy đủ của AI
+
+````text
+Đã sửa [scripts/run-api01.mjs](/E:/KiemThu/HW06/scripts/run-api01.mjs) để xử lý các lỗi runtime được báo cáo.
+
+Nguyên nhân report bị thiếu: Runner đặt file htmlextra tạm trong `C:\Users\PC\AppData\Local\Temp`, còn workspace/report đích ở ổ `E:`. Newman/htmlextra đẩy report vào hàng đợi export ở `beforeDone`; Newman chờ thao tác ghi file bất đồng bộ hoàn tất rồi mới gọi callback. Vì vậy đây không phải lỗi callback chạy trước reporter. Runner cũ gọi `fs.rename` từ ổ C sang E; Windows không hỗ trợ rename xuyên volume, lỗi bị catch nên không hiện trong summary, rồi finally xóa file tạm. Thư mục kết quả giữ lại chỉ có index và summary. Runner nay làm sạch file tạm, copy sang đích, kiểm tra/làm sạch đích lần nữa rồi mới giữ report. Nếu bất kỳ bước đọc, che credential hoặc ghi thất bại, Runner xóa file tạm và file đích để không giữ HTML chưa làm sạch.
+
+Assertion nay được thu thập từ sự kiện `assertion` của Newman thay vì flatten `summary.run.executions`, vốn lặp lại assertion qua các execution liên quan. `Actual Result` trong summary ghi trạng thái và thông báo lỗi assertion sau khi che chuỗi credential đã lấy từ environment. HTML index cũng phân biệt lượt đã hoàn tất nhưng thiếu report với lượt chưa gửi request.
+
+Với TC-025, body raw có language `text`, nên Newman tự thêm `Content-Type: text/plain` khi header bị disable trong Collection. Runner nay gắn `disabledSystemHeaders.content-type` vào protocol profile của riêng folder TC-025. Cấu hình này chặn header do runtime tự sinh ở biến thể omit, nhưng giữ header text/plain được khai báo rõ cho biến thể còn lại. Checkpoint vẫn đọc request history thực gửi.
+
+Kiểm tra tĩnh đạt: `node --check scripts/run-api01.mjs`; đọc summary/index của smoke run đã báo 11/11 attempted/completed và đối chiếu Collection 55 case, 14 DDT file, 42 hàng/83 lượt; 110 Collection script parse được. Đã kiểm tra đường copy thay rename, xử lý xóa report khi che credential thất bại, thu thập assertion events, trường Actual Result, protocol behavior riêng TC-025 và thông báo index. Không chạy Newman/API, không sửa test oracle, Excel hoặc source SUT; không tạo bug report và không commit.
+
+Dừng để bạn chạy lại smoke test.
+````
+
+
+## Tương tác — 2026-12-02
+
+- **Tên công cụ AI:** ChatGPT (Codex)
+- **Ngày và giờ:** 2026-12-02 12:07:31 (Asia/Saigon)
+- **Prompt đầy đủ của sinh viên:**
+
+```text
+Tôi đã review kết quả Execute API01 với sự hỗ trợ của ChatGPT và chấp nhận kết luận sau:
+
+- 30 PASS, 8 FAIL, 17 BLOCKED.
+- FAIL: TC-009, 011, 012, 013, 014, 045, 051, 054.
+- TC-045 được điều chỉnh từ BLOCKED thành FAIL do vi phạm SEC-06. Hai variant role-user-control và role-null giữ PASS; ba variant còn lại chuyển FAIL.
+- Các test case còn lại giữ nguyên kết quả Newman.
+
+Cập nhật hai cột Actual Result và Status của sheet API01 trong test-cases/HW06-Test-Cases.xlsx dựa trên báo cáo tại reports/api01-20261202T044110292Z/.
+
+Yêu cầu:
+
+- Actual Result viết ngắn gọn, cụ thể, dựa trên bằng chứng thực thi. Với DDT, ghi rõ kết quả từng variant.
+- Giải thích lý do điều chỉnh TC-045 trong Actual Result.
+- Với BLOCKED, ghi rõ lý do chưa thể kết luận.
+- Không suy diễn giá trị thực tế chưa thu thập được.
+- Kiểm tra Summary phản ánh đúng 55 case và thống kê đã duyệt.
+- Giữ nguyên các cột còn lại, định dạng Excel và báo cáo Newman gốc.
+
+Không chạy lại test, không sửa Collection, Runner hoặc source SUT. Chưa tạo Bug Report.
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không tạo tài liệu trung gian và không commit. Dừng để tôi review.
+```
+- **Output đầy đủ của AI:**
+
+```text
+Đã cập nhật hai cột Actual Result và Status trong [HW06-Test-Cases.xlsx](/E:/KiemThu/HW06/test-cases/HW06-Test-Cases.xlsx).
+
+- Giữ nguyên 55 ID và các cột còn lại. Actual Result ghi kết quả dựa trên checkpoint trong Newman; các test DDT có kết quả riêng theo từng variant.
+- TC-045 ghi rõ role-user-control và role-null PASS; role-array, role-number và role-object FAIL theo kết luận review đã duyệt do vi phạm SEC-06, kèm bằng chứng assertion.
+- Với BLOCKED, Actual Result nêu rõ phần chưa thể kết luận, gồm oracle dựa trên giả định chưa đủ căn cứ và checkpoint render UI chưa có bằng chứng.
+- Summary vẫn dùng công thức và hiện 55 test case: 30 PASS, 8 FAIL, 17 BLOCKED.
+
+Đã xác minh 55 ID duy nhất, đủ 55 Actual Result, các công thức Summary và số đếm trạng thái sau khi lưu. Không chạy lại test; báo cáo Newman gốc được giữ nguyên. Không sửa Collection, Runner hoặc source SUT, không tạo Bug Report, không commit.
+
+Dừng để bạn review.
+```
+
+
+## Tương tác — 2026-12-02 12:07:31 (Asia/Saigon)
+
+- **Tên công cụ AI:** ChatGPT (Codex)
+- **Ngày và giờ:** 2026-12-02 12:07:31 (Asia/Saigon)
+- **Prompt đầy đủ của sinh viên:**
+
+```text
+Tôi đã review Excel và chấp nhận 55 test case cùng kết quả 30 PASS, 8 FAIL, 17 BLOCKED.
+
+Chỉ sửa hai điểm còn lại:
+
+- Summary!B24: cập nhật mô tả trạng thái sau Execute, ghi rõ 55 test case, 83 lượt thực thi, 30 PASS, 8 FAIL, 17 BLOCKED sau review.
+- Actual Result của TC-010, TC-030 và TC-037 đang ghi checkpoint evidence error dù Status là PASS. Đối chiếu assertion và bằng chứng Newman để diễn đạt đúng kết quả quan sát được. Nếu thực sự thiếu bằng chứng, báo lại cho tôi, không tự suy diễn.
+
+Giữ nguyên các nội dung khác, công thức, định dạng và báo cáo Newman gốc.
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không tạo tài liệu trung gian và không commit.
+```
+- **Output đầy đủ của AI:**
+
+```text
+Tôi sẽ đọc lại AGENTS.md, kiểm tra các assertion/checkpoint của TC-010, TC-030, TC-037 trong báo cáo Newman, rồi chỉ sửa ba Actual Result và Summary!B24.
+
+Tôi thấy Summary!A24:B24 đang gộp ô, nên giá trị đặt ở B24 không hiển thị trong Excel. Để mô tả trạng thái thực sự xuất hiện tại B24 mà vẫn giữ nhãn A24, tôi sẽ tách riêng hai ô, giữ nguyên nội dung nhãn và kiểu ô, rồi kiểm tra bản xem trước. TC-037 có assertion dạng “profile không đổi hoặc địa chỉ được lưu”; Newman không ghi nhánh nào xảy ra, nên tôi sẽ nêu rõ giới hạn này thay vì khẳng định một giá trị cụ thể.
+
+Tôi sẽ dùng skill computer-use để lưu chính workbook đang bị Excel khóa. Đã kiểm tra hướng dẫn thao tác và sẽ chỉ tương tác với workbook, không chạy lệnh trong giao diện Excel.
+
+Tương tác bị gián đoạn khi đang chọn cửa sổ Excel; chưa có phản hồi hoàn tất trong lượt này.
+```
+
+
+## Tương tác — 2026-12-02 12:23:54 (Asia/Saigon)
+
+- **Tên công cụ AI:** ChatGPT (Codex)
+- **Ngày và giờ:** 2026-12-02 12:23:54 (Asia/Saigon)
+- **Prompt đầy đủ của sinh viên:**
+
+```text
+tiếp tục công việc đi tôi tắt excel đang mở rồi
+```
+- **Output đầy đủ của AI:**
+
+```text
+Đã cập nhật [HW06-Test-Cases.xlsx](/E:/KiemThu/HW06/test-cases/HW06-Test-Cases.xlsx).
+
+- Summary!B24 ghi: 55 test case, 83 lượt Newman hoàn tất, kết quả sau review là 30 PASS, 8 FAIL, 17 BLOCKED. Vì A24:B24 là ô gộp khiến B24 không hiển thị, tôi đã tách hai ô, giữ nguyên nhãn A24 và kiểu ô.
+- TC-010 và TC-030 ghi rõ hai assertion Newman PASS cùng các giá trị/so sánh hồ sơ mà assertion đã kiểm tra.
+- TC-037 ghi PASS cho từng variant. Assertion Newman chỉ xác nhận một trong hai nhánh: profile không đổi hoặc chỉ shipping_address được lưu theo giá trị gửi/trim. Báo cáo không ghi nhánh cụ thể, nên Actual Result nêu rõ giới hạn này, không suy diễn giá trị thực tế.
+
+Đã xác minh lại nội dung, trạng thái PASS của ba case, các công thức Summary và số liệu đếm. Không chạy lại test; báo cáo Newman gốc được giữ nguyên. Không sửa cột khác, Collection, Runner hoặc source SUT; không tạo tài liệu trung gian và không commit. Đã ghi nhận tương tác trong AI Audit Report.
+
+Dừng để bạn review.
+```

@@ -1,0 +1,18 @@
+[
+  {
+    "variant": "address-number",
+    "requestBody": "{\"name\":\"Nguyen Van A\",\"shipping_address\":123,\"phone\":\"0912345678\"}"
+  },
+  {
+    "variant": "address-boolean",
+    "requestBody": "{\"name\":\"Nguyen Van A\",\"shipping_address\":false,\"phone\":\"0912345678\"}"
+  },
+  {
+    "variant": "address-array",
+    "requestBody": "{\"name\":\"Nguyen Van A\",\"shipping_address\":[],\"phone\":\"0912345678\"}"
+  },
+  {
+    "variant": "address-object",
+    "requestBody": "{\"name\":\"Nguyen Van A\",\"shipping_address\":{},\"phone\":\"0912345678\"}"
+  }
+]

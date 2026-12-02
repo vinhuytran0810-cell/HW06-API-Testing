@@ -1,0 +1,10 @@
+[
+  {
+    "variant": "address-empty",
+    "requestBody": "{\"name\":\"Nguyen Van A\",\"shipping_address\":\"\",\"phone\":\"0912345678\"}"
+  },
+  {
+    "variant": "address-whitespace",
+    "requestBody": "{\"name\":\"Nguyen Van A\",\"shipping_address\":\"   \",\"phone\":\"0912345678\"}"
+  }
+]

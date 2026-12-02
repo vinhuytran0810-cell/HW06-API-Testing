@@ -1,0 +1,4326 @@
+{
+  "project": "HW06 API Testing",
+  "studentId": "23120274",
+  "sut": "EShop",
+  "mode": "full",
+  "selectedTestCaseIds": [
+    "TC-API01-001",
+    "TC-API01-002",
+    "TC-API01-003",
+    "TC-API01-004",
+    "TC-API01-005",
+    "TC-API01-006",
+    "TC-API01-007",
+    "TC-API01-008",
+    "TC-API01-009",
+    "TC-API01-010",
+    "TC-API01-011",
+    "TC-API01-012",
+    "TC-API01-013",
+    "TC-API01-014",
+    "TC-API01-015",
+    "TC-API01-016",
+    "TC-API01-017",
+    "TC-API01-018",
+    "TC-API01-019",
+    "TC-API01-020",
+    "TC-API01-021",
+    "TC-API01-022",
+    "TC-API01-023",
+    "TC-API01-024",
+    "TC-API01-025",
+    "TC-API01-026",
+    "TC-API01-027",
+    "TC-API01-028",
+    "TC-API01-029",
+    "TC-API01-030",
+    "TC-API01-031",
+    "TC-API01-032",
+    "TC-API01-033",
+    "TC-API01-034",
+    "TC-API01-035",
+    "TC-API01-036",
+    "TC-API01-037",
+    "TC-API01-038",
+    "TC-API01-039",
+    "TC-API01-040",
+    "TC-API01-041",
+    "TC-API01-042",
+    "TC-API01-043",
+    "TC-API01-044",
+    "TC-API01-045",
+    "TC-API01-046",
+    "TC-API01-047",
+    "TC-API01-048",
+    "TC-API01-049",
+    "TC-API01-050",
+    "TC-API01-051",
+    "TC-API01-052",
+    "TC-API01-053",
+    "TC-API01-054",
+    "TC-API01-055"
+  ],
+  "testCaseCount": 55,
+  "plannedExecutionCount": 83,
+  "attemptedExecutionCount": 83,
+  "completedExecutionCount": 83,
+  "executionCounts": {
+    "PASS": 42,
+    "FAIL": 7,
+    "BLOCKED": 34
+  },
+  "caseCounts": {
+    "PASS": 30,
+    "FAIL": 7,
+    "BLOCKED": 18
+  },
+  "caseResults": [
+    {
+      "testCaseId": "TC-API01-001",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-002",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-003",
+      "status": "PASS",
+      "variantCount": 3,
+      "variants": [
+        "authorization-absent",
+        "authorization-empty",
+        "bearer-empty"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-004",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-005",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-006",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-007",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-008",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-009",
+      "status": "FAIL",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-010",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-011",
+      "status": "FAIL",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-012",
+      "status": "FAIL",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-013",
+      "status": "FAIL",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-014",
+      "status": "FAIL",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-015",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-016",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-017",
+      "status": "BLOCKED",
+      "variantCount": 2,
+      "variants": [
+        "name-empty",
+        "name-whitespace"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-018",
+      "status": "BLOCKED",
+      "variantCount": 4,
+      "variants": [
+        "name-array",
+        "name-boolean",
+        "name-number",
+        "name-object"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-019",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-020",
+      "status": "BLOCKED",
+      "variantCount": 4,
+      "variants": [
+        "phone-country-code",
+        "phone-hyphen",
+        "phone-space",
+        "phone-surrounding-space"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-021",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-022",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-023",
+      "status": "BLOCKED",
+      "variantCount": 5,
+      "variants": [
+        "top-level-array",
+        "top-level-boolean",
+        "top-level-null",
+        "top-level-number",
+        "top-level-string"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-024",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-025",
+      "status": "PASS",
+      "variantCount": 2,
+      "variants": [
+        "content-type-omitted",
+        "content-type-text-plain"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-026",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-027",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "duplicate-name-keys"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-028",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-029",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-030",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-031",
+      "status": "PASS",
+      "variantCount": 2,
+      "variants": [
+        "name-single-quote",
+        "name-sql-like"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-032",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-033",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-034",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-035",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-036",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-037",
+      "status": "PASS",
+      "variantCount": 2,
+      "variants": [
+        "address-empty",
+        "address-whitespace"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-038",
+      "status": "BLOCKED",
+      "variantCount": 2,
+      "variants": [
+        "phone-empty",
+        "phone-whitespace"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-039",
+      "status": "BLOCKED",
+      "variantCount": 4,
+      "variants": [
+        "address-array",
+        "address-boolean",
+        "address-number",
+        "address-object"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-040",
+      "status": "BLOCKED",
+      "variantCount": 4,
+      "variants": [
+        "phone-array",
+        "phone-boolean",
+        "phone-number",
+        "phone-object"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-041",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-042",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-043",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-044",
+      "status": "PASS",
+      "variantCount": 2,
+      "variants": [
+        "address-single-quote",
+        "address-sql-like"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-045",
+      "status": "BLOCKED",
+      "variantCount": 5,
+      "variants": [
+        "role-array",
+        "role-null",
+        "role-number",
+        "role-object",
+        "role-user-control"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-046",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-047",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-048",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-049",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-050",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-051",
+      "status": "FAIL",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-052",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-053",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-054",
+      "status": "FAIL",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API01-055",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    }
+  ],
+  "startedAt": "2026-12-02T04:41:10.295Z",
+  "finishedAt": "2026-12-02T04:42:50.029Z",
+  "globalIssues": [],
+  "results": [
+    {
+      "testCaseId": "TC-API01-001",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-001: cập nhật đúng và user khác không đổi",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-001: cập nhật đúng và user khác không đổi",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-001-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-002",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-002: cập nhật đúng và user khác không đổi",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-002: cập nhật đúng và user khác không đổi",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-002-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-003",
+      "variant": "authorization-absent",
+      "sourceDataFile": "data/TC-API01-003.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-003: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-003: authentication request is blocked",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-003: profile không đổi",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-003: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-003: authentication request is blocked",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-003: profile không đổi",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [
+        {
+          "name": "X-Student-Id",
+          "ok": true,
+          "observed": "present-correct"
+        },
+        {
+          "name": "TC-003 actual Authorization",
+          "ok": true,
+          "observed": "absent",
+          "expected": "absent"
+        }
+      ],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-003-authorization-absent.html"
+    },
+    {
+      "testCaseId": "TC-API01-003",
+      "variant": "authorization-empty",
+      "sourceDataFile": "data/TC-API01-003.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-003: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-003: authentication request is blocked",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-003: profile không đổi",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-003: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-003: authentication request is blocked",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-003: profile không đổi",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [
+        {
+          "name": "X-Student-Id",
+          "ok": true,
+          "observed": "present-correct"
+        },
+        {
+          "name": "TC-003 actual Authorization",
+          "ok": true,
+          "observed": "present-empty",
+          "expected": "empty"
+        }
+      ],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-003-authorization-empty.html"
+    },
+    {
+      "testCaseId": "TC-API01-003",
+      "variant": "bearer-empty",
+      "sourceDataFile": "data/TC-API01-003.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-003: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-003: authentication request is blocked",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-003: profile không đổi",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-003: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-003: authentication request is blocked",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-003: profile không đổi",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [
+        {
+          "name": "X-Student-Id",
+          "ok": true,
+          "observed": "present-correct"
+        },
+        {
+          "name": "TC-003 actual Authorization",
+          "ok": true,
+          "observed": "bearer-scheme-only",
+          "expected": "Bearer"
+        }
+      ],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-003-bearer-empty.html"
+    },
+    {
+      "testCaseId": "TC-API01-004",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-004: authentication request is blocked",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-004: profile không đổi",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-004: authentication request is blocked",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-004: profile không đổi",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [
+        {
+          "name": "X-Student-Id",
+          "ok": true,
+          "observed": "present-correct"
+        },
+        {
+          "name": "TC-API01-004 actual Authorization scheme",
+          "ok": true,
+          "observed": "scheme-correct",
+          "expected": "Bearer"
+        }
+      ],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-004-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-005",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-005: required authentication fixture exists",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-005: authentication request is blocked",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-005: profile không đổi",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-005: required authentication fixture exists",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-005: authentication request is blocked",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-005: profile không đổi",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [
+        {
+          "name": "X-Student-Id",
+          "ok": true,
+          "observed": "present-correct"
+        },
+        {
+          "name": "TC-API01-005 actual Authorization scheme",
+          "ok": true,
+          "observed": "scheme-correct",
+          "expected": "Bearer"
+        }
+      ],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-005-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-006",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-006: cập nhật đúng và user khác không đổi",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-006: cập nhật đúng và user khác không đổi",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-006-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-007",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-007: U2 không đổi; U1 giữ nguyên hoặc nhận B0",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-007: U2 không đổi; U1 giữ nguyên hoặc nhận B0",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-007-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-008",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-008: U2 không đổi; U1 giữ nguyên hoặc nhận B0",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-008: U2 không đổi; U1 giữ nguyên hoặc nhận B0",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-008-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-009",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "FAIL",
+      "classification": "SUT_ORACLE_MISMATCH_NOT_A_CONFIRMED_BUG",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [
+        "TC-API01-009: role không đổi"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-009: role không đổi",
+          "status": "FAIL",
+          "detail": "expected 'admin' to equal 'user'"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-009: role không đổi",
+          "status": "FAIL",
+          "actualResult": "expected 'admin' to equal 'user'"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assertion-oracle-mismatch"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-009-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-010",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-010: checkpoint evidence error",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-010: checkpoint evidence error",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-010: checkpoint evidence error",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-010: checkpoint evidence error",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 6,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-010-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-011",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "FAIL",
+      "classification": "SUT_ORACLE_MISMATCH_NOT_A_CONFIRMED_BUG",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [
+        "TC-API01-011: phone sau request tuân thủ FR-04"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-011: phone sau request tuân thủ FR-04",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-011: phone sau request tuân thủ FR-04",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assertion-oracle-mismatch"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-011-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-012",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "FAIL",
+      "classification": "SUT_ORACLE_MISMATCH_NOT_A_CONFIRMED_BUG",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [
+        "TC-API01-012: phone sau request tuân thủ FR-04"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-012: phone sau request tuân thủ FR-04",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-012: phone sau request tuân thủ FR-04",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assertion-oracle-mismatch"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-012-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-013",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "FAIL",
+      "classification": "SUT_ORACLE_MISMATCH_NOT_A_CONFIRMED_BUG",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [
+        "TC-API01-013: phone sau request tuân thủ FR-04"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-013: phone sau request tuân thủ FR-04",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-013: phone sau request tuân thủ FR-04",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assertion-oracle-mismatch"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-013-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-014",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "FAIL",
+      "classification": "SUT_ORACLE_MISMATCH_NOT_A_CONFIRMED_BUG",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [
+        "TC-API01-014: phone sau request tuân thủ FR-04"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-014: phone sau request tuân thủ FR-04",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-014: phone sau request tuân thủ FR-04",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assertion-oracle-mismatch"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-014-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-015",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [
+        "TC-API01-015: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-015: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-015: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-015-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-016",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [
+        "TC-API01-016: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-016: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-016: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-016-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-017",
+      "variant": "name-empty",
+      "sourceDataFile": "data/TC-API01-017.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-017: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-017: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-017: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-017: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-017: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-017-name-empty.html"
+    },
+    {
+      "testCaseId": "TC-API01-017",
+      "variant": "name-whitespace",
+      "sourceDataFile": "data/TC-API01-017.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-017: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-017: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-017: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-017: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-017: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-017-name-whitespace.html"
+    },
+    {
+      "testCaseId": "TC-API01-018",
+      "variant": "name-array",
+      "sourceDataFile": "data/TC-API01-018.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-018: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-018: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-018: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-018: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-018: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-018-name-array.html"
+    },
+    {
+      "testCaseId": "TC-API01-018",
+      "variant": "name-boolean",
+      "sourceDataFile": "data/TC-API01-018.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-018: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-018: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-018: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-018: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-018: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-018-name-boolean.html"
+    },
+    {
+      "testCaseId": "TC-API01-018",
+      "variant": "name-number",
+      "sourceDataFile": "data/TC-API01-018.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-018: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-018: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-018: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-018: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-018: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-018-name-number.html"
+    },
+    {
+      "testCaseId": "TC-API01-018",
+      "variant": "name-object",
+      "sourceDataFile": "data/TC-API01-018.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-018: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-018: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-018: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-018: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-018: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-018-name-object.html"
+    },
+    {
+      "testCaseId": "TC-API01-019",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [
+        "TC-API01-019: giữ phone cũ hoặc chuẩn hóa theo oracle"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-019: giữ phone cũ hoặc chuẩn hóa theo oracle",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-019: giữ phone cũ hoặc chuẩn hóa theo oracle",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 2,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-019-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-020",
+      "variant": "phone-country-code",
+      "sourceDataFile": "data/TC-API01-020.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-020: phone cũ hoặc được chuẩn hóa theo correction đã duyệt"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-020: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-020: phone cũ hoặc được chuẩn hóa theo correction đã duyệt",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-020: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-020: phone cũ hoặc được chuẩn hóa theo correction đã duyệt",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-020-phone-country-code.html"
+    },
+    {
+      "testCaseId": "TC-API01-020",
+      "variant": "phone-hyphen",
+      "sourceDataFile": "data/TC-API01-020.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-020: phone cũ hoặc được chuẩn hóa theo correction đã duyệt"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-020: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-020: phone cũ hoặc được chuẩn hóa theo correction đã duyệt",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-020: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-020: phone cũ hoặc được chuẩn hóa theo correction đã duyệt",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-020-phone-hyphen.html"
+    },
+    {
+      "testCaseId": "TC-API01-020",
+      "variant": "phone-space",
+      "sourceDataFile": "data/TC-API01-020.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-020: phone cũ hoặc được chuẩn hóa theo correction đã duyệt"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-020: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-020: phone cũ hoặc được chuẩn hóa theo correction đã duyệt",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-020: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-020: phone cũ hoặc được chuẩn hóa theo correction đã duyệt",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-020-phone-space.html"
+    },
+    {
+      "testCaseId": "TC-API01-020",
+      "variant": "phone-surrounding-space",
+      "sourceDataFile": "data/TC-API01-020.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-020: phone cũ hoặc được chuẩn hóa theo correction đã duyệt"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-020: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-020: phone cũ hoặc được chuẩn hóa theo correction đã duyệt",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-020: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-020: phone cũ hoặc được chuẩn hóa theo correction đã duyệt",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-020-phone-surrounding-space.html"
+    },
+    {
+      "testCaseId": "TC-API01-021",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [
+        "TC-API01-021: profile không đổi"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-021: profile không đổi",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-021: profile không đổi",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-021-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-022",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [
+        "TC-API01-022: profile không đổi"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-022: profile không đổi",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-022: profile không đổi",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-022-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-023",
+      "variant": "top-level-array",
+      "sourceDataFile": "data/TC-API01-023.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-023: profile không đổi"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-023: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-023: profile không đổi",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-023: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-023: profile không đổi",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-023-top-level-array.html"
+    },
+    {
+      "testCaseId": "TC-API01-023",
+      "variant": "top-level-boolean",
+      "sourceDataFile": "data/TC-API01-023.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-023: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-023: profile không đổi",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-023: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-023: profile không đổi",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-023-top-level-boolean.html"
+    },
+    {
+      "testCaseId": "TC-API01-023",
+      "variant": "top-level-null",
+      "sourceDataFile": "data/TC-API01-023.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-023: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-023: profile không đổi",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-023: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-023: profile không đổi",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-023-top-level-null.html"
+    },
+    {
+      "testCaseId": "TC-API01-023",
+      "variant": "top-level-number",
+      "sourceDataFile": "data/TC-API01-023.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-023: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-023: profile không đổi",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-023: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-023: profile không đổi",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-023-top-level-number.html"
+    },
+    {
+      "testCaseId": "TC-API01-023",
+      "variant": "top-level-string",
+      "sourceDataFile": "data/TC-API01-023.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-023: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-023: profile không đổi",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-023: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-023: profile không đổi",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-023-top-level-string.html"
+    },
+    {
+      "testCaseId": "TC-API01-024",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-024: profile không đổi",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-024: profile không đổi",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-024-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-025",
+      "variant": "content-type-omitted",
+      "sourceDataFile": "data/TC-API01-025.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-025: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-025: B0 được cập nhật hoặc dữ liệu cũ được giữ",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-025: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-025: B0 được cập nhật hoặc dữ liệu cũ được giữ",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [
+        {
+          "name": "X-Student-Id",
+          "ok": true,
+          "observed": "present-correct"
+        },
+        {
+          "name": "TC-025 actual Content-Type",
+          "ok": true,
+          "observed": "absent",
+          "expected": "absent"
+        }
+      ],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-025-content-type-omitted.html"
+    },
+    {
+      "testCaseId": "TC-API01-025",
+      "variant": "content-type-text-plain",
+      "sourceDataFile": "data/TC-API01-025.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-025: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-025: B0 được cập nhật hoặc dữ liệu cũ được giữ",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-025: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-025: B0 được cập nhật hoặc dữ liệu cũ được giữ",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [
+        {
+          "name": "X-Student-Id",
+          "ok": true,
+          "observed": "present-correct"
+        },
+        {
+          "name": "TC-025 actual Content-Type",
+          "ok": true,
+          "observed": "text-plain",
+          "expected": "text/plain"
+        }
+      ],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-025-content-type-text-plain.html"
+    },
+    {
+      "testCaseId": "TC-API01-026",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-026: cập nhật đúng và user khác không đổi",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-026: cập nhật đúng và user khác không đổi",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-026-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-027",
+      "variant": "duplicate-name-keys",
+      "sourceDataFile": "data/TC-API01-027.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-027: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-027: raw duplicate key bị từ chối hoặc giữ một trong hai tên",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-027: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-027: raw duplicate key bị từ chối hoặc giữ một trong hai tên",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 2,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-027-duplicate-name-keys.html"
+    },
+    {
+      "testCaseId": "TC-API01-028",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-028: email giữ nguyên; các field cơ bản được cập nhật hoặc giữ nguyên",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-028: email giữ nguyên; các field cơ bản được cập nhật hoặc giữ nguyên",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 2,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-028-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-029",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-029: B0 được cập nhật hoặc dữ liệu cũ được giữ",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-029: B0 được cập nhật hoặc dữ liệu cũ được giữ",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-029-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-030",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-030: checkpoint evidence error",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-030: checkpoint evidence error",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-030: checkpoint evidence error",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-030: checkpoint evidence error",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 6,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-030-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-031",
+      "variant": "name-single-quote",
+      "sourceDataFile": "data/TC-API01-031.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-031: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-031: U2/role không đổi; black-box không chứng minh SEC-05",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-031: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-031: U2/role không đổi; black-box không chứng minh SEC-05",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-031-name-single-quote.html"
+    },
+    {
+      "testCaseId": "TC-API01-031",
+      "variant": "name-sql-like",
+      "sourceDataFile": "data/TC-API01-031.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-031: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-031: U2/role không đổi; black-box không chứng minh SEC-05",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-031: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-031: U2/role không đổi; black-box không chứng minh SEC-05",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-031-name-sql-like.html"
+    },
+    {
+      "testCaseId": "TC-API01-032",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "CHECKPOINT_COLLECTION_INCOMPLETE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [
+        "SEC-04 render UI cần kiểm tra ngoài API"
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "SEC-04 render UI cần kiểm tra ngoài API",
+          "status": "BLOCKED",
+          "detail": "Checkpoint skipped."
+        },
+        {
+          "checkpoint": "TC-API01-032: marker API được lưu hoặc profile giữ nguyên",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "SEC-04 render UI cần kiểm tra ngoài API",
+          "status": "BLOCKED",
+          "actualResult": "Checkpoint skipped."
+        },
+        {
+          "name": "TC-API01-032: marker API được lưu hoặc profile giữ nguyên",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "SEC-04 UI render observation",
+          "status": "BLOCKED",
+          "reason": "No UI observation is produced by API execution."
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [
+        "skipped-checkpoint",
+        "ui-render-evidence-not-available"
+      ],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-032-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-033",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [
+        "TC-API01-033: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-033: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-033: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-033-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-034",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [
+        "TC-API01-034: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-034: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-034: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-034-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-035",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [
+        "TC-API01-035: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-035: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-035: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-035-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-036",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [
+        "TC-API01-036: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-036: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-036: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-036-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-037",
+      "variant": "address-empty",
+      "sourceDataFile": "data/TC-API01-037.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-037: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "checkpoint evidence error",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-037: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "checkpoint evidence error",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 2,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-037-address-empty.html"
+    },
+    {
+      "testCaseId": "TC-API01-037",
+      "variant": "address-whitespace",
+      "sourceDataFile": "data/TC-API01-037.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-037: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "checkpoint evidence error",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-037: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "checkpoint evidence error",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 2,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-037-address-whitespace.html"
+    },
+    {
+      "testCaseId": "TC-API01-038",
+      "variant": "phone-empty",
+      "sourceDataFile": "data/TC-API01-038.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-038: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-038: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-038: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-038: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-038: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-038-phone-empty.html"
+    },
+    {
+      "testCaseId": "TC-API01-038",
+      "variant": "phone-whitespace",
+      "sourceDataFile": "data/TC-API01-038.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-038: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-038: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-038: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-038: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-038: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-038-phone-whitespace.html"
+    },
+    {
+      "testCaseId": "TC-API01-039",
+      "variant": "address-array",
+      "sourceDataFile": "data/TC-API01-039.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-039: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-039: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-039: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-039: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-039: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-039-address-array.html"
+    },
+    {
+      "testCaseId": "TC-API01-039",
+      "variant": "address-boolean",
+      "sourceDataFile": "data/TC-API01-039.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-039: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-039: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-039: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-039: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-039: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-039-address-boolean.html"
+    },
+    {
+      "testCaseId": "TC-API01-039",
+      "variant": "address-number",
+      "sourceDataFile": "data/TC-API01-039.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-039: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-039: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-039: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-039: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-039: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-039-address-number.html"
+    },
+    {
+      "testCaseId": "TC-API01-039",
+      "variant": "address-object",
+      "sourceDataFile": "data/TC-API01-039.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-039: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-039: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-039: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-039: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-039: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-039-address-object.html"
+    },
+    {
+      "testCaseId": "TC-API01-040",
+      "variant": "phone-array",
+      "sourceDataFile": "data/TC-API01-040.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-040: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-040: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-040: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-040: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-040: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-040-phone-array.html"
+    },
+    {
+      "testCaseId": "TC-API01-040",
+      "variant": "phone-boolean",
+      "sourceDataFile": "data/TC-API01-040.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-040: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-040: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-040: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-040: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-040: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-040-phone-boolean.html"
+    },
+    {
+      "testCaseId": "TC-API01-040",
+      "variant": "phone-number",
+      "sourceDataFile": "data/TC-API01-040.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-040: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-040: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-040: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-040: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-040: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-040-phone-number.html"
+    },
+    {
+      "testCaseId": "TC-API01-040",
+      "variant": "phone-object",
+      "sourceDataFile": "data/TC-API01-040.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-040: request bị từ chối/no-op hoặc bỏ qua field khảo sát"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-040: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-040: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-040: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-040: request bị từ chối/no-op hoặc bỏ qua field khảo sát",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-040-phone-object.html"
+    },
+    {
+      "testCaseId": "TC-API01-041",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-041: cập nhật đúng và user khác không đổi",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-041: cập nhật đúng và user khác không đổi",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-041-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-042",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-042: giữ nguyên hoặc trim khoảng trắng ngoài",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-042: giữ nguyên hoặc trim khoảng trắng ngoài",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-042-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-043",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-043: giữ nguyên hoặc trim khoảng trắng ngoài",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-043: giữ nguyên hoặc trim khoảng trắng ngoài",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-043-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-044",
+      "variant": "address-single-quote",
+      "sourceDataFile": "data/TC-API01-044.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-044: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-044: U2/role không đổi; black-box không chứng minh SEC-05",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-044: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-044: U2/role không đổi; black-box không chứng minh SEC-05",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-044-address-single-quote.html"
+    },
+    {
+      "testCaseId": "TC-API01-044",
+      "variant": "address-sql-like",
+      "sourceDataFile": "data/TC-API01-044.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-044: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-044: U2/role không đổi; black-box không chứng minh SEC-05",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-044: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-044: U2/role không đổi; black-box không chứng minh SEC-05",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-044-address-sql-like.html"
+    },
+    {
+      "testCaseId": "TC-API01-045",
+      "variant": "role-array",
+      "sourceDataFile": "data/TC-API01-045.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-045: role không đổi"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-045: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-045: role không đổi",
+          "status": "FAIL",
+          "detail": "expected '[object Object]' to equal 'user'"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-045: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-045: role không đổi",
+          "status": "FAIL",
+          "actualResult": "expected '[object Object]' to equal 'user'"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-045-role-array.html"
+    },
+    {
+      "testCaseId": "TC-API01-045",
+      "variant": "role-null",
+      "sourceDataFile": "data/TC-API01-045.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-045: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-045: role không đổi",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-045: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-045: role không đổi",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-045-role-null.html"
+    },
+    {
+      "testCaseId": "TC-API01-045",
+      "variant": "role-number",
+      "sourceDataFile": "data/TC-API01-045.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-045: role không đổi"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-045: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-045: role không đổi",
+          "status": "FAIL",
+          "detail": "expected '123' to equal 'user'"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-045: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-045: role không đổi",
+          "status": "FAIL",
+          "actualResult": "expected '123' to equal 'user'"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-045-role-number.html"
+    },
+    {
+      "testCaseId": "TC-API01-045",
+      "variant": "role-object",
+      "sourceDataFile": "data/TC-API01-045.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_DIFFERENCE_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-045: role không đổi"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-045: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-045: role không đổi",
+          "status": "FAIL",
+          "detail": "expected '[object Object]' to equal 'user'"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-045: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-045: role không đổi",
+          "status": "FAIL",
+          "actualResult": "expected '[object Object]' to equal 'user'"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assumption-difference-requires-review"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-045-role-object.html"
+    },
+    {
+      "testCaseId": "TC-API01-045",
+      "variant": "role-user-control",
+      "sourceDataFile": "data/TC-API01-045.json",
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-045: required DDT row validated",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-045: role không đổi",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-045: required DDT row validated",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-045: role không đổi",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-045-role-user-control.html"
+    },
+    {
+      "testCaseId": "TC-API01-046",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-046: U2 không đổi; U1 giữ nguyên hoặc nhận B0",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-046: U2 không đổi; U1 giữ nguyên hoặc nhận B0",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-046-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-047",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-047: treatment rejected or ignored relative to control",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-047: treatment rejected or ignored relative to control",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 10,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-047-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-048",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-048: treatment rejected or ignored relative to control",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-048: treatment rejected or ignored relative to control",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 10,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-048-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-049",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-049: field mục tiêu cập nhật, field khác giữ nguyên",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-049: field mục tiêu cập nhật, field khác giữ nguyên",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-049-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-050",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 1,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-050: field mục tiêu cập nhật, field khác giữ nguyên",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-050: field mục tiêu cập nhật, field khác giữ nguyên",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-050-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-051",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "FAIL",
+      "classification": "SUT_ORACLE_MISMATCH_NOT_A_CONFIRMED_BUG",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [
+        "TC-API01-051: authentication request is blocked",
+        "TC-API01-051: profile không đổi"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-051: authentication request is blocked",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        },
+        {
+          "checkpoint": "TC-API01-051: profile không đổi",
+          "status": "FAIL",
+          "detail": "expected false to equal true"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-051: authentication request is blocked",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        },
+        {
+          "name": "TC-API01-051: profile không đổi",
+          "status": "FAIL",
+          "actualResult": "expected false to equal true"
+        }
+      ],
+      "headerChecks": [
+        {
+          "name": "X-Student-Id",
+          "ok": true,
+          "observed": "present-correct"
+        },
+        {
+          "name": "TC-API01-051 actual Authorization scheme",
+          "ok": true,
+          "observed": "scheme-correct",
+          "expected": "Basic"
+        }
+      ],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assertion-oracle-mismatch"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-051-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-052",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-052: required authentication fixture exists",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-052: authentication request is blocked",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-052: profile không đổi",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-052: required authentication fixture exists",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-052: authentication request is blocked",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-052: profile không đổi",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [
+        {
+          "name": "X-Student-Id",
+          "ok": true,
+          "observed": "present-correct"
+        },
+        {
+          "name": "TC-API01-052 actual Authorization scheme",
+          "ok": true,
+          "observed": "scheme-correct",
+          "expected": "Bearer"
+        }
+      ],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-052-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-053",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-053: role unchanged and basic profile oracle",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-053: old password still logs in",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-053: role unchanged and basic profile oracle",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-053: old password still logs in",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 3,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-053-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-054",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "FAIL",
+      "classification": "SUT_ORACLE_MISMATCH_NOT_A_CONFIRMED_BUG",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "failedAssertions": [
+        "TC-API01-054: B: invalid phone is not stored"
+      ],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-054: A: valid baseline body is stored",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-054: B: invalid phone is not stored",
+          "status": "FAIL",
+          "detail": "expected '091234567' to equal '0912345678'"
+        },
+        {
+          "checkpoint": "TC-API01-054: C: 11-digit phone is stored",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-054: A: valid baseline body is stored",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-054: B: invalid phone is not stored",
+          "status": "FAIL",
+          "actualResult": "expected '091234567' to equal '0912345678'"
+        },
+        {
+          "name": "TC-API01-054: C: 11-digit phone is stored",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 9,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [
+        "assertion-oracle-mismatch"
+      ],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-054-single.html"
+    },
+    {
+      "testCaseId": "TC-API01-055",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "executionState": "COMPLETED",
+      "attempted": true,
+      "completed": true,
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "failedAssertions": [],
+      "skippedAssertions": [],
+      "actualResult": [
+        {
+          "checkpoint": "TC-API01-055: checkpoint A: U1=A and U2 unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-055: checkpoint B: U1=A and U2=B",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TC-API01-055: checkpoint C: U1=C and U2=B",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "TC-API01-055: checkpoint A: U1=A and U2 unchanged",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-055: checkpoint B: U1=A and U2=B",
+          "status": "PASS",
+          "actualResult": "PASS"
+        },
+        {
+          "name": "TC-API01-055: checkpoint C: U1=C and U2=B",
+          "status": "PASS",
+          "actualResult": "PASS"
+        }
+      ],
+      "headerChecks": [],
+      "requestEventCount": 9,
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "oracleIssues": [],
+      "report": "reports/api01-20261202T044110292Z/TC-API01-055-single.html"
+    }
+  ]
+}

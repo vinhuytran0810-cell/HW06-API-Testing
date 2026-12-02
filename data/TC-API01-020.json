@@ -1,0 +1,18 @@
+[
+  {
+    "variant": "phone-space",
+    "requestBody": "{\"name\":\"Nguyen Van A\",\"shipping_address\":\"123 Le Loi, Q1, TP.HCM\",\"phone\":\"091 2345678\"}"
+  },
+  {
+    "variant": "phone-hyphen",
+    "requestBody": "{\"name\":\"Nguyen Van A\",\"shipping_address\":\"123 Le Loi, Q1, TP.HCM\",\"phone\":\"091-2345678\"}"
+  },
+  {
+    "variant": "phone-surrounding-space",
+    "requestBody": "{\"name\":\"Nguyen Van A\",\"shipping_address\":\"123 Le Loi, Q1, TP.HCM\",\"phone\":\" 0912345678 \"}"
+  },
+  {
+    "variant": "phone-country-code",
+    "requestBody": "{\"name\":\"Nguyen Van A\",\"shipping_address\":\"123 Le Loi, Q1, TP.HCM\",\"phone\":\"+84912345678\"}"
+  }
+]

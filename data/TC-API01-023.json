@@ -1,0 +1,22 @@
+[
+  {
+    "variant": "top-level-null",
+    "requestBody": "null"
+  },
+  {
+    "variant": "top-level-array",
+    "requestBody": "[]"
+  },
+  {
+    "variant": "top-level-string",
+    "requestBody": "\"abc\""
+  },
+  {
+    "variant": "top-level-number",
+    "requestBody": "123"
+  },
+  {
+    "variant": "top-level-boolean",
+    "requestBody": "true"
+  }
+]

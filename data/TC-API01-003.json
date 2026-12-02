@@ -1,0 +1,17 @@
+[
+  {
+    "variant": "authorization-absent",
+    "authorizationMode": "omit",
+    "requestBody": "{\"name\":\"Nguyen Van A\",\"shipping_address\":\"123 Le Loi, Q1, TP.HCM\",\"phone\":\"0912345678\"}"
+  },
+  {
+    "variant": "authorization-empty",
+    "authorizationMode": "empty",
+    "requestBody": "{\"name\":\"Nguyen Van A\",\"shipping_address\":\"123 Le Loi, Q1, TP.HCM\",\"phone\":\"0912345678\"}"
+  },
+  {
+    "variant": "bearer-empty",
+    "authorizationMode": "bearer-empty",
+    "requestBody": "{\"name\":\"Nguyen Van A\",\"shipping_address\":\"123 Le Loi, Q1, TP.HCM\",\"phone\":\"0912345678\"}"
+  }
+]

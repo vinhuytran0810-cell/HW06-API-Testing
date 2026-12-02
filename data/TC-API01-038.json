@@ -1,0 +1,10 @@
+[
+  {
+    "variant": "phone-empty",
+    "requestBody": "{\"name\":\"Nguyen Van A\",\"shipping_address\":\"123 Le Loi, Q1, TP.HCM\",\"phone\":\"\"}"
+  },
+  {
+    "variant": "phone-whitespace",
+    "requestBody": "{\"name\":\"Nguyen Van A\",\"shipping_address\":\"123 Le Loi, Q1, TP.HCM\",\"phone\":\"   \"}"
+  }
+]

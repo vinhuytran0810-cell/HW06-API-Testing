@@ -1,0 +1,10 @@
+[
+  {
+    "variant": "address-single-quote",
+    "requestBody": "{\"name\":\"Nguyen Van A\",\"shipping_address\":\"O'An\",\"phone\":\"0912345678\"}"
+  },
+  {
+    "variant": "address-sql-like",
+    "requestBody": "{\"name\":\"Nguyen Van A\",\"shipping_address\":\"An' OR '1'='1\",\"phone\":\"0912345678\"}"
+  }
+]
