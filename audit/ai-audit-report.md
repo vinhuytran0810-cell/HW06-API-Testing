@@ -2312,3 +2312,105 @@ Summary dùng công thức cho API01, API02 và tổng hợp. Đã kiểm tra s�
 
 Đã nối tương tác này vào [AI Audit Report](/E:/KiemThu/HW06/audit/ai-audit-report.md). Dừng để bạn review.
 ```
+
+## Tương tác tiếp theo
+
+- **Tên công cụ AI:** ChatGPT (Codex).
+- **Ngày và giờ:** 2026-12-02 17:25:37 (Asia/Saigon).
+- **Prompt đầy đủ của sinh viên:**
+
+```text
+Bắt đầu triển khai Fixture Script cho API02 — PUT /api/orders/:id/cancel.
+
+Đọc AGENTS.md, source SUT, 4 file trong test-cases/api-02/, sheet API02 trong Excel và scripts/prepare-api01-fixtures.mjs.
+
+Tạo scripts/prepare-api02-fixtures.mjs, kế thừa cơ chế an toàn của API01.
+
+Yêu cầu:
+
+- Chỉ sử dụng disposable SUT trong .runtime/, tuyệt đối không thay đổi source hoặc database SUT gốc.
+- Hỗ trợ setup, reset và cleanup.
+- Chuẩn bị U1, U2, Admin và JWT fixtures theo các test case.
+- Chuẩn bị đơn hàng thuộc đúng owner với 5 trạng thái pending, confirmed, shipping, delivered, canceled.
+- Kiểm tra khả năng tạo đơn thuộc Admin cho TC-010.
+- Chuẩn bị nhiều đơn độc lập, đơn đối chứng và ID không tồn tại.
+- Xác minh snapshot gồm ID, owner, status và các trường nghiệp vụ cần cho TC-038.
+- Hỗ trợ reset độc lập giữa các case và DDT variant.
+- Đảm bảo hỗ trợ concurrency TC-037 và request chaining TC-039, TC-040.
+- Mọi HTTP request, kể cả request hỗ trợ, phải có X-Student-Id: 23120274.
+- Không ghi credential, JWT hoặc dữ liệu runtime nhạy cảm vào repository.
+- Kiểm soát process, port và cleanup an toàn như API01.
+
+Ưu tiên sử dụng API hợp lệ để chuẩn bị fixture. Nếu cần seed/reset trực tiếp database disposable, giải thích lý do và xác minh dữ liệu sau khi chuẩn bị. Không dùng thao tác trực tiếp database để thay thế request mục tiêu.
+
+Không tự thay đổi test oracle để phù hợp implementation. Báo rõ những fixture hoặc checkpoint chưa khả thi.
+
+Chưa tạo Postman Collection, DDT data hoặc Newman Runner. Không chạy full test suite.
+
+Cung cấp các lệnh CMD để tôi tự smoke test setup/reset/cleanup.
+
+Không sửa các file API01 hoặc tạo tài liệu phân tích trung gian.
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không commit hoặc push. Dừng để tôi review.
+```
+
+- **Output đầy đủ của AI:**
+
+```text
+Đã tạo [prepare-api02-fixtures.mjs](/E:/KiemThu/HW06/scripts/prepare-api02-fixtures.mjs) để quản lý fixture trên `.runtime/eshop-sut`.
+
+Script chuẩn bị U1, U2 và Admin qua API đăng ký/đăng nhập, tạo đơn qua checkout, rồi dùng Admin API hợp lệ để đưa các fixture đến năm trạng thái cần thiết. Script tạo 54 đơn fixture độc lập, gồm các đơn target/control, đơn Admin-owned cho TC-010, các đơn phục vụ DDT, concurrency và request chaining; đồng thời lưu snapshot ID, owner, status, total_amount, shipping_address và created_at. ID absent được kiểm tra không tồn tại trong disposable database.
+
+Reset/cleanup dùng SQL có tham số chỉ trên database disposable để khôi phục hoặc xóa đúng fixture đã nhận diện. Việc dùng database trực tiếp là cần thiết để khôi phục chính xác trạng thái ban đầu và dọn dữ liệu sau nhiều lần thử; script không gửi request `PUT /api/orders/:id/cancel`. Sau khi chuẩn bị/reset, script xác minh lại dữ liệu database và API readback. Các request HTTP đi qua helper gắn `X-Student-Id: 23120274`.
+
+Script kiểm tra realpath, symlink/junction, fingerprint database gốc, source/runtime hash, process sở hữu port 3000 và PID backend; state, environment cùng credential/JWT được giữ trong thư mục temp của hệ điều hành, không ghi vào repository hoặc console. Environment được tạo ở temp để Newman sử dụng.
+
+Đã bổ sung JWT fixture cho chữ ký sai, hết hạn và thiếu claim `id`; kiểm tra được bằng `node --check` và rà soát tĩnh. Không chạy script, không gửi request hoặc thực hiện smoke/full test. Fixture Admin-owned được chuẩn bị qua checkout API với token Admin, nhưng kết quả runtime chưa được xác minh; cần smoke test để xác nhận khả thi thực tế. Checkpoint về request cancellation vẫn do test case thực hiện, không được thay bằng seed trực tiếp.
+
+Lệnh CMD để bạn tự smoke test:
+
+```cmd
+cd /d E:\KiemThu\HW06
+node scripts\prepare-api02-fixtures.mjs setup
+node scripts\prepare-api02-fixtures.mjs reset
+node scripts\prepare-api02-fixtures.mjs cleanup
+```
+
+Reset một case/variant có thể dùng `node scripts\prepare-api02-fixtures.mjs reset TC-API02-010:pending` hoặc `node scripts\prepare-api02-fixtures.mjs reset TC-API02-019:Basic`. Chạy cleanup nếu setup/reset thất bại trước khi thử setup lại.
+
+Không tạo Collection, DDT hoặc Runner; không sửa API01, Excel hay source SUT; không commit hoặc push. Đã nối tương tác vào AI Audit Report và dừng để bạn review.
+```
+
+## Tương tác tiếp theo
+
+- **Tên công cụ AI:** ChatGPT (Codex).
+- **Ngày và giờ:** 2026-12-05 14:33:01 (Asia/Saigon).
+- **Prompt đầy đủ của sinh viên:**
+
+```text
+Đã review prepare-api02-fixtures.mjs. Thiết kế tổng thể được chấp nhận, chỉ cần xử lý các điểm sau:
+
+- Hoàn thiện reset selector cho DDT dùng chung fixture control, đặc biệt TC-022 và TC-023.
+- Xác định cách reset và kiểm tra toàn bộ snapshot đối với TC-020–026 khi triển khai Runner, tránh ảnh hưởng từ test trước.
+- Kiểm tra cơ chế reset/cleanup nếu SUT làm thay đổi shipping_address, created_at hoặc owner. Giữ nguyên cơ chế bảo vệ database; nếu không thể khôi phục an toàn thì dừng và báo lỗi rõ ràng.
+- Kiểm tra lại mapping fixture cho đủ 40 test case.
+
+Chỉ sửa những phần thực sự cần thiết, không refactor toàn bộ script.
+
+Kiểm tra node --check. Không chạy API request, không triển khai Collection hoặc Runner, không tạo tài liệu trung gian.
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không commit hoặc push.
+```
+
+- **Output đầy đủ của AI:**
+
+```text
+Đã cập nhật [prepare-api02-fixtures.mjs](/E:/KiemThu/HW06/scripts/prepare-api02-fixtures.mjs).
+
+- TC-022 và TC-023 dùng chung fixture control. Reset selector nhận các variant TC-API02-022:0, TC-API02-022:-1, TC-API02-023:abc và TC-API02-023:12x; mapping có kiểm tra đủ ID 001–040 và mọi order fixture đều được ánh xạ.
+- Khi triển khai Runner cho TC-020–026, gọi reset không có selector trước mỗi case và mỗi DDT variant. Lệnh này khôi phục và kiểm tra toàn bộ snapshot qua database và API readback. Sau request, Runner cần đối chiếu toàn bộ snapshot order trong environment, gồm ID, owner, status, total_amount, shipping_address và created_at, để phát hiện tác động ngoài mục tiêu.
+- Reset khôi phục owner nếu ID, created_at và shipping_address còn khớp snapshot. Nếu created_at hoặc shipping_address thay đổi, reset dừng vì không còn đủ dấu nhận dạng an toàn. Cleanup cũng dừng và rollback transaction nếu các dấu nhận dạng này lệch hoặc owner đã đổi; thông báo nêu rõ lý do và giữ dữ liệu để kiểm tra.
+- node --check scripts/prepare-api02-fixtures.mjs thành công. Đã kiểm tra tĩnh mapping gồm đủ 40 case liên tục. Không gọi API, không chạy script, không triển khai Collection/Runner, không tạo tài liệu trung gian, không commit hoặc push.
+```
+
+
