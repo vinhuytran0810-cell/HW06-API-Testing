@@ -2414,3 +2414,562 @@ Tuân thủ AGENTS.md, ghi nhận AI Audit, không commit hoặc push.
 ```
 
 
+
+
+## Tương tác tiếp theo
+
+- **Tên công cụ AI:** ChatGPT (Codex).
+- **Ngày và giờ:** 2026-12-05 15:18:24 (Asia/Saigon).
+- **Prompt đầy đủ của sinh viên:**
+
+```text
+Tiếp tục triển khai Postman Collection, DDT và Newman Runner cho API02 — PUT /api/orders/:id/cancel.
+
+Đọc AGENTS.md, sheet API02 trong Excel, 4 file test-cases/api-02/, prepare-api02-fixtures.mjs, source SUT và implementation Collection/Runner API01.
+
+Yêu cầu:
+
+**Postman Collection và DDT:**
+
+- Tạo collections/HW06-API02-PUT-orders-id-cancel.postman_collection.json.
+- Triển khai đủ 40 test case theo Excel, giữ nguyên ID, dữ liệu, oracle và correction đã duyệt.
+- Tạo DDT data file cho các case có variant.
+- Sử dụng environment do Fixture Script cung cấp.
+- Mọi request chính và hỗ trợ đều có X-Student-Id: 23120274.
+- Xác minh trạng thái, owner và dữ liệu trước/sau request bằng readback.
+- Giữ đúng raw body, URL encoding và Authorization scheme cho negative test.
+- Triển khai đúng request chaining TC-005, TC-039, TC-040 và concurrency thực sự cho TC-037.
+- TC-038 kiểm tra đầy đủ các trường nghiệp vụ theo Excel.
+- Không tự đặt HTTP status/schema khi đặc tả chưa quy định.
+
+**Newman Runner:**
+
+- Tạo scripts/run-api02.mjs, kế thừa cơ chế Runner API01 đã kiểm chứng.
+- Tự động setup, reset trước mỗi case/variant và cleanup.
+- TC-020–026 phải reset toàn bộ 53 fixture trước mỗi lượt, đối chiếu toàn bộ snapshot sau request.
+- Sử dụng reset selector đúng mapping của Fixture Script.
+- Phân biệt lỗi SUT, lỗi fixture, lỗi thực thi, assumption difference và checkpoint thiếu bằng chứng.
+- Không làm sai lệch oracle để ép test PASS.
+- Tạo Newman HTML report cho từng lượt, index.html và summary.json.
+- Bảo toàn bằng chứng thực thi, loại bỏ JWT, credential và dữ liệu nhạy cảm khỏi report trước khi lưu.
+- Kế thừa các bản sửa lỗi Runner API01, đặc biệt xử lý file report khác ổ đĩa, assertion event và kiểm tra header thực gửi.
+- Nếu một bước chaining thất bại làm mất tiền điều kiện của bước sau, không báo thêm lỗi SUT sai lệch.
+
+**Lệnh chạy:**
+
+- npm run test:api02:smoke
+- npm run test:api02
+
+Smoke mode chọn tập case đại diện cho state transition, authentication, DDT, concurrency, data integrity và request chaining.
+
+Thực hiện static review, kiểm tra cú pháp, mapping đủ 40 case và thống kê số lượt thực thi dự kiến.
+
+Chưa chạy smoke test hoặc full test; tôi sẽ tự chạy trong terminal.
+
+Không sửa Excel, test case Markdown, Fixture Script đã duyệt, source SUT hoặc file API01. Không tạo CI/CD hay tài liệu trung gian.
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không commit hoặc push.
+
+Báo cáo danh sách file tạo/cập nhật, số case, số DDT variant, tổng lượt thực thi và các giới hạn còn tồn tại. Dừng để tôi review.
+```
+
+- **Output đầy đủ của AI:**
+
+```text
+Đã hoàn thành static review và triển khai API02.
+
+**File tạo/cập nhật**
+
+- [Collection API02](E:/KiemThu/HW06/collections/HW06-API02-PUT-orders-id-cancel.postman_collection.json)
+- [Runner API02](E:/KiemThu/HW06/scripts/run-api02.mjs)
+- [package.json](E:/KiemThu/HW06/package.json): thêm `test:api02` và `test:api02:smoke`.
+- DDT: [010](E:/KiemThu/HW06/data/TC-API02-010.json), [011](E:/KiemThu/HW06/data/TC-API02-011.json), [019](E:/KiemThu/HW06/data/TC-API02-019.json), [022](E:/KiemThu/HW06/data/TC-API02-022.json), [023](E:/KiemThu/HW06/data/TC-API02-023.json), [029](E:/KiemThu/HW06/data/TC-API02-029.json), [032](E:/KiemThu/HW06/data/TC-API02-032.json).
+
+**Kiểm tra tĩnh**
+
+- Collection có đủ 40 ID duy nhất.
+- Có 7 DDT file, 15 variant; kế hoạch đầy đủ là 48 lượt. Smoke chọn 12 case và mở rộng DDT thành 17 lượt.
+- `node --check` thành công cho Runner và Fixture Script. Các script trong Collection, JSON của Collection/DDT và `package.json` đã được kiểm tra cú pháp.
+- Đã rà soát header tĩnh; mọi request chính khai báo `X-Student-Id: 23120274`, các helper dùng chung header này. Runner kiểm tra header trong request history.
+- TC-020–026 reset toàn bộ fixture và Collection kiểm tra readback 53 đơn; TC-037 yêu cầu bằng chứng hai request và thời gian overlap, nếu thiếu sẽ BLOCKED.
+- Chưa chạy API hoặc Newman.
+
+**Giới hạn cần review**
+
+- Chưa xác minh hành vi của Postman/Newman khi gửi URL TC-025, request history thực tế, thời điểm ghi HTML report hoặc bằng chứng concurrency; các điểm này chỉ có thể xác nhận khi bạn chạy.
+- Excel quy định TC-032 dùng cùng raw JSON bytes nhưng không nêu literal body. DDT hiện dùng literal từ TC-028 để giữ hai variant giống bytes; đây là lựa chọn triển khai cần bạn xác nhận.
+- Những policy hoặc oracle còn TBD trong tài liệu vẫn được giữ nguyên; không đặt thêm status code hay response schema.
+
+Không sửa Excel, Markdown, Fixture Script, source SUT hoặc file API01; không commit/push. Dừng để bạn review.
+```
+
+
+## Tương tác tiếp theo
+
+- **Tên công cụ AI:** ChatGPT (Codex).
+- **Ngày và giờ:** 2026-12-05 15:43:08 (Asia/Saigon).
+- **Prompt đầy đủ của sinh viên:**
+
+```text
+&#x20; Đã static review Collection API02, run-api02.mjs và TC-API02-032.json. Sửa các lỗi sau trước Smoke Test:
+
+1. Runner approvedRows() tìm delimiter var actualRow= nhưng Collection dùng var it=pm.iterationData. Đồng bộ parser và Collection; kiểm tra preflight thực tế đủ 40 case, 7 DDT file, 48 lượt, smoke 17 lượt mà không gửi API request.
+2. TC-005: assertion lần hủy thứ hai phải kiểm tra response r của request thứ hai, không dùng pm.response của request đầu.
+3. TC-036: expected status phải là canceled, không phải delivered.
+4. TC-037: bảo đảm hai request cancel thực sự chạy đồng thời, có bằng chứng overlap và response của cả hai. Không dựa vào giả định pm.sendRequest trong pre-request sẽ chạy song song với request chính. Không gửi thêm request cancel thứ ba.
+5. Classification: giữ FAIL khi oracle nghiệp vụ xác định đã thất bại với bằng chứng đầy đủ, dù checkpoint phụ thuộc phía sau bị BLOCKED (đặc biệt TC-005, TC-039, TC-040). Phân biệt lỗi ORACLE với ASSUMPTION theo từng assertion, không chỉ theo case ID. Không kết luận PASS cho policy TBD chỉ vì checkpoint phụ PASS.
+6. TC-017/018: xác minh token hợp lệ đối chứng theo Human Audit. Kiểm tra token thực gửi đúng biến thể.
+7. Readback: phân biệt lỗi thu thập dữ liệu với lỗi SUT; xác minh response và các trường cần thiết trước khi đánh giá oracle.
+8. Reporting: lưu các quan sát thực tế đã làm sạch cho TC-010–012, TC-034 và các checkpoint quan trọng. Redaction không được xóa các giá trị nghiệp vụ như pending, confirmed, shipping, delivered, canceled hoặc role user/admin.
+9. TC-032: chấp nhận raw body hiện tại; bảo đảm cùng raw bytes và xác minh Content-Type thực gửi. Kiểm tra khả năng Newman tự thêm system header, tương tự bài học API01.
+
+Chỉ sửa Collection, Runner hoặc DDT khi cần thiết. Giữ nguyên 40 test case, oracle đã duyệt, Fixture Script, Excel, source SUT và API01.
+
+Kiểm tra cú pháp và logic sau khi sửa, đặc biệt preflight DDT. Không chạy API request, smoke test hoặc full test.
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không tạo tài liệu trung gian, không commit hoặc push. Báo cáo ngắn gọn từng lỗi đã sửa và giới hạn còn lại.
+```
+
+- **Output đầy đủ của AI:**
+
+```text
+Đã sửa Collection API02 và Runner; không thay đổi Excel, DDT, Fixture Script, source SUT hoặc API01.
+
+1. Đồng bộ parser `approvedRows()` với delimiter `var it=pm.iterationData`. Thêm chế độ `--preflight-only` để xác thực mapping mà không setup fixture hay gọi API. Preflight: 40 ID, 7 DDT file, 48 lượt; smoke: 12 ID, 17 lượt.
+2. TC-005 kiểm tra response `r` của request hủy lần hai.
+3. TC-036 kiểm tra trạng thái cuối `canceled`.
+4. TC-037 ghi nhận response của request chính và request song song, cùng mốc bắt đầu/hoàn tất. Checkpoint chỉ đạt khi request phụ bắt đầu trước response chính và hoàn tất sau đó; Collection chỉ có một request phụ, tổng cộng hai request cancel, không gửi request thứ ba.
+5. Classification dựa trên nhãn assertion: ORACLE thất bại với readback và header request chính có bằng chứng vẫn là FAIL dù checkpoint phụ bị BLOCKED; ASSUMPTION và policy TBD cần review, không PASS chỉ nhờ checkpoint phụ.
+6. TC-017/018 gửi token sai chữ ký/hết hạn rồi dùng JWT hợp lệ làm đối chứng. Runner so Authorization thực gửi với đúng biến thể lấy từ fixture environment, không ghi token vào report.
+7. Readback yêu cầu response thành công và đủ các trường đơn hàng trước khi đánh giá oracle; lỗi request/thiếu dữ liệu được phân loại checkpoint BLOCKED.
+8. Summary giữ response code và quan sát đã làm sạch cho TC-010–012, TC-034 và các request chính. Redaction chỉ che giá trị nhạy cảm; các giá trị trạng thái và role nghiệp vụ được giữ lại.
+9. TC-032 giữ nguyên raw body hiện có, kiểm tra raw bytes và Content-Type từ request history. Runner áp dụng cấu hình tắt system Content-Type cho case này và vẫn kiểm tra header thực gửi.
+
+**Kiểm tra:** `node --check` thành công cho Runner và các script pre/post trong 40 folder. Preflight đầy đủ và smoke đều thành công, không gửi API request. Newman phát cảnh báo deprecation `DEP0176` khi chạy preflight.
+
+**Giới hạn:** Chưa chạy API/Newman; overlap, request history, raw body, system header và thời điểm HTML report vẫn cần xác nhận khi bạn tự chạy. Dừng trước Smoke Test. Không commit hoặc push.
+```
+
+## Tương tác tiếp theo
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-12-05 15:58:01 (Asia/Saigon).
+
+### Prompt đầy đủ của sinh viên
+
+````text
+&#x20; Đã chạy Smoke Test API02 thành công 17/17 lượt, đủ 17 Newman HTML report, không có Global Issues hoặc Execution Issues.
+
+Report: reports/api02-smoke-20261205T084628015Z/
+
+Kết quả: 6 PASS, 4 FAIL, 7 BLOCKED.
+
+Đọc summary.json, các HTML report liên quan và implementation hiện tại. Chỉ xử lý ba vấn đề:
+
+1. TC-032: cả hai variant có Content-Type đúng nhưng bị actual-raw-body-history-missing-or-mismatch. Kiểm tra cách lấy raw body thực gửi từ Newman history và xác minh hai variant cùng raw bytes. Giữ nguyên policy TBD, không ép PASS.
+2. TC-037: hai request trả 200 và 400; final state/control PASS nhưng thiếu overlap evidence. Triển khai hai request cancel bất đồng bộ thực sự, khởi chạy cả hai trước khi chờ response, thu thập thời điểm bắt đầu và hoàn tất của từng request. Không gửi request cancel thứ ba. Bảo toàn header MSSV, Newman evidence và report. Nếu chưa chứng minh được overlap thì vẫn BLOCKED.
+3. TC-038: hai assertion PASS nhưng Runner báo checkpoint-evidence-missing. Kiểm tra oracle theo Excel, bảo đảm toàn bộ trường dữ liệu nghiệp vụ cần thiết được xác minh. Điều chỉnh cơ chế kiểm tra checkpoint theo nội dung thực tế, không chỉ dựa vào số assertion.
+
+Giữ nguyên:
+
+- TC-003, TC-019 và TC-039: FAIL theo bằng chứng thực tế.
+- TC-029: BLOCKED do policy TBD.
+- 40 test case, 48 lượt Full Execute và 17 lượt Smoke.
+- Excel, Markdown, Fixture Script, source SUT và API01.
+- Report Smoke Test cũ làm bằng chứng lịch sử.
+
+Không sửa oracle để ép PASS, không sửa bug của SUT.
+
+Kiểm tra cú pháp và preflight sau khi sửa. Chưa chạy Smoke Test hoặc Full Execute; tôi sẽ tự chạy.
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không tạo tài liệu trung gian, không commit hoặc push.
+````
+
+### Output đầy đủ của AI
+
+````text
+Đã hiệu chỉnh Collection và Runner cho ba vấn đề được nêu.
+
+- **TC-032:** Runner đọc raw body từ Newman history nếu có, nếu history không giữ body thì lấy từ đối tượng request của sự kiện Newman. So sánh chính xác chuỗi raw body thực gửi với dữ liệu variant. Summary chỉ lưu kết quả đối chiếu, nguồn bằng chứng, độ dài và SHA-256, không lưu raw body. Preflight xác nhận hai variant giữ cùng một raw requestBody. Policy TBD được giữ nguyên.
+- **TC-037:** Collection vẫn chỉ gửi hai request cancel: request hỗ trợ bất đồng bộ được khởi chạy trong pre-request và request chính thức của Newman. Checkpoint ghi response code cùng thời điểm bắt đầu/kết thúc của request hỗ trợ. Runner đối chiếu khoảng thời gian đó với thời điểm `beforeRequest` của request chính thức; chỉ xác nhận overlap khi request chính thức bắt đầu sau khi request hỗ trợ bắt đầu và trước khi nó hoàn tất. Thiếu bằng chứng overlap thì vẫn BLOCKED. Header MSSV trên request hỗ trợ được giữ nguyên.
+- **TC-038:** Bỏ ngưỡng đếm assertion chung gây BLOCKED sai. Runner yêu cầu checkpoint readback PASS và assertion oracle PASS nêu rõ các trường `id`, `user_id`, `total_amount`, `shipping_address`, `created_at`, `status`. Collection giữ phép so sánh toàn bộ sáu trường; không đổi oracle.
+
+**Kiểm tra tĩnh:** `node --check scripts/run-api02.mjs` thành công; JSON Collection hợp lệ và 80 script nhúng parse thành công. Preflight không gửi API request xác nhận 40 case, 7 file DDT, 48 lượt Full và 17 lượt Smoke. Có cảnh báo deprecation `DEP0176` từ Newman trong preflight. Không chạy Smoke Test hoặc Full Execute; report cũ không bị thay đổi.
+
+**File đã cập nhật:** `collections/HW06-API02-PUT-orders-id-cancel.postman_collection.json`, `scripts/run-api02.mjs`, `audit/ai-audit-report.md`.
+
+TC-003, TC-019, TC-039 và TC-029 không được chạy lại hoặc thay đổi kết quả trong công việc này; số lượng lịch chạy giữ nguyên.
+````
+
+## Tương tác tiếp theo
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-12-05 22:31:13 (Asia/Saigon; thời gian công cụ trả về 15:31:13 UTC).
+
+### Prompt đầy đủ của sinh viên
+
+````text
+Đã Full Execute API02 thành công 48/48 lượt.
+
+Report: reports/api02-20261205T090333695Z/
+
+Chỉ kiểm tra và sửa các lỗi implementation sau:
+
+- TC-021: bảo đảm gửi ID không tồn tại theo test data đã duyệt, không gửi ID của order control.
+- TC-026: bảo đảm gửi đúng chuỗi ID thử nghiệm theo test data đã duyệt, không gửi ID của order control.
+- TC-038: đồng bộ assertion giữa Collection và Runner để tránh BLOCKED sai, giữ nguyên oracle.
+- Redaction: không che mất Test Case ID, report path và các metadata không nhạy cảm.
+
+TC-037 giữ BLOCKED nếu chưa đủ bằng chứng concurrency. Các case BLOCKED do policy TBD giữ nguyên.
+
+Không mở rộng phạm vi review, không refactor, không thay đổi test case, Excel, Fixture Script hoặc source SUT. Giữ nguyên report lịch sử.
+
+Kiểm tra cú pháp và preflight. Không chạy Newman, tôi sẽ tự chạy Full Execute.
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không tạo tài liệu trung gian, không commit hoặc push.
+````
+
+### Output đầy đủ của AI
+
+````text
+Đã sửa Collection và Runner cho TC-021, TC-026, TC-038 và redaction metadata.
+
+- **TC-021:** Collection lấy `testPathId` từ fixture `api02_id_absent`, thay vì order control. Nếu fixture ID vắng mặt, request được bỏ qua; Runner preflight kiểm tra cấu hình, còn request history phải khớp ID absent và không trùng ID order fixture.
+- **TC-026:** Collection gửi chuỗi path ID đã duyệt `' OR '1'='1` thay vì ID order control. Runner xác minh URL thực gửi sau URL decoding; nếu thiếu hoặc sai bằng chứng input, kết quả không được phân loại thành FAIL nghiệp vụ.
+- **TC-038:** Đồng bộ tên checkpoint oracle trong Collection với Runner. Oracle so sánh cùng sáu trường nghiệp vụ; không đổi điều kiện kiểm thử.
+- **Redaction:** Summary giữ nguyên các trường metadata `testCaseId`, `report`, `sourceDataFile`, `variant`, `mode`, `classification`, `executionState`, `status`, `studentId` và tên assertion. Hàm làm sạch cũng bảo vệ mẫu Test Case ID và report path API02 trước khi che dữ liệu nhạy cảm; các trường còn lại tiếp tục qua cơ chế hiện có.
+
+**Kiểm tra:** `node --check scripts/run-api02.mjs` thành công; JSON Collection hợp lệ và 80 script nhúng parse thành công. Preflight không gửi API request xác nhận 40 case, 7 file DDT và 48 lượt. Có cảnh báo Newman `DEP0176`. Không chạy Newman. Report lịch sử không bị sửa. Report đang ghi 24 PASS, 6 FAIL, 18 BLOCKED theo lượt; TC-021/026 trong đó dùng nhầm ID control nên cần chạy lại mới có kết quả theo dữ liệu đúng. TC-038 lịch sử BLOCKED do nhãn checkpoint chưa đồng bộ.
+
+TC-037 tiếp tục BLOCKED do chưa chứng minh overlap. TC-029 tiếp tục BLOCKED do policy TBD. Các kết quả còn lại trong report lịch sử không bị thay đổi bởi công việc này.
+
+**File đã cập nhật:** `collections/HW06-API02-PUT-orders-id-cancel.postman_collection.json`, `scripts/run-api02.mjs`, `audit/ai-audit-report.md`.
+````
+
+## Tương tác tiếp theo
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-12-05 22:42:53 (Asia/Saigon; thời gian công cụ trả về 15:42:53 UTC).
+
+### Prompt đầy đủ của sinh viên
+
+````text
+Full Execute API02 sau bản sửa mới nhất bị dừng tại TC-021.
+
+Report: reports/api02-20261205T153543992Z/
+
+Kết quả: 23/48 attempted, 23 completed; 13 PASS, 3 FAIL, 32 BLOCKED.
+
+Summary ghi Global Issue: preflight-or-runner / RUNNER_ERROR.
+
+Đọc report và code vừa sửa, xác định nguyên nhân runtime khiến Runner dừng tại TC-021.
+
+Chỉ sửa lỗi gây gián đoạn thực thi. Bổ sung thông báo exception đã loại bỏ dữ liệu nhạy cảm để dễ xác định nguyên nhân nếu lỗi xảy ra lần nữa.
+
+Giữ nguyên test data, oracle, 40 test case và 48 lượt thực thi. Không refactor, không mở rộng phạm vi, không sửa report lịch sử hoặc source SUT.
+
+Kiểm tra cú pháp và preflight. Tuân thủ AGENTS.md, ghi AI Audit, không commit hoặc push.
+````
+
+### Output đầy đủ của AI
+
+````text
+Đã xác định điểm có khả năng gây dừng tại TC-021 và sửa nhánh đó.
+
+Report có HTML cho TC-021 nhưng summary không có kết quả lượt này và các lượt sau là `not-reached`. Vì vậy, Newman của TC-021 đã hoàn tất; Runner bị exception sau khi xử lý report và trước khi thêm kết quả lượt vào danh sách. Summary cũ không lưu exception nên không thể khẳng định tên/stack chính xác. Nhánh mới duy nhất đặc thù TC-021 trong đoạn này là thu thập các ID `order_*` từ `environmentValues` để đối chiếu ID absent. Nhánh đã được làm an toàn với Map/key không đúng định dạng và ID absent thiếu; trường hợp không đủ bằng chứng được ghi nhận là mismatch thay vì làm dừng Runner.
+
+Đã bổ sung trường `exception` trong Global Issue, gồm thông báo và stack đã chạy qua redaction hiện có; thông báo lỗi cuối Runner cũng dùng nội dung đã làm sạch. Credential, JWT và giá trị nhạy cảm đã biết tiếp tục được che.
+
+**Kiểm tra:** `node --check scripts/run-api02.mjs` thành công; JSON Collection hợp lệ và 80 script nhúng parse thành công. Preflight không gửi API request xác nhận 40 case và 48 lượt. Newman vẫn phát cảnh báo deprecation `DEP0176`. Không chạy Newman; report cũ không bị sửa.
+
+**File đã cập nhật:** `scripts/run-api02.mjs`, `audit/ai-audit-report.md`.
+````
+
+## Tương tác tiếp theo
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-12-05 22:52:23 (Asia/Saigon; thời gian công cụ trả về 15:52:23 UTC).
+
+### Prompt đầy đủ của sinh viên
+
+````text
+Runner API02 vẫn bị dừng tại TC-021 sau khi đã sửa.
+
+Hai lần chạy liên tiếp đều có kết quả:\
+23/48 attempted, 23 completed; 13 PASS, 3 FAIL, 32 BLOCKED.
+
+Report mới nhất: reports/api02-20261205T154405489Z/
+
+Yêu cầu:
+
+- Đọc report mới nhất và xác định exception thực sự tại TC-021.
+- Debug trực tiếp Runner, không phỏng đoán nguyên nhân.
+- Cho phép tự chạy Newman trên disposable SUT để tái hiện và kiểm chứng lỗi.
+- Ưu tiên chạy riêng TC-021 trong quá trình debug thay vì chạy toàn bộ 48 lượt.
+- Chỉ sửa nguyên nhân gây gián đoạn thực thi.
+- Xác minh TC-021 thực thi hoàn chỉnh, có report và kết quả hợp lệ trước khi báo hoàn thành.
+
+Không thay đổi oracle, test data, source SUT, Excel hoặc report lịch sử.
+
+Không tạo tài liệu trung gian, không commit hoặc push. Tuân thủ AGENTS.md và ghi AI Audit.
+
+Báo cáo nguyên nhân gốc, dòng code gây lỗi, cách sửa và bằng chứng runtime sau khi sửa.
+````
+
+### Output đầy đủ của AI
+
+````text
+Đã xác định và sửa nguyên nhân gốc trong Runner.
+
+**Nguyên nhân:** Summary của report mới nhất ghi `ReferenceError: testPathDataMatch is not defined`, tại `scripts/run-api02.mjs:301:391`, trong `summarize()` khi dựng `requestObservations` cho TC-021. Nhánh TC-021 khai báo biến `pathTestDataMatch` nhưng object kết quả dùng nhầm tên `testPathDataMatch`. Newman đã tạo report TC-021; ReferenceError làm Runner dừng trước khi ghi kết quả lượt đó và đánh dấu các lượt còn lại `not-reached`.
+
+**Sửa:** Đổi shorthand sai thành `pathTestDataMatch`. Không thay đổi test data hoặc oracle.
+
+**Xác minh runtime:** Chạy riêng TC-021 qua Runner/Newman trên disposable SUT. Summary mới báo 1/1 attempted, 1/1 completed, 1 PASS, không có Global Issues; TC-021 có 2 assertion PASS, fixture reset PASS, không có checkpoint/execution issue, response code quan sát được là 404 và `pathTestDataMatch: true`. Newman HTML report được tạo tại `reports/api02-smoke-20261205T155155014Z/TC-API02-021-single.html`. Một backend disposable còn sót từ lần thử setup đầu đã được xác minh đúng đường dẫn `.runtime/eshop-sut/server.js` và dừng trước lượt chạy thành công; source SUT không bị sửa.
+
+**Kiểm tra:** `node --check scripts/run-api02.mjs` thành công. Preflight sau khi khôi phục cấu hình mặc định xác nhận 40 case, 48 lượt; không gửi API request. Newman có cảnh báo deprecation `DEP0176`. Không chạy Full Execute; report lịch sử được giữ nguyên.
+
+**File đã cập nhật:** `scripts/run-api02.mjs`, `audit/ai-audit-report.md`. Report runtime mới của riêng TC-021: `reports/api02-smoke-20261205T155155014Z/`.
+````
+
+## Tương tác tiếp theo
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-12-05 23:06:51 (Asia/Saigon; thời gian công cụ trả về 16:06:51 UTC)
+
+### Prompt đầy đủ của sinh viên
+
+~~~~text
+Full Execute API02 đã hoàn thành đủ 48/48 lượt.
+
+Sử dụng report chính thức tại:\
+reports/api02-20261205T155449764Z/
+
+Cập nhật test-cases/HW06-Test-Cases.xlsx:
+
+- Điền Actual Result và Status cho toàn bộ 40 test case trong sheet API02, dựa trên summary.json và bằng chứng thực thi.
+- Với DDT, tổng hợp kết quả từng variant.
+- Giữ nguyên kết quả chính thức: 24 PASS, 3 FAIL, 13 BLOCKED theo Test Case ID.
+- Theo lượt thực thi: 26 PASS, 4 FAIL, 18 BLOCKED.
+- TC-024 giữ BLOCKED vì thiếu HTML report dù assertion PASS.
+- TC-037 giữ BLOCKED vì chưa chứng minh được concurrency.
+- Các case assumption/policy TBD ghi rõ kết quả quan sát và nguyên nhân BLOCKED.
+- TC-039 ghi rõ bước A FAIL, bước B không thực thi do tiền điều kiện bị phá vỡ.
+- Cập nhật sheet Summary và kiểm tra các công thức thống kê.
+
+Giữ nguyên toàn bộ nội dung và kết quả API01, test data, Expected Result và cấu trúc workbook.
+
+Không sửa Collection, Runner, SUT hoặc report lịch sử. Không chạy lại Newman.
+
+Tuân thủ AGENTS.md, ghi nhận AI Audit, không tạo tài liệu trung gian, không commit hoặc push.
+
+Báo cáo kết quả cập nhật và dừng.
+~~~~
+
+### Output đầy đủ của AI
+
+~~~~text
+Đã cập nhật [HW06-Test-Cases.xlsx](/E:/KiemThu/HW06/test-cases/HW06-Test-Cases.xlsx), chỉ điền Actual Result và Status cho 40 dòng trong sheet API02. Các variant DDT được ghi riêng trong cùng ô Actual Result.
+
+Kết quả theo Test Case ID: **24 PASS, 3 FAIL, 13 BLOCKED**. Theo 48 lượt thực thi: **26 PASS, 4 FAIL, 18 BLOCKED**.
+
+TC-024 được ghi BLOCKED do thiếu Newman HTML report dù hai assertion PASS; TC-037 do chưa có bằng chứng overlap; các case assumption/policy TBD ghi rõ quan sát và lý do chưa kết luận. TC-039 ghi A FAIL và B không thực thi vì tiền điều kiện bị phá vỡ.
+
+Các công thức Summary được giữ nguyên và kiểm tra lại: API02 là 40 case (24/3/13); tổng hai API là 95 case (54 PASS, 11 FAIL, 30 BLOCKED). API01, Test Data, Expected Result và report lịch sử được giữ nguyên. Không chạy lại Newman.
+
+**Giới hạn bằng chứng:** report TC-API02-003 chỉ nêu assertion thất bại (“invalid transition changed state or was not rejected”) và responseCode=200; không cung cấp trạng thái cụ thể sau request, nên Actual Result ghi nhận giới hạn này thay vì suy diễn.
+~~~~
+## Tương tác tiếp theo
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-12-05; giờ nhận prompt không hiển thị trong lịch sử có thể truy cập, sinh viên cần bổ sung nếu cần thời gian chính xác.
+
+### Prompt đầy đủ của sinh viên
+
+~~~~text
+Chuẩn hóa ngôn ngữ trong file test-cases/HW06-Test-Cases.xlsx.
+
+Hiện tại nội dung các cột mô tả test case chủ yếu bằng tiếng Việt, nhưng cột Actual Result đang xen lẫn tiếng Anh và tiếng Việt.
+
+Yêu cầu:
+
+- Chuẩn hóa Actual Result của cả API01 (55 case) và API02 (40 case) sang tiếng Việt tự nhiên, ngắn gọn, rõ ràng và nhất quán.
+- Giữ nguyên PASS, FAIL, BLOCKED, HTTP status code, Test Case ID, tên DDT variant, tên trường dữ liệu, endpoint và các giá trị kỹ thuật.
+- Giữ riêng kết quả từng DDT variant.
+- Diễn đạt ý nghĩa assertion bằng tiếng Việt thay vì sao chép nguyên tên assertion tiếng Anh.
+- Giữ đầy đủ bằng chứng quan sát, nguyên nhân FAIL và lý do BLOCKED.
+- Không bổ sung kết quả quan sát chưa có bằng chứng.
+
+Chỉ chỉnh sửa nội dung cột Actual Result và điều chỉnh chiều cao hàng nếu cần.
+
+Không thay đổi Status, Test Data, Expected Result, các cột khác, công thức Summary hoặc kết quả kiểm thử.
+
+Đảm bảo tổng kết vẫn là 95 test case: 54 PASS, 11 FAIL, 30 BLOCKED.
+
+Không chạy lại Newman, không sửa report lịch sử.
+
+Tuân thủ AGENTS.md, ghi AI Audit, không tạo tài liệu trung gian, không commit hoặc push.
+~~~~
+
+### Output đầy đủ của AI
+
+~~~~text
+Workbook đang bị tiến trình WPS giữ khóa nên chưa thể ghi bản cập nhật vào file gốc. Bản dịch đã chuẩn bị; cần đóng workbook để lưu và xác minh.
+~~~~
+## Tương tác tiếp theo
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-12-05; giờ nhận tin nhắn không hiển thị trong lịch sử có thể truy cập, sinh viên cần bổ sung nếu cần thời gian chính xác. Hoàn tất xác minh lúc 23:43:10 (Asia/Saigon; công cụ trả về 16:43:10 UTC).
+
+### Prompt đầy đủ của sinh viên
+
+~~~~text
+Đã đóng workbook
+~~~~
+
+### Output đầy đủ của AI
+
+~~~~text
+Đã chuẩn hóa cột Actual Result cho 55 case API01 và 40 case API02 sang tiếng Việt; kết quả từng DDT variant vẫn được ghi riêng. Chiều cao các hàng được tự căn để hiển thị nội dung.
+
+Giữ nguyên Status và các cột khác, công thức Summary, cùng báo cáo thực thi. Kiểm tra lại tổng: **95 test case — 54 PASS, 11 FAIL, 30 BLOCKED**. API01 và API02 vẫn lần lượt có 55 và 40 case. Không chạy Newman.
+
+**File đã cập nhật:** `test-cases/HW06-Test-Cases.xlsx`. AI Audit đã được ghi nối tiếp; không commit hoặc push.
+~~~~
+
+## Tương tác tiếp theo
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-12-05 23:56:01 (Asia/Saigon; thời gian công cụ trả về 16:56:01 UTC)
+
+### Prompt đầy đủ của sinh viên
+
+~~~~text
+Report Bugs cho API02: PUT /api/orders/:id/cancel.
+
+Đọc đặc tả API, source SUT, kết quả Excel API02 và report chính thức tại:reports/api02-20261205T155449764Z/
+
+Tham khảo cấu trúc bug-reports/API01-Bug-Report.md.
+
+Tạo file bug-reports/API02-Bug-Report.md cho hai phát hiện:
+
+1. BUG-API02-001 — User có thể hủy đơn hàng đang shipping.
+
+- Requirement: FR-10.
+- Severity đề xuất: Medium.
+- Evidence: TC-API02-003 và TC-API02-039.
+
+2. BUG-API01-003 — Không kiểm tra đúng Authorization scheme.
+
+- Bổ sung phạm vi ảnh hưởng API02.
+- Evidence: TC-API02-019, hai variant Basic và Token.
+- Xác minh nguyên nhân có trùng với bug API01 hay không.
+- Tham chiếu GitHub Issue #3 nếu cùng nguyên nhân.
+
+Yêu cầu:
+
+- Giữ cấu trúc và cách trình bày nhất quán với API01.
+- Nội dung mô tả bằng tiếng Việt, giữ nguyên thuật ngữ và định danh kỹ thuật.
+- Có requirement, severity, preconditions, steps to reproduce, expected result, actual result, root cause nếu xác minh được và evidence.
+- Sử dụng đường dẫn tương đối đến các HTML report thực tế.
+- Không báo cáo các case BLOCKED hoặc lỗi implementation của hệ thống kiểm thử thành bug SUT.
+- Không suy diễn vượt quá bằng chứng thực thi.
+
+Chỉ tạo Bug Report Markdown và cập nhật AI Audit.
+
+Chưa tạo hoặc cập nhật GitHub Issues. Không sửa SUT, Excel, Collection, Runner hoặc report lịch sử. Không chạy lại Newman.
+
+Tuân thủ AGENTS.md, không tạo tài liệu trung gian, không commit hoặc push.
+~~~~
+
+### Output đầy đủ của AI
+
+~~~~text
+Đã tạo [API02-Bug-Report.md](/E:/KiemThu/HW06/bug-reports/API02-Bug-Report.md) với hai mục:
+
+- **BUG-API02-001 — User có thể hủy đơn hàng đang shipping**: liên kết FR-10 với TC-API02-003 và TC-API02-039. Source cho thấy handler cho shipping đi tới câu lệnh cập nhật canceled; report ghi case FAIL và responseCode=200. Report HTML không hiển thị giá trị status sau PUT, nên giới hạn này được ghi rõ. Bước B của TC-API02-039 không thực thi và không bị báo thành bug riêng.
+- **BUG-API01-003 — Incorrect Authorization scheme validation**: bổ sung phạm vi API02 với hai variant TC-API02-019. Đã xác minh cùng middleware authenticateToken và cùng nguyên nhân source như API01; dẫn Issue #3 hiện có.
+
+Các liên kết Evidence là đường dẫn tương đối tới bốn Newman HTML report thực tế. Không tạo/cập nhật GitHub Issue, không chạy Newman và không sửa các file khác ngoài Bug Report và AI Audit.
+~~~~
+
+
+## Tương tác tiếp theo
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-12-06 00:12:16 (Asia/Saigon; thời gian công cụ trả về 2026-12-05 17:12:16 UTC)
+
+### Prompt đầy đủ của sinh viên
+
+~~~~text
+Sử dụng bug-reports/API02-Bug-Report.md đã được duyệt.
+
+Thực hiện trên GitHub repository HW06-API-Testing:
+
+1. Tạo GitHub Issue mới cho BUG-API02-001, label bug.
+2. Bổ sung bằng chứng API02 vào GitHub Issue #3 của BUG-API01-003 bằng comment, không xóa hoặc thay đổi nội dung báo cáo API01.
+3. Cập nhật đường dẫn GitHub Issue mới vào API02-Bug-Report.md.
+4. Kiểm tra cả hai Issue và các đường dẫn evidence.
+5. Ghi nhận AI Audit.
+
+Giữ nội dung nhất quán với Bug Report đã duyệt. Không đưa JWT hoặc thông tin nhạy cảm lên GitHub.
+
+Không sửa SUT, Excel, Collection, Runner hoặc report lịch sử. Không tạo tài liệu trung gian, không commit hoặc push.
+
+Trả về URL của hai GitHub Issues để tôi tự chụp screenshot.
+~~~~
+
+### Output đầy đủ của AI
+
+~~~~text
+Chưa thể hoàn tất thao tác GitHub. GitHub CLI báo token của tài khoản đã hết hiệu lực và kết nối API bị chặn; phương án kiểm tra trình duyệt cũng thất bại vì kênh điều khiển Windows không khả dụng. Vì vậy chưa tạo Issue mới, chưa comment vào Issue #3 và chưa cập nhật API02-Bug-Report.md.
+
+Issue #3 hiện có: https://github.com/vinhuytran0810-cell/HW06-API-Testing/issues/3 — chưa được bổ sung bằng chứng API02. URL của Issue BUG-API02-001 chưa có vì Issue chưa được tạo.
+
+AI Audit đã được ghi nhận. Sau khi GitHub CLI được xác thực lại hoặc phiên trình duyệt khả dụng, có thể tiếp tục hai thao tác đã được bạn cho phép.
+~~~~

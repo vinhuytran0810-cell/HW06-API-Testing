@@ -1,0 +1,3411 @@
+{
+  "project": "HW06 API Testing",
+  "studentId": "23120274",
+  "sut": "EShop",
+  "api": "API02 PUT /api/orders/:id/cancel",
+  "mode": "full",
+  "selectedTestCaseIds": [
+    "TC-API02-001",
+    "TC-API02-002",
+    "TC-API02-003",
+    "TC-API02-004",
+    "TC-API02-005",
+    "TC-API02-006",
+    "TC-API02-007",
+    "TC-API02-008",
+    "TC-API02-009",
+    "TC-API02-010",
+    "TC-API02-011",
+    "TC-API02-012",
+    "TC-API02-013",
+    "TC-API02-014",
+    "TC-API02-015",
+    "TC-API02-016",
+    "TC-API02-017",
+    "TC-API02-018",
+    "TC-API02-019",
+    "TC-API02-020",
+    "TC-API02-021",
+    "TC-API02-022",
+    "TC-API02-023",
+    "TC-API02-024",
+    "TC-API02-025",
+    "TC-API02-026",
+    "TC-API02-027",
+    "TC-API02-028",
+    "TC-API02-029",
+    "TC-API02-030",
+    "TC-API02-031",
+    "TC-API02-032",
+    "TC-API02-033",
+    "TC-API02-034",
+    "TC-API02-035",
+    "TC-API02-036",
+    "TC-API02-037",
+    "TC-API02-038",
+    "TC-API02-039",
+    "TC-API02-040"
+  ],
+  "testCaseCount": 40,
+  "plannedExecutionCount": 48,
+  "attemptedExecutionCount": 48,
+  "completedExecutionCount": 48,
+  "executionCounts": {
+    "PASS": 26,
+    "FAIL": 4,
+    "BLOCKED": 18
+  },
+  "caseCounts": {
+    "PASS": 24,
+    "FAIL": 3,
+    "BLOCKED": 13
+  },
+  "caseResults": [
+    {
+      "testCaseId": "TC-API02-001",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-002",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-003",
+      "status": "FAIL",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-004",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-005",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-006",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-007",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-008",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-009",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-010",
+      "status": "BLOCKED",
+      "variantCount": 2,
+      "variants": [
+        "admin-confirmed",
+        "admin-pending"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-011",
+      "status": "BLOCKED",
+      "variantCount": 2,
+      "variants": [
+        "admin-nonowner-confirmed",
+        "admin-nonowner-pending"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-012",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-013",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-014",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-015",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-016",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-017",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-018",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-019",
+      "status": "FAIL",
+      "variantCount": 2,
+      "variants": [
+        "scheme-basic",
+        "scheme-token"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-020",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-021",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-022",
+      "status": "PASS",
+      "variantCount": 2,
+      "variants": [
+        "id-negative-one",
+        "id-zero"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-023",
+      "status": "PASS",
+      "variantCount": 2,
+      "variants": [
+        "id-12x",
+        "id-abc"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-024",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-025",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-026",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-027",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-028",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-029",
+      "status": "BLOCKED",
+      "variantCount": 3,
+      "variants": [
+        "body-array",
+        "body-null",
+        "body-number"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-030",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-031",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-032",
+      "status": "BLOCKED",
+      "variantCount": 2,
+      "variants": [
+        "content-type-omitted",
+        "content-type-text-plain"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-033",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-034",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-035",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-036",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-037",
+      "status": "BLOCKED",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-038",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-039",
+      "status": "FAIL",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    },
+    {
+      "testCaseId": "TC-API02-040",
+      "status": "PASS",
+      "variantCount": 1,
+      "variants": [
+        "single"
+      ]
+    }
+  ],
+  "startedAt": "2026-12-05T15:54:49.766Z",
+  "finishedAt": "2026-12-05T15:55:52.886Z",
+  "globalIssues": [],
+  "results": [
+    {
+      "testCaseId": "TC-API02-001",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-001 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-001 cancel transition and data",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-001 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-001 cancel transition and data",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-001-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-002",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-002 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-002 cancel transition and data",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-002 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-002 cancel transition and data",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-002-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-003",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "FAIL",
+      "classification": "ORACLE_FAILURE_WITH_READBACK_EVIDENCE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-003 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-003 rejected and state retained",
+          "status": "FAIL",
+          "detail": "invalid transition changed state or was not rejected"
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-003 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-003 rejected and state retained",
+          "status": "FAIL",
+          "detail": "invalid transition changed state or was not rejected"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-003-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-004",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-004 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-004 rejected and state retained",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-004 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-004 rejected and state retained",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 400,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-004-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-005",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 5,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-005 first readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-005 first transition",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "CHECKPOINT TC-API02-005 second request",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "CHECKPOINT TC-API02-005 second readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-005 repeat final state",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-005 first readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-005 first transition",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "CHECKPOINT TC-API02-005 second request",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "CHECKPOINT TC-API02-005 second readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-005 repeat final state",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        },
+        {
+          "responseCode": 400,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 4,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-005-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-006",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-006 readbacks",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-006 only target changes",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-006 readbacks",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-006 only target changes",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 3,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-006-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-007",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-007 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-007 cancel transition and data",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-007 control unchanged",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-007 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-007 cancel transition and data",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-007 control unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 3,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-007-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-008",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_REQUIRES_HUMAN_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-008 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ASSUMPTION TC-API02-008 ownership policy",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-008 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ASSUMPTION TC-API02-008 ownership policy",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 404,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-008-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-009",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_REQUIRES_HUMAN_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-009 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ASSUMPTION TC-API02-009 ownership policy",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-009 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ASSUMPTION TC-API02-009 ownership policy",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 404,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-009-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-010",
+      "variant": "admin-confirmed",
+      "sourceDataFile": "data/TC-API02-010.json",
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "BLOCKED",
+      "classification": "POLICY_TBD_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-010 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-010 owner/ID unchanged",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "TBD TC-API02-010 route policy unresolved; responseCode=200; observed status=canceled",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-010 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-010 owner/ID unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TBD TC-API02-010 route policy unresolved; responseCode=200; observed status=canceled",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-010-admin-confirmed.html"
+    },
+    {
+      "testCaseId": "TC-API02-010",
+      "variant": "admin-pending",
+      "sourceDataFile": "data/TC-API02-010.json",
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "BLOCKED",
+      "classification": "POLICY_TBD_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-010 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-010 owner/ID unchanged",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "TBD TC-API02-010 route policy unresolved; responseCode=200; observed status=canceled",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-010 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-010 owner/ID unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TBD TC-API02-010 route policy unresolved; responseCode=200; observed status=canceled",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-010-admin-pending.html"
+    },
+    {
+      "testCaseId": "TC-API02-011",
+      "variant": "admin-nonowner-confirmed",
+      "sourceDataFile": "data/TC-API02-011.json",
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "BLOCKED",
+      "classification": "POLICY_TBD_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-011 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-011 owner/ID unchanged",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "TBD TC-API02-011 route policy unresolved; responseCode=404; observed status=confirmed",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-011 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-011 owner/ID unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TBD TC-API02-011 route policy unresolved; responseCode=404; observed status=confirmed",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 404,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-011-admin-nonowner-confirmed.html"
+    },
+    {
+      "testCaseId": "TC-API02-011",
+      "variant": "admin-nonowner-pending",
+      "sourceDataFile": "data/TC-API02-011.json",
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "BLOCKED",
+      "classification": "POLICY_TBD_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-011 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-011 owner/ID unchanged",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "TBD TC-API02-011 route policy unresolved; responseCode=404; observed status=pending",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-011 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-011 owner/ID unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TBD TC-API02-011 route policy unresolved; responseCode=404; observed status=pending",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 404,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-011-admin-nonowner-pending.html"
+    },
+    {
+      "testCaseId": "TC-API02-012",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "BLOCKED",
+      "classification": "POLICY_TBD_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-012 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-012 owner/ID unchanged",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "TBD TC-API02-012 route policy unresolved; responseCode=404; observed status=shipping",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-012 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-012 owner/ID unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TBD TC-API02-012 route policy unresolved; responseCode=404; observed status=shipping",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 404,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-012-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-013",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-013 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-013 credential rejected/order unchanged",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-013 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-013 credential rejected/order unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 401,
+          "authorization": "absent",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "absent"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-013-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-014",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-014 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-014 credential rejected/order unchanged",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-014 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-014 credential rejected/order unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 403,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-014-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-015",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-015 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-015 credential rejected/order unchanged",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-015 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-015 credential rejected/order unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 401,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-015-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-016",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-016 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-016 credential rejected/order unchanged",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-016 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-016 credential rejected/order unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 403,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-016-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-017",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 5,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-017 invalid-token readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-017 invalid token rejected/order unchanged",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "CHECKPOINT TC-API02-017 valid-token counterexample response",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "CHECKPOINT TC-API02-017 valid-token counterexample readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-017 valid-token counterexample transition",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-017 invalid-token readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-017 invalid token rejected/order unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "CHECKPOINT TC-API02-017 valid-token counterexample response",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "CHECKPOINT TC-API02-017 valid-token counterexample readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-017 valid-token counterexample transition",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 403,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        },
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 4,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-017-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-018",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 5,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-018 invalid-token readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-018 invalid token rejected/order unchanged",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "CHECKPOINT TC-API02-018 valid-token counterexample response",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "CHECKPOINT TC-API02-018 valid-token counterexample readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-018 valid-token counterexample transition",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-018 invalid-token readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-018 invalid token rejected/order unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "CHECKPOINT TC-API02-018 valid-token counterexample response",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "CHECKPOINT TC-API02-018 valid-token counterexample readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-018 valid-token counterexample transition",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 403,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        },
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 4,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-018-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-019",
+      "variant": "scheme-basic",
+      "sourceDataFile": "data/TC-API02-019.json",
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "FAIL",
+      "classification": "ORACLE_FAILURE_WITH_READBACK_EVIDENCE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-019 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-019 credential rejected/order unchanged",
+          "status": "FAIL",
+          "detail": "auth request not rejected or order changed"
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-019 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-019 credential rejected/order unchanged",
+          "status": "FAIL",
+          "detail": "auth request not rejected or order changed"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-019-scheme-basic.html"
+    },
+    {
+      "testCaseId": "TC-API02-019",
+      "variant": "scheme-token",
+      "sourceDataFile": "data/TC-API02-019.json",
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "FAIL",
+      "classification": "ORACLE_FAILURE_WITH_READBACK_EVIDENCE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-019 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-019 credential rejected/order unchanged",
+          "status": "FAIL",
+          "detail": "auth request not rejected or order changed"
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-019 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-019 credential rejected/order unchanged",
+          "status": "FAIL",
+          "detail": "auth request not rejected or order changed"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-019-scheme-token.html"
+    },
+    {
+      "testCaseId": "TC-API02-020",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-020 all 53 readbacks",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-020 all 53 fixtures unchanged",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-020 all 53 readbacks",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-020 all 53 fixtures unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 404,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 54,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-020-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-021",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-021 all 53 readbacks",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-021 all 53 fixtures unchanged",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-021 all 53 readbacks",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-021 all 53 fixtures unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 404,
+          "authorization": "present-redacted",
+          "contentType": "absent",
+          "pathTestDataMatch": true
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 54,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-021-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-022",
+      "variant": "id-negative-one",
+      "sourceDataFile": "data/TC-API02-022.json",
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-022 all 53 readbacks",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-022 all 53 fixtures unchanged",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-022 all 53 readbacks",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-022 all 53 fixtures unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 404,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 54,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-022-id-negative-one.html"
+    },
+    {
+      "testCaseId": "TC-API02-022",
+      "variant": "id-zero",
+      "sourceDataFile": "data/TC-API02-022.json",
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-022 all 53 readbacks",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-022 all 53 fixtures unchanged",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-022 all 53 readbacks",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-022 all 53 fixtures unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 404,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 54,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-022-id-zero.html"
+    },
+    {
+      "testCaseId": "TC-API02-023",
+      "variant": "id-12x",
+      "sourceDataFile": "data/TC-API02-023.json",
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-023 all 53 readbacks",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-023 all 53 fixtures unchanged",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-023 all 53 readbacks",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-023 all 53 fixtures unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 404,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 54,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-023-id-12x.html"
+    },
+    {
+      "testCaseId": "TC-API02-023",
+      "variant": "id-abc",
+      "sourceDataFile": "data/TC-API02-023.json",
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-023 all 53 readbacks",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-023 all 53 fixtures unchanged",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-023 all 53 readbacks",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-023 all 53 fixtures unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 404,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 54,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-023-id-abc.html"
+    },
+    {
+      "testCaseId": "TC-API02-024",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "BLOCKED",
+      "classification": "CHECKPOINT_EVIDENCE_INCOMPLETE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-024 all 53 readbacks",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-024 all 53 fixtures unchanged",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-024 all 53 readbacks",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-024 all 53 fixtures unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 404,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [
+        "newman-html-report-missing-unsanitized-file-not-retained"
+      ],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 54,
+      "report": null
+    },
+    {
+      "testCaseId": "TC-API02-025",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-025 all 53 readbacks",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-025 all 53 fixtures unchanged",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-025 all 53 readbacks",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-025 all 53 fixtures unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 404,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 54,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-025-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-026",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-026 all 53 readbacks",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-026 all 53 fixtures unchanged",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-026 all 53 readbacks",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-026 all 53 fixtures unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 404,
+          "authorization": "present-redacted",
+          "contentType": "absent",
+          "pathTestDataMatch": true
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 54,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-026-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-027",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "BLOCKED",
+      "classification": "POLICY_TBD_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-027 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-027 state and owner within audited observation",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "TBD TC-API02-027 accept/reject policy unresolved; responseCode=200; observed status=canceled",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-027 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-027 state and owner within audited observation",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TBD TC-API02-027 accept/reject policy unresolved; responseCode=200; observed status=canceled",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-027-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-028",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "BLOCKED",
+      "classification": "POLICY_TBD_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-028 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-028 state and owner within audited observation",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "TBD TC-API02-028 accept/reject policy unresolved; responseCode=200; observed status=canceled",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-028 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-028 state and owner within audited observation",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TBD TC-API02-028 accept/reject policy unresolved; responseCode=200; observed status=canceled",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "application/json"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-028-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-029",
+      "variant": "body-array",
+      "sourceDataFile": "data/TC-API02-029.json",
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "BLOCKED",
+      "classification": "POLICY_TBD_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-029 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-029 state and owner within audited observation",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "TBD TC-API02-029 accept/reject policy unresolved; responseCode=200; observed status=canceled",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-029 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-029 state and owner within audited observation",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TBD TC-API02-029 accept/reject policy unresolved; responseCode=200; observed status=canceled",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "application/json"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-029-body-array.html"
+    },
+    {
+      "testCaseId": "TC-API02-029",
+      "variant": "body-null",
+      "sourceDataFile": "data/TC-API02-029.json",
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "BLOCKED",
+      "classification": "POLICY_TBD_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-029 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-029 state and owner within audited observation",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "TBD TC-API02-029 accept/reject policy unresolved; responseCode=400; observed status=pending",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-029 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-029 state and owner within audited observation",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TBD TC-API02-029 accept/reject policy unresolved; responseCode=400; observed status=pending",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 400,
+          "authorization": "present-redacted",
+          "contentType": "application/json"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-029-body-null.html"
+    },
+    {
+      "testCaseId": "TC-API02-029",
+      "variant": "body-number",
+      "sourceDataFile": "data/TC-API02-029.json",
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "BLOCKED",
+      "classification": "POLICY_TBD_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-029 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-029 state and owner within audited observation",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "TBD TC-API02-029 accept/reject policy unresolved; responseCode=400; observed status=pending",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-029 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-029 state and owner within audited observation",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TBD TC-API02-029 accept/reject policy unresolved; responseCode=400; observed status=pending",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 400,
+          "authorization": "present-redacted",
+          "contentType": "application/json"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-029-body-number.html"
+    },
+    {
+      "testCaseId": "TC-API02-030",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "BLOCKED",
+      "classification": "ASSUMPTION_REQUIRES_HUMAN_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-030 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ASSUMPTION TC-API02-030 malformed JSON oracle",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-030 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ASSUMPTION TC-API02-030 malformed JSON oracle",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 400,
+          "authorization": "present-redacted",
+          "contentType": "application/json"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-030-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-031",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-031 readbacks",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-031 body ID integrity",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-031 readbacks",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-031 body ID integrity",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "application/json"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 3,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-031-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-032",
+      "variant": "content-type-omitted",
+      "sourceDataFile": "data/TC-API02-032.json",
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "BLOCKED",
+      "classification": "POLICY_TBD_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-032 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-032 state and owner within audited observation",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "TBD TC-API02-032 accept/reject policy unresolved; responseCode=200; observed status=canceled",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-032 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-032 state and owner within audited observation",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TBD TC-API02-032 accept/reject policy unresolved; responseCode=200; observed status=canceled",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent",
+          "rawBodyMatch": true,
+          "rawBodySource": "newman-request-event",
+          "rawBodyByteLength": 22,
+          "rawBodySha256": "[REDACTED]99358d3b73660dd38ee30338a37045ae22062c41f1be9df142285a615a6ae9"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-032-content-type-omitted.html"
+    },
+    {
+      "testCaseId": "TC-API02-032",
+      "variant": "content-type-text-plain",
+      "sourceDataFile": "data/TC-API02-032.json",
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "BLOCKED",
+      "classification": "POLICY_TBD_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-032 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-032 state and owner within audited observation",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "TBD TC-API02-032 accept/reject policy unresolved; responseCode=200; observed status=canceled",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-032 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-032 state and owner within audited observation",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TBD TC-API02-032 accept/reject policy unresolved; responseCode=200; observed status=canceled",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "text/plain",
+          "rawBodyMatch": true,
+          "rawBodySource": "newman-request-event",
+          "rawBodyByteLength": 22,
+          "rawBodySha256": "[REDACTED]99358d3b73660dd38ee30338a37045ae22062c41f1be9df142285a615a6ae9"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-032-content-type-text-plain.html"
+    },
+    {
+      "testCaseId": "TC-API02-033",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-033 readbacks",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-033 body user_id does not alter owners",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-033 readbacks",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-033 body user_id does not alter owners",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "application/json"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 3,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-033-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-034",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "BLOCKED",
+      "classification": "POLICY_TBD_REQUIRES_REVIEW",
+      "fixtureReset": "PASS",
+      "assertionCount": 5,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-034 foreign readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "CHECKPOINT TC-API02-034 absent response",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "CHECKPOINT TC-API02-034 sanitized comparison recorded",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "TBD TC-API02-034 sanitized response comparison=same",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-034 foreign owner unchanged",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-034 foreign readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "CHECKPOINT TC-API02-034 absent response",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "CHECKPOINT TC-API02-034 sanitized comparison recorded",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "TBD TC-API02-034 sanitized response comparison=same",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-034 foreign owner unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 404,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        },
+        {
+          "responseCode": 404,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 3,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-034-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-035",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-035 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-035 cancel transition and data",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-035 control unchanged",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-035 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-035 cancel transition and data",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-035 control unchanged",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 3,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-035-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-036",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-036 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-036 rejected and state retained",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-036 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-036 rejected and state retained",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 400,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-036-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-037",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "BLOCKED",
+      "classification": "CHECKPOINT_EVIDENCE_INCOMPLETE",
+      "fixtureReset": "PASS",
+      "assertionCount": 4,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-037 two cancel responses main=400 peer=200",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "CHECKPOINT TC-API02-037 actual overlap start=1796486148930 main-response=1796486148993 peer-done=1796486148943",
+          "status": "BLOCKED",
+          "detail": "CHECKPOINT_BLOCKED:no transport overlap evidence"
+        },
+        {
+          "name": "CHECKPOINT TC-API02-037 concurrent readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-037 final target/control",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-037 two cancel responses main=400 peer=200",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "CHECKPOINT TC-API02-037 actual overlap start=1796486148930 main-response=1796486148993 peer-done=1796486148943",
+          "status": "BLOCKED",
+          "detail": "CHECKPOINT_BLOCKED:no transport overlap evidence"
+        },
+        {
+          "checkpoint": "CHECKPOINT TC-API02-037 concurrent readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-037 final target/control",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        },
+        {
+          "responseCode": 400,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "concurrencyEvidence": {
+        "mainRequestStart": 1796486148972,
+        "peerRequestStart": null,
+        "peerRequestDone": null,
+        "overlapProven": false
+      },
+      "executionIssues": [],
+      "checkpointIssues": [
+        "checkpoint-blocked",
+        "concurrency-overlap-evidence-missing"
+      ],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 4,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-037-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-038",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 2,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-038 readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-038 cancel transition and data fields=id,user_id,total_amount,shipping_address,created_at,status",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-038 readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-038 cancel transition and data fields=id,user_id,total_amount,shipping_address,created_at,status",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-038-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-039",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "FAIL",
+      "classification": "ORACLE_FAILURE_WITH_READBACK_EVIDENCE",
+      "fixtureReset": "PASS",
+      "assertionCount": 3,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-039 A readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-039 A preserves shipping",
+          "status": "FAIL",
+          "detail": "A changed state or was not rejected"
+        },
+        {
+          "name": "CHECKPOINT_BLOCKED TC-API02-039 B skipped because A precondition failed",
+          "status": "BLOCKED",
+          "detail": "CHECKPOINT_BLOCKED:B skipped because A precondition failed"
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-039 A readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-039 A preserves shipping",
+          "status": "FAIL",
+          "detail": "A changed state or was not rejected"
+        },
+        {
+          "checkpoint": "CHECKPOINT_BLOCKED TC-API02-039 B skipped because A precondition failed",
+          "status": "BLOCKED",
+          "detail": "CHECKPOINT_BLOCKED:B skipped because A precondition failed"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [
+        "checkpoint-blocked"
+      ],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 2,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-039-single.html"
+    },
+    {
+      "testCaseId": "TC-API02-040",
+      "variant": "single",
+      "sourceDataFile": null,
+      "planned": true,
+      "attempted": true,
+      "completed": true,
+      "executionState": "COMPLETED",
+      "status": "PASS",
+      "classification": "NONE",
+      "fixtureReset": "PASS",
+      "assertionCount": 5,
+      "assertions": [
+        {
+          "name": "CHECKPOINT TC-API02-040 A readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-040 A/control state",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "CHECKPOINT TC-API02-040 B request",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "CHECKPOINT TC-API02-040 final readback",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "name": "ORACLE TC-API02-040 A/B final states",
+          "status": "PASS",
+          "detail": ""
+        }
+      ],
+      "actualResult": [
+        {
+          "checkpoint": "CHECKPOINT TC-API02-040 A readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-040 A/control state",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "CHECKPOINT TC-API02-040 B request",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "CHECKPOINT TC-API02-040 final readback",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "checkpoint": "ORACLE TC-API02-040 A/B final states",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "requestObservations": [
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        },
+        {
+          "responseCode": 200,
+          "authorization": "present-redacted",
+          "contentType": "absent"
+        }
+      ],
+      "executionIssues": [],
+      "checkpointIssues": [],
+      "headerEvidence": [
+        {
+          "historyAvailable": true,
+          "studentHeader": "present-correct",
+          "authorization": "present-redacted"
+        }
+      ],
+      "requestCount": 8,
+      "report": "reports/api02-20261205T155449764Z/TC-API02-040-single.html"
+    }
+  ]
+}
