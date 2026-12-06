@@ -2791,19 +2791,6 @@ Tuân thủ AGENTS.md, ghi nhận AI Audit, không tạo tài liệu trung gian,
 Báo cáo kết quả cập nhật và dừng.
 ~~~~
 
-### Output đầy đủ của AI
-
-~~~~text
-Đã cập nhật [HW06-Test-Cases.xlsx](/E:/KiemThu/HW06/test-cases/HW06-Test-Cases.xlsx), chỉ điền Actual Result và Status cho 40 dòng trong sheet API02. Các variant DDT được ghi riêng trong cùng ô Actual Result.
-
-Kết quả theo Test Case ID: **24 PASS, 3 FAIL, 13 BLOCKED**. Theo 48 lượt thực thi: **26 PASS, 4 FAIL, 18 BLOCKED**.
-
-TC-024 được ghi BLOCKED do thiếu Newman HTML report dù hai assertion PASS; TC-037 do chưa có bằng chứng overlap; các case assumption/policy TBD ghi rõ quan sát và lý do chưa kết luận. TC-039 ghi A FAIL và B không thực thi vì tiền điều kiện bị phá vỡ.
-
-Các công thức Summary được giữ nguyên và kiểm tra lại: API02 là 40 case (24/3/13); tổng hai API là 95 case (54 PASS, 11 FAIL, 30 BLOCKED). API01, Test Data, Expected Result và report lịch sử được giữ nguyên. Không chạy lại Newman.
-
-**Giới hạn bằng chứng:** report TC-API02-003 chỉ nêu assertion thất bại (“invalid transition changed state or was not rejected”) và responseCode=200; không cung cấp trạng thái cụ thể sau request, nên Actual Result ghi nhận giới hạn này thay vì suy diễn.
-~~~~
 ## Tương tác tiếp theo
 
 ### Tên công cụ AI
@@ -3141,4 +3128,261 @@ Tuân thủ AGENTS.md, không tạo tài liệu trung gian, không commit hoặc
 Summary được cập nhật bằng công thức: API03 có 40 case (35 AI-generated, 5 Student-extended); toàn workbook có 135 case, gồm 120 AI-generated và 15 Student-extended. Kết quả hiện tại vẫn là 40 NOT RUN, 54 PASS, 11 FAIL và 30 BLOCKED.
 
 Đã xác minh công thức và dữ liệu API01/API02 được giữ nguyên; không sửa các file Markdown. Nguồn 5 case được ghi trung thực là Student-extended (AI-assisted); AI hỗ trợ tổng hợp chúng vào workbook. Không tạo file trung gian trong repository, không commit hoặc push.
+~~~~
+
+### Output đầy đủ của AI
+
+~~~~text
+Đã cập nhật [HW06-Test-Cases.xlsx](/E:/KiemThu/HW06/test-cases/HW06-Test-Cases.xlsx), chỉ điền Actual Result và Status cho 40 dòng trong sheet API02. Các variant DDT được ghi riêng trong cùng ô Actual Result.
+
+Kết quả theo Test Case ID: **24 PASS, 3 FAIL, 13 BLOCKED**. Theo 48 lượt thực thi: **26 PASS, 4 FAIL, 18 BLOCKED**.
+
+TC-024 được ghi BLOCKED do thiếu Newman HTML report dù hai assertion PASS; TC-037 do chưa có bằng chứng overlap; các case assumption/policy TBD ghi rõ quan sát và lý do chưa kết luận. TC-039 ghi A FAIL và B không thực thi vì tiền điều kiện bị phá vỡ.
+
+Các công thức Summary được giữ nguyên và kiểm tra lại: API02 là 40 case (24/3/13); tổng hai API là 95 case (54 PASS, 11 FAIL, 30 BLOCKED). API01, Test Data, Expected Result và report lịch sử được giữ nguyên. Không chạy lại Newman.
+
+**Giới hạn bằng chứng:** report TC-API02-003 chỉ nêu assertion thất bại (“invalid transition changed state or was not rejected”) và responseCode=200; không cung cấp trạng thái cụ thể sau request, nên Actual Result ghi nhận giới hạn này thay vì suy diễn.
+~~~~
+
+## Tương tác tiếp theo
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-12-06 11:18:51 (Asia/Saigon).
+
+### Prompt đầy đủ của sinh viên
+
+~~~~text
+Bắt đầu Step 4 — Execute API03: POST /api/products.
+
+Đọc AGENTS.md, source SUT, toàn bộ 4 file thiết kế API03 và sheet API03 trong Excel.
+
+Tham khảo scripts/prepare-api01-fixtures.mjs và scripts/prepare-api02-fixtures.mjs để tái sử dụng những cơ chế đã hoạt động.
+
+Tạo scripts/prepare-api03-fixtures.mjs hỗ trợ setup, reset và cleanup.
+
+Yêu cầu:
+
+1. Môi trường
+
+- Chỉ sử dụng disposable SUT trong .runtime/.
+- Không sửa hoặc reset source SUT gốc.
+- Kiểm soát backend process và port ownership.
+- Không dừng tiến trình không thuộc disposable SUT.
+
+2. Fixture
+
+- Admin và User U1 có JWT hợp lệ.
+- JWT hết hạn, JWT sai chữ ký, JWT thiếu role claim và JWT có role Admin (chữ hoa A).
+- Hai category tồn tại C1 và C2.
+- C_ABSENT đã xác minh không tồn tại.
+- Category fixture riêng phục vụ TC-039.
+- Product control phục vụ TC-037.
+- Snapshot đầy đủ sản phẩm nền.
+
+3. Data integrity
+
+- Reset độc lập trước mỗi case/DDT variant.
+- Kiểm tra toàn bộ snapshot delta, không chỉ marker, đặc biệt khi name bị thiếu, null, rỗng hoặc vượt độ dài.
+- Bảo đảm dữ liệu kiểm thử gửi thực tế đúng với thiết kế và Human Audit.
+- Xóa đúng sản phẩm phát sinh từ lượt kiểm thử, kể cả khi request đáng lẽ phải bị từ chối nhưng SUT vẫn tạo sản phẩm.
+- Không xóa hoặc sửa nhầm dữ liệu nền.
+- Hỗ trợ chuỗi nhiều request của TC-038 và fixture category bị xóa của TC-039.
+
+4. Security và evidence
+
+- Mọi HTTP request mục tiêu và hỗ trợ có X-Student-Id: 23120274.
+- Không ghi JWT, password hoặc signing key vào repository/report.
+- Sử dụng environment/state tạm tương tự API01/API02.
+
+Cho phép tự chạy setup, reset và cleanup trên disposable SUT để kiểm chứng runtime. Không chỉ kiểm tra cú pháp.
+
+Chỉ triển khai Fixture Script ở bước này. Chưa tạo Collection, DDT hoặc Newman Runner.
+
+Không sửa test case đã duyệt, Excel, API01/API02 hoặc report lịch sử.
+
+Tuân thủ AGENTS.md, ghi AI Audit, không tạo tài liệu trung gian, không commit hoặc push.
+
+Báo cáo danh sách fixture, cách sử dụng và kết quả kiểm chứng thực tế.
+~~~~
+
+### Output đầy đủ của AI
+
+~~~~text
+Đã tạo [scripts/prepare-api03-fixtures.mjs](E:/KiemThu/HW06/scripts/prepare-api03-fixtures.mjs) với các lệnh `setup`, `reset` và `cleanup`.
+
+Fixture gồm Admin/U1 và JWT hợp lệ; JWT hết hạn, sai chữ ký, thiếu role và role `Admin`; C1/C2; category C_ABSENT đã xác minh không tồn tại; category riêng TC-039; product control P0; snapshot đầy đủ sản phẩm và category. State và Newman environment được lưu tạm ngoài repository, không lưu signing key hoặc password. Mọi HTTP request hỗ trợ gửi `X-Student-Id: 23120274`.
+
+Kiểm chứng thực tế: `node --check` thành công; `setup`, `reset` và `cleanup` hoàn tất. Setup xác minh JWT Admin/U1 qua API và các fixture qua database/readback. Reset khôi phục snapshot đầy đủ, gồm row bị sửa, bị xóa hoặc phát sinh. Cleanup khôi phục snapshot trước setup, xóa state/environment và dừng backend do script khởi chạy. Sau cleanup không còn listener trên port 3000 (chỉ còn kết nối `TIME_WAIT`); database nguồn được xác minh không đổi.
+
+Trong smoke test ban đầu, Windows chặn truy vấn `Get-CimInstance`; đã sửa xác minh tiến trình do script tự khởi chạy bằng PID, thời điểm tạo và đường dẫn executable, còn listener có sẵn chỉ được nhận diện khi xác minh được command line. Một lần setup tiếp theo phát hiện lỗi tên hàm snapshot (`dbSnapshot`); đã sửa thành `snapshotDb` và chạy lại đủ ba lệnh thành công.
+
+Giới hạn: chưa tạo Collection/DDT/Runner và chưa thực thi 40 test case. Source hiện không gắn authentication middleware cho `POST /api/products`; đây là quan sát implementation, không được dùng để thay đổi requirement hoặc oracle.
+
+Không tạo tài liệu trung gian, không sửa Excel/API01/API02/source SUT, không commit hoặc push.
+~~~~
+
+
+## Tương tác tiếp theo
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-12-06 12:21:03 (Asia/Saigon).
+
+### Prompt đầy đủ của sinh viên
+
+~~~~text
+Tiếp tục Step 4 — Execute API03: POST /api/products.
+
+Đọc AGENTS.md, source SUT, toàn bộ 4 file thiết kế API03 và sheet API03 trong Excel. Tham khảo Collection và Runner của API01/API02, đặc biệt các bản sửa lỗi runtime cuối cùng của API02.
+
+Triển khai:
+
+1. collections/HW06-API03-POST-products.postman_collection.json
+- Đầy đủ 40 Test Case ID từ TC-API03-001 đến TC-API03-040.
+- Áp dụng correction đã duyệt trong Human Audit.
+- Sử dụng đúng fixture, test data và oracle.
+- Mọi request mục tiêu và hỗ trợ có X-Student-Id: 23120274.
+- Tách assertion nghiệp vụ, checkpoint và policy TBD.
+- Không sử dụng HTTP status hoặc response schema chưa được đặc tả làm oracle bắt buộc.
+
+2. DDT
+- Tạo các file data/TC-API03-*.json tương ứng với các case DDT đã duyệt.
+- Bảo toàn JSON type, missing field, null, empty string và độ dài name.
+- Kiểm tra request thực gửi khớp test data.
+
+3. scripts/run-api03.mjs
+- Tích hợp Fixture Script setup/reset/cleanup.
+- Reset độc lập trước mỗi case hoặc variant.
+- Xuất Newman HTML report, index.html và summary.json.
+- Tổng hợp kết quả theo execution và Test Case ID.
+- Bổ sung npm scripts test:api03 và test:api03:smoke.
+- Hỗ trợ preflight và chạy riêng case để debug runtime.
+
+4. Các checkpoint quan trọng
+- TC-005/006/007/008/009: kiểm tra toàn bộ snapshot delta, không chỉ marker.
+- TC-011: nếu chưa có UI evidence phù hợp thì giữ checkpoint SEC-04 BLOCKED.
+- TC-012: phân biệt side-effect check và bằng chứng parameterized query từ source.
+- TC-031/032/033/034/040: kiểm tra đúng Authorization và JWT thực gửi.
+- TC-037: xác minh product control không bị ghi đè hoặc thay đổi.
+- TC-038: kiểm tra hậu điều kiện sau từng request Valid → Invalid → Valid.
+- TC-039: xác minh category thực sự tồn tại trước khi xóa và không còn tồn tại trước POST.
+
+5. Tránh các lỗi từng gặp ở API02
+- Không nhầm biến, fixture ID hoặc control ID.
+- Không để assertion name không đồng bộ với Runner.
+- Không để redaction che Test Case ID, report path hoặc metadata không nhạy cảm.
+- Không để JWT, password hoặc signing key xuất hiện trong report.
+- Exception của một lượt phải được ghi nhận rõ ràng; chỉ tiếp tục khi fixture reset và môi trường vẫn an toàn.
+- Không để policy TBD che khuất FAIL của oracle nghiệp vụ đã xác định.
+- Không thay đổi oracle để tăng tỷ lệ PASS.
+
+6. Kiểm chứng
+- Kiểm tra syntax, Collection JSON, script nhúng, DDT mapping và preflight.
+- Cho phép tự chạy Smoke Test và chạy riêng case trên disposable SUT để xác minh runtime.
+- Smoke Test cần đại diện cho create hợp lệ, validation, authentication, DDT và chuỗi request phức tạp.
+- Tự debug các lỗi implementation phát hiện được trước khi bàn giao.
+- FAIL do lỗi thực tế của SUT không phải lý do để sửa oracle.
+- Chưa chạy Full Execute chính thức; sinh viên sẽ tự chạy để lấy bằng chứng.
+
+Không sửa source SUT, test case đã duyệt, Excel, API01/API02 hoặc report lịch sử.
+
+Tuân thủ AGENTS.md, ghi AI Audit, không tạo tài liệu trung gian, không commit hoặc push.
+
+Báo cáo danh sách file, số test case, số DDT variant, tổng execution, kết quả kiểm chứng runtime và các giới hạn còn tồn tại.
+~~~~
+
+### Output đầy đủ của AI
+
+~~~~text
+Đã triển khai Collection, DDT và Newman Runner cho API03. Không sửa source SUT, Excel, test case đã duyệt, API01/API02 hoặc report lịch sử; không commit/push.
+
+**File triển khai:**
+- `collections/HW06-API03-POST-products.postman_collection.json` — 40 folder/case, từ TC-API03-001 đến TC-API03-040.
+- `data/TC-API03-013.json`, `data/TC-API03-014.json`, `data/TC-API03-022.json`, `data/TC-API03-029.json`, `data/TC-API03-031.json`, `data/TC-API03-032.json` — 6 file DDT, tổng 20 variant.
+- `scripts/run-api03.mjs` — setup/reset/cleanup, chạy full/smoke/case riêng, preflight, báo cáo và tổng hợp trạng thái.
+- `package.json` — thêm `test:api03` và `test:api03:smoke`.
+- `audit/ai-audit-report.md` — ghi nhận tương tác này.
+
+**Kiểm tra tĩnh:** Collection và `package.json` parse được; `node --check scripts/run-api03.mjs` thành công; preflight xác nhận 40 ID, 6 DDT file, 20 variant, 54 execution full và 19 execution smoke. Request được kiểm tra có header `X-Student-Id: 23120274`.
+
+**Runtime:** TC-API03-001 chạy riêng thành công: 1 PASS. Smoke chạy đủ 19/19 lượt, có 19 Newman HTML report cùng `index.html` và `summary.json` tại [reports/api03-smoke-20261206T051918083Z/](E:/KiemThu/HW06/reports/api03-smoke-20261206T051918083Z/). Kết quả: 3 PASS, 15 FAIL, 1 BLOCKED theo execution; 3 Test Case ID PASS, 9 FAIL, 1 BLOCKED. TC-API03-011 BLOCKED vì smoke không có bằng chứng render UI cho SEC-04. Các FAIL được giữ theo oracle đã duyệt và có readback/bằng chứng; nổi bật là SUT vẫn tạo sản phẩm trong các lượt bị yêu cầu từ chối, gồm biến thể Authorization không hợp lệ và giá âm ở bước B của TC-038. Đây là kết quả thực nghiệm trên disposable SUT, chưa phải bug report.
+
+Trong quá trình debug đã sửa lỗi harness: resolve placeholder ghi nhầm biến; assertion price tham chiếu nhầm `created.price`; TC-038 dùng body null ở snapshot request đầu và thiếu Authorization khởi tạo; TC-039 chưa lưu product baseline/đặt cờ baseline; Runner được sửa để lấy raw body từ Newman request event và nhận diện checkpoint theo từng bước chain. Oracle không bị thay đổi.
+
+Report smoke cuối không có chuỗi dạng JWT; Newman environment tạm đã được xóa và sau cleanup port 3000 không còn LISTENING (chỉ còn TIME_WAIT). TC-012 có kết quả PASS gồm side-effect check và quan sát source parameterized query. Không chạy Full Execute; 54 là số execution dự kiến.
+
+**Giới hạn:** TC-API03-011 cần bằng chứng UI riêng để kết luận SEC-04. Full Execute chưa chạy. Smoke FAIL phản ánh kết quả quan sát của SUT theo test oracle, không phải tự xác nhận lỗi đã được sửa.
+~~~~
+## Tương tác tiếp theo
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-12-06 12:53:24 (Asia/Saigon).
+
+### Prompt đầy đủ của sinh viên
+
+~~~~text
+Full Execute API03 đã hoàn thành 54/54 lượt.
+
+Sử dụng report chính thức:
+reports/api03-20261206T052501081Z/
+
+Cập nhật test-cases/HW06-Test-Cases.xlsx:
+
+- Điền Actual Result và Status cho toàn bộ 40 test case API03 dựa trên summary.json và bằng chứng thực thi.
+- Actual Result phải viết bằng tiếng Việt, nhất quán với API01/API02; giữ nguyên thuật ngữ kỹ thuật, HTTP status và tên DDT variant.
+- Ghi riêng kết quả từng DDT variant.
+- Giữ nguyên kết quả chính thức theo Test Case ID: 11 PASS, 20 FAIL, 9 BLOCKED.
+- Theo lượt thực thi: 11 PASS, 26 FAIL, 17 BLOCKED.
+- TC-011 giữ BLOCKED vì thiếu UI evidence SEC-04.
+- TC-030 giữ BLOCKED vì Authorization header thực gửi không khớp test data.
+- Các case assumption/policy TBD giữ BLOCKED và ghi rõ quan sát.
+- TC-038 ghi kết quả riêng từng bước A, B, C.
+- TC-040 phân biệt request JWT sai chữ ký và request positive control.
+- Không suy diễn kết quả vượt quá bằng chứng.
+
+Cập nhật và kiểm tra công thức Summary toàn bộ workbook:
+
+- API01: 55 case — 30 PASS, 8 FAIL, 17 BLOCKED.
+- API02: 40 case — 24 PASS, 3 FAIL, 13 BLOCKED.
+- API03: 40 case — 11 PASS, 20 FAIL, 9 BLOCKED.
+- Tổng: 135 case — 65 PASS, 31 FAIL, 39 BLOCKED.
+- AI-generated: 120 case.
+- Student-extended: 15 case.
+- NOT RUN: 0.
+
+Giữ nguyên API01/API02, Expected Result, Test Data và cấu trúc workbook.
+
+Không sửa source SUT, Collection, Runner hoặc report lịch sử. Không chạy lại Newman.
+
+Tuân thủ AGENTS.md, ghi AI Audit, không tạo tài liệu trung gian, không commit hoặc push.
+~~~~
+
+### Output đầy đủ của AI
+
+~~~~text
+Đã cập nhật `test-cases/HW06-Test-Cases.xlsx` từ summary.json và bằng chứng trong report chính thức. Không chạy lại Newman; không sửa SUT, Collection, Runner hoặc report lịch sử; không commit/push.
+
+Sheet API03 có đủ 40 ID, Actual Result và Status đã được điền. Kết quả: 11 PASS, 20 FAIL, 9 BLOCKED theo Test Case ID; theo 54 lượt là 11 PASS, 26 FAIL, 17 BLOCKED. Các DDT variant được ghi riêng. TC-011 nêu thiếu UI evidence SEC-04; TC-030 nêu Authorization header thực gửi không khớp test data; TC-038 ghi riêng bước A, B, C; TC-040 tách request JWT sai chữ ký và positive control.
+
+Summary được tính lại bằng công thức: API01 55 case (30/8/17), API02 40 case (24/3/13), API03 40 case (11/20/9), tổng 135 case gồm 65 PASS, 31 FAIL, 39 BLOCKED; AI-generated 120, Student-extended 15, NOT RUN 0. Actual Result còn trống: 0.
+
+Đã kiểm tra 40 ID API03 không trùng, công thức Summary được giữ nguyên và cho kết quả yêu cầu. Nội dung, công thức của API01/API02 và các cột Expected Result, Test Data được giữ nguyên.
+
+Với các case policy/assumption TBD, report ghi HTTP 200 và các checkpoint snapshot/readback cần thiết, nhưng không lưu delta/field sản phẩm phát sinh đủ chi tiết để xác định số lượng hoặc giá trị record mới. Actual Result ghi rõ giới hạn bằng chứng và giữ BLOCKED, không tự kết luận side effect.
+
+Giới hạn có sẵn trong Summary: tiêu đề tổng hợp tại Summary!A39:B40 bị cắt/chồng khi hiển thị. Lỗi bố cục này đã có trước lần chỉnh sửa và không được thay đổi trong phạm vi công việc. Script formula checker không chạy được vì máy không cài Python; công thức và kết quả Summary đã được tính lại, mở lại và xác minh bằng Artifact Tool.
 ~~~~

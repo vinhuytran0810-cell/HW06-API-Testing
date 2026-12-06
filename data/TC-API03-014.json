@@ -1,0 +1,22 @@
+[
+  {
+    "variant": "imageUrl-omitted",
+    "requestBody": "{\"name\":\"M14\",\"price\":100000,\"description\":\"D14\",\"category_id\":\"__C1__\"}",
+    "authMode": "admin"
+  },
+  {
+    "variant": "imageUrl-null",
+    "requestBody": "{\"name\":\"M14\",\"price\":100000,\"description\":\"D14\",\"imageUrl\":null,\"category_id\":\"__C1__\"}",
+    "authMode": "admin"
+  },
+  {
+    "variant": "imageUrl-number",
+    "requestBody": "{\"name\":\"M14\",\"price\":100000,\"description\":\"D14\",\"imageUrl\":5,\"category_id\":\"__C1__\"}",
+    "authMode": "admin"
+  },
+  {
+    "variant": "imageUrl-malformed",
+    "requestBody": "{\"name\":\"M14\",\"price\":100000,\"description\":\"D14\",\"imageUrl\":\"not-a-url\",\"category_id\":\"__C1__\"}",
+    "authMode": "admin"
+  }
+]

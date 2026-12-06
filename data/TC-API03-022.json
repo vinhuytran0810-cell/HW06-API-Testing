@@ -1,0 +1,17 @@
+[
+  {
+    "variant": "price-boolean-false",
+    "requestBody": "{\"name\":\"M22\",\"price\":false,\"description\":\"D22\",\"imageUrl\":\"https://example.invalid/m22.png\",\"category_id\":\"__C1__\"}",
+    "authMode": "admin"
+  },
+  {
+    "variant": "price-array",
+    "requestBody": "{\"name\":\"M22\",\"price\":[],\"description\":\"D22\",\"imageUrl\":\"https://example.invalid/m22.png\",\"category_id\":\"__C1__\"}",
+    "authMode": "admin"
+  },
+  {
+    "variant": "price-object",
+    "requestBody": "{\"name\":\"M22\",\"price\":{},\"description\":\"D22\",\"imageUrl\":\"https://example.invalid/m22.png\",\"category_id\":\"__C1__\"}",
+    "authMode": "admin"
+  }
+]

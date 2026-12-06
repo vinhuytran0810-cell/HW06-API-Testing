@@ -5,6 +5,10 @@
   },
   "scripts": {
     "test:api01": "node scripts/run-api01.mjs",
-    "test:api01:smoke": "node scripts/run-api01.mjs --smoke"
+    "test:api01:smoke": "node scripts/run-api01.mjs --smoke",
+    "test:api02": "node scripts/run-api02.mjs",
+    "test:api02:smoke": "node scripts/run-api02.mjs --smoke",
+    "test:api03": "node scripts/run-api03.mjs",
+    "test:api03:smoke": "node scripts/run-api03.mjs --smoke"
   }
 }

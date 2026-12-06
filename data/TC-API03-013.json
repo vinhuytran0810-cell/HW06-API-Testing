@@ -1,0 +1,22 @@
+[
+  {
+    "variant": "description-omitted",
+    "requestBody": "{\"name\":\"M13\",\"price\":100000,\"imageUrl\":\"https://example.invalid/m13.png\",\"category_id\":\"__C1__\"}",
+    "authMode": "admin"
+  },
+  {
+    "variant": "description-null",
+    "requestBody": "{\"name\":\"M13\",\"price\":100000,\"description\":null,\"imageUrl\":\"https://example.invalid/m13.png\",\"category_id\":\"__C1__\"}",
+    "authMode": "admin"
+  },
+  {
+    "variant": "description-number",
+    "requestBody": "{\"name\":\"M13\",\"price\":100000,\"description\":7,\"imageUrl\":\"https://example.invalid/m13.png\",\"category_id\":\"__C1__\"}",
+    "authMode": "admin"
+  },
+  {
+    "variant": "description-array",
+    "requestBody": "{\"name\":\"M13\",\"price\":100000,\"description\":[],\"imageUrl\":\"https://example.invalid/m13.png\",\"category_id\":\"__C1__\"}",
+    "authMode": "admin"
+  }
+]

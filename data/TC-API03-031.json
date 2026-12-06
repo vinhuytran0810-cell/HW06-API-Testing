@@ -1,0 +1,22 @@
+[
+  {
+    "variant": "malformed-bearer",
+    "requestBody": "{\"name\":\"M31\",\"price\":100000,\"description\":\"D31\",\"imageUrl\":\"https://example.invalid/m31.png\",\"category_id\":\"__C1__\"}",
+    "authMode": "malformedBearer"
+  },
+  {
+    "variant": "expired-bearer",
+    "requestBody": "{\"name\":\"M31\",\"price\":100000,\"description\":\"D31\",\"imageUrl\":\"https://example.invalid/m31.png\",\"category_id\":\"__C1__\"}",
+    "authMode": "expiredAdmin"
+  },
+  {
+    "variant": "scheme-basic",
+    "requestBody": "{\"name\":\"M31\",\"price\":100000,\"description\":\"D31\",\"imageUrl\":\"https://example.invalid/m31.png\",\"category_id\":\"__C1__\"}",
+    "authMode": "basicAdmin"
+  },
+  {
+    "variant": "scheme-token",
+    "requestBody": "{\"name\":\"M31\",\"price\":100000,\"description\":\"D31\",\"imageUrl\":\"https://example.invalid/m31.png\",\"category_id\":\"__C1__\"}",
+    "authMode": "tokenAdmin"
+  }
+]

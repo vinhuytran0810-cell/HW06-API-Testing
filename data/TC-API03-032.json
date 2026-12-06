@@ -1,0 +1,12 @@
+[
+  {
+    "variant": "role-claim-missing",
+    "requestBody": "{\"name\":\"M32\",\"price\":100000,\"description\":\"D32\",\"imageUrl\":\"https://example.invalid/m32.png\",\"category_id\":\"__C1__\"}",
+    "authMode": "roleMissingAdmin"
+  },
+  {
+    "variant": "role-claim-Admin",
+    "requestBody": "{\"name\":\"M32\",\"price\":100000,\"description\":\"D32\",\"imageUrl\":\"https://example.invalid/m32.png\",\"category_id\":\"__C1__\"}",
+    "authMode": "roleUpperAdmin"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "variant": "category-boolean-false",
+    "requestBody": "{\"name\":\"M29\",\"price\":100000,\"description\":\"D29\",\"imageUrl\":\"https://example.invalid/m29.png\",\"category_id\":false}",
+    "authMode": "admin",
+    "oraclePolicy": "TBD"
+  },
+  {
+    "variant": "category-array",
+    "requestBody": "{\"name\":\"M29\",\"price\":100000,\"description\":\"D29\",\"imageUrl\":\"https://example.invalid/m29.png\",\"category_id\":[__C1__]}",
+    "authMode": "admin",
+    "oraclePolicy": "TBD"
+  },
+  {
+    "variant": "category-object",
+    "requestBody": "{\"name\":\"M29\",\"price\":100000,\"description\":\"D29\",\"imageUrl\":\"https://example.invalid/m29.png\",\"category_id\":{\"id\":__C1__}}",
+    "authMode": "admin",
+    "oraclePolicy": "TBD"
+  }
+]
