@@ -2973,3 +2973,172 @@ Issue #3 hiện có: https://github.com/vinhuytran0810-cell/HW06-API-Testing/iss
 
 AI Audit đã được ghi nhận. Sau khi GitHub CLI được xác thực lại hoặc phiên trình duyệt khả dụng, có thể tiếp tục hai thao tác đã được bạn cho phép.
 ~~~~
+## Tương tác tiếp theo
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-12-06 10:12:19 (Asia/Saigon).
+
+### Prompt đầy đủ của sinh viên
+
+~~~~text
+Bắt đầu API03 thuộc HW06 API Testing.
+
+API được chọn:
+
+- API ID: API03
+- Pool C
+- POST /api/products
+- Chức năng: Admin tạo sản phẩm mới
+- Requirement chính: FR-15
+
+Sử dụng Agent Skill tại .agents/skills/api-test-generator/SKILL.md.
+
+Đọc AGENTS.md, API specification, source SUT, các requirement FR và SEC liên quan. Tham khảo cấu trúc test-cases/api-02/ để bảo đảm nhất quán.
+
+Thực hiện liên tục đầy đủ 7 bước của Agent Skill:
+
+1. API Contract Analysis.
+2. Domain Partitioning và Boundary Value Analysis.
+3. State Transition Analysis.
+4. Security Analysis.
+5. Response Schema Analysis.
+6. Test Case Generation.
+7. Quality Check.
+
+Yêu cầu:
+
+- Sinh 35 AI-generated test case, ID từ TC-API03-001 đến TC-API03-035.
+- Bao phủ toàn bộ input parameter, các domain partition, boundary, authentication, authorization, business rules, data integrity và response schema liên quan.
+- Phân tích các SEC requirement thực sự áp dụng.
+- Tách biệt requirement đã xác định, assumption và TBD.
+- Không sử dụng hành vi implementation hiện tại làm oracle nếu mâu thuẫn với requirement.
+- Không tự đặt thêm business rule khi đặc tả không quy định.
+- Thiết kế fixture và checkpoint phù hợp để xác minh side effect khi tạo sản phẩm.
+- Sử dụng DDT khi phù hợp, không tạo test case trùng lặp.
+- Mọi request kiểm thử và request hỗ trợ sau này phải có X-Student-Id: 23120274.
+- Nội dung mô tả bằng tiếng Việt, giữ nguyên thuật ngữ kỹ thuật tiếng Anh.
+
+Chỉ tạo hai file:
+
+- test-cases/api-03/01-test-analysis.md: chứa kết quả phân tích và Quality Check.
+- test-cases/api-03/02-ai-generated-test-cases.md: chứa 35 test case AI sinh ra theo cấu trúc API02.
+
+Lưu đầy đủ quá trình sử dụng AI theo yêu cầu AI Audit Report.
+
+Không thực hiện Human Audit, Student Extended Test Cases, Excel, Fixture Script, Postman Collection hoặc Newman ở bước này.
+
+Không sửa source SUT, Agent Skill, API01 hoặc API02. Không tạo tài liệu trung gian, không commit hoặc push.
+
+Báo cáo kết quả và dừng để tôi duyệt.
+~~~~
+
+### Output đầy đủ của AI
+
+~~~~text
+Đã hoàn thành đủ 7 bước cho API03. Tạo hai file: [01-test-analysis.md](/E:/KiemThu/HW06/test-cases/api-03/01-test-analysis.md) và [02-ai-generated-test-cases.md](/E:/KiemThu/HW06/test-cases/api-03/02-ai-generated-test-cases.md).
+
+Bộ test có 35 ID liên tục, TC-API03-001 đến TC-API03-035. Coverage gồm contract, Domain Partitioning/BVA cho name, price và category; hậu điều kiện tạo sản phẩm và bất biến dữ liệu; Authentication/Authorization; các SEC áp dụng; và checkpoint response/readback. Quality Check ghi nhận 28 case có oracle nghiệp vụ chính xác định, 5 case còn TBD về null/whitespace name, description/imageUrl và string category ID, cùng 2 checkpoint bảo mật cần bằng chứng bổ sung: UI render cho SEC-04 và bằng chứng cơ chế truy vấn cho SEC-05.
+
+Các điểm chưa được đặc tả được giữ là TBD; hành vi source được tách riêng và không dùng thay oracle. Chưa thực hiện Human Audit hoặc Execute, chưa tạo Collection/fixture/Excel/Newman, không sửa SUT hay API01/API02, không commit hoặc push.
+~~~~
+## Tương tác tiếp theo
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-12-06 10:24:51 (Asia/Saigon).
+
+### Prompt đầy đủ của sinh viên
+
+~~~~text
+Hoàn thiện Step 2 — Human Audit cho API03.
+
+Sinh viên đã duyệt kết quả:
+
+- VALID: 23 case.
+- INVALID: 0 case.
+- INCOMPLETE: 12 case.
+
+Các case INCOMPLETE và hướng hiệu chỉnh:
+
+- TC-005: kiểm tra chính xác name 256 ký tự đã gửi và snapshot delta, không tìm marker M05 không có trong request.
+- TC-008: làm rõ name bắt buộc và giá trị null; đối chiếu FR-15, ghi assumption nếu chưa đủ căn cứ.
+- TC-009: giữ TBD vì không có quy định trim/whitespace.
+- TC-011: phân biệt hậu điều kiện tạo sản phẩm và checkpoint UI SEC-04; không kết luận XSS chỉ từ API response.
+- TC-012: phân biệt kiểm tra side effect bằng black-box với bằng chứng parameterized query từ source.
+- TC-013: giữ TBD cho requiredness, type và nullability của description.
+- TC-014: giữ TBD cho requiredness, type và URL format của imageUrl.
+- TC-021: làm rõ assumption về JSON numeric type và coercion; không áp đặt quy tắc thiếu căn cứ.
+- TC-028: giữ TBD cho category ID dạng chuỗi.
+- TC-029: hiệu chỉnh oracle dựa trên category thực tế được tham chiếu; không tự đặt type restriction.
+- TC-031: đối chiếu quy định Authorization Bearer trong API Specification §2 và hiệu chỉnh oracle tương ứng.
+- TC-035: làm rõ vai trò positive authorization control, tránh trùng mục tiêu TC-001.
+
+23 case còn lại là VALID.
+
+Tạo test-cases/api-03/03-human-audit.md theo cấu trúc API02, gồm bốn cột Test Case ID, Verdict, Reason, Correction.
+
+Ghi chú Quality Check nhầm TC-032 thành case kiểm tra Authorization scheme; ID đúng là TC-031.
+
+Giữ nguyên hai file AI-generated gốc để bảo toàn bằng chứng trước Human Audit.
+
+Nội dung bằng tiếng Việt, giữ thuật ngữ kỹ thuật tiếng Anh.
+
+Chưa thực hiện Extend, Excel hoặc Execute.
+
+Tuân thủ AGENTS.md, ghi AI Audit, không tạo tài liệu trung gian, không commit hoặc push.
+~~~~
+
+### Output đầy đủ của AI
+
+~~~~text
+Đã tạo [03-human-audit.md](/E:/KiemThu/HW06/test-cases/api-03/03-human-audit.md) với đủ 35 case và bốn cột Test Case ID, Verdict, Reason, Correction. Phân loại đúng 23 VALID, 0 INVALID và 12 INCOMPLETE; các Correction của 12 case bám theo hướng dẫn đã duyệt, trong đó TC-031 đối chiếu Authorization Bearer theo API Specification §2. Hai file AI-generated gốc được giữ nguyên. Chưa thực hiện Extend, Excel hoặc Execute.
+~~~~
+## Tương tác tiếp theo
+
+### Tên công cụ AI
+
+ChatGPT – Codex.
+
+### Ngày và giờ
+
+2026-12-06 10:51:31 (Asia/Saigon).
+
+### Prompt đầy đủ của sinh viên
+
+~~~~text
+Đọc toàn bộ 4 file Markdown trong test-cases/api-03/ và cập nhật test-cases/HW06-Test-Cases.xlsx:
+
+- Tạo sheet API03 gồm 35 AI-generated và 5 Student-extended test case.
+- Áp dụng các correction trong Human Audit.
+- Giữ cấu trúc 10 cột và định dạng nhất quán với API01/API02.
+- Nội dung mô tả bằng tiếng Việt.
+- Actual Result để trống, Status là NOT RUN.
+- Cập nhật công thức Summary.
+- Tổng workbook: 135 test case, gồm 120 AI-generated và 15 Student-extended.
+- Giữ nguyên toàn bộ nội dung và kết quả API01/API02.
+
+Không sửa các file Markdown đã duyệt.
+
+Ghi nhận việc sử dụng ChatGPT hỗ trợ Student-extended trong AI Audit một cách trung thực.
+
+Tuân thủ AGENTS.md, không tạo tài liệu trung gian, không commit hoặc push.
+~~~~
+
+### Output đầy đủ của AI
+
+~~~~text
+Đã cập nhật test-cases/HW06-Test-Cases.xlsx với sheet API03 gồm 35 AI-generated test case đã áp dụng Human Audit và 5 Student-extended (AI-assisted) case. Giữ đủ ID TC-API03-001–040, 10 cột; Actual Result để trống và Status mặc định NOT RUN.
+
+Summary được cập nhật bằng công thức: API03 có 40 case (35 AI-generated, 5 Student-extended); toàn workbook có 135 case, gồm 120 AI-generated và 15 Student-extended. Kết quả hiện tại vẫn là 40 NOT RUN, 54 PASS, 11 FAIL và 30 BLOCKED.
+
+Đã xác minh công thức và dữ liệu API01/API02 được giữ nguyên; không sửa các file Markdown. Nguồn 5 case được ghi trung thực là Student-extended (AI-assisted); AI hỗ trợ tổng hợp chúng vào workbook. Không tạo file trung gian trong repository, không commit hoặc push.
+~~~~
