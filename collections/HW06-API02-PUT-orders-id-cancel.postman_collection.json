@@ -5,6 +5,17 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": "40 test case theo sheet API02; mọi request chính và hỗ trợ có X-Student-Id: 23120274. DDT trong data/. Environment từ prepare-api02-fixtures.mjs."
   },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "console.log(\"X-Student-Id:\", pm.request.headers.get(\"X-Student-Id\"));"
+        ]
+      }
+    }
+  ],
   "item": [
     {
       "name": "TC-API02-001 | Xác minh đơn pending của owner chuyển thành canceled.",

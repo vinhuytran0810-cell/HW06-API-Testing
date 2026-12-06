@@ -5,6 +5,17 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": "55 test case theo sheet API01; mọi request, kể cả hỗ trợ, có X-Student-Id: 23120274. Chỉ disposable SUT; credential qua environment riêng."
   },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "console.log(\"X-Student-Id:\", pm.request.headers.get(\"X-Student-Id\"));"
+        ]
+      }
+    }
+  ],
   "item": [
     {
       "name": "TC-API01-001 | Cập nhật hồ sơ theo mẫu, phone tại biên 10 chữ số.",

@@ -15,6 +15,17 @@
       "value": "23120274"
     }
   ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "console.log(\"X-Student-Id:\", pm.request.headers.get(\"X-Student-Id\"));"
+        ]
+      }
+    }
+  ],
   "item": [
     {
       "name": "TC-API03-001 ? Admin t?o s?n ph?m h?p l?",

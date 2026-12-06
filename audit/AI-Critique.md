@@ -1,0 +1,7 @@
+# AI Critique – HW06 API Testing
+
+Trong quá trình làm bài tập, em sử dụng AI để hỗ trợ phân tích đặc tả API, sinh test case và viết script kiểm thử. Ban đầu, em nghĩ rằng chỉ cần cung cấp đầy đủ đặc tả thì AI có thể tạo ra các test case chính xác. Tuy nhiên, khi kiểm tra lại, em nhận thấy một số test case có kết quả mong đợi chưa đủ căn cứ, chẳng hạn như tự giả định mã HTTP hoặc cách xử lý dữ liệu không hợp lệ. AI cũng bỏ sót một số trường hợp như hủy đơn hàng đồng thời, thay đổi dữ liệu trái phép và kiểm tra tính toàn vẹn dữ liệu.
+
+Theo em, nguyên nhân là AI phụ thuộc khá nhiều vào nội dung prompt và thông tin được cung cấp. Nếu đặc tả chưa rõ ràng, AI có thể đưa ra những giả định không chính xác. Trong quá trình kiểm thử, em cũng nhận thấy không phải lúc nào kết quả tự động cũng đúng hoàn toàn. Ví dụ, test case TC-API01-045 ban đầu được đánh dấu BLOCKED, nhưng sau khi xem xét lại yêu cầu bảo mật SEC-06, em đã điều chỉnh thành FAIL.
+
+Qua bài tập này, em học được rằng không nên quá phụ thuộc vào AI. AI giúp tiết kiệm thời gian và gợi ý nhiều tình huống kiểm thử, nhưng người sử dụng vẫn phải kiểm tra, chỉnh sửa và chịu trách nhiệm về kết quả cuối cùng. Em cũng nhận ra rằng chia nhỏ yêu cầu thành từng bước sẽ giúp kiểm soát kết quả AI tốt hơn.

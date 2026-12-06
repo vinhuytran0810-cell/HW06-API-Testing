@@ -3796,3 +3796,141 @@ Kiểm tra tĩnh: các PowerShell `run` block được phân tích cú pháp th�
 Đối chiếu tài liệu/release chính thức: `actions/checkout@v7` có workflow kiểm thử ma trận Windows; `actions/setup-node@v7` có ví dụ `windows-latest`; `actions/upload-artifact@v7` có cấu hình hỗ trợ Windows. Trang release hiện hiển thị checkout v7.0.1, setup-node v7.1.0 và upload-artifact v7.0.2; workflow dùng major tags `@v7`, vì vậy sẽ lấy bản cập nhật tương ứng trong major đó. Nguồn: [checkout releases](https://github.com/actions/checkout/releases), [setup-node Windows example](https://github.com/actions/setup-node/blob/main/docs/advanced-usage.md), [upload-artifact](https://github.com/actions/upload-artifact), [GitHub-hosted runners](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
 
 Chỉ cập nhật workflow và AI Audit; không sửa test case/oracle, SUT hoặc kết quả lịch sử. Không chạy Full Execute, không commit/push.
+
+## Phân tích CI simulation cho sample commits
+
+- **Tên công cụ AI:** ChatGPT (Codex).
+- **Ngày và giờ:** 2026-12-06 21:37:00 (Asia/Saigon).
+- **Prompt đầy đủ của sinh viên:**
+
+```text
+Giữ nguyên Full Suite workflow đã chạy thành công 135/135 Test Case IDs và 185/185 executions.
+
+Phân tích và đề xuất cách triển khai môi trường CI simulation tối giản để minh họa hai sample commit:
+
+- Sample commit 1: toàn bộ test suite PASS trên môi trường mô phỏng.
+- Sample commit 2: đúng một Test Case ID FAIL do regression được kiểm soát.
+
+Ưu tiên tái sử dụng Collection, DDT, Fixture Script và Newman Runner hiện tại.
+
+Đánh giá khả năng sử dụng Mock SUT hoặc test double và các thay đổi tối thiểu cần thiết. Đặc biệt xem xét các dependency database, JWT, state transition, policy TBD và checkpoint evidence.
+
+Mọi kết quả PASS/FAIL phải đến từ request và assertion thực tế, không hardcode hoặc giả mạo kết quả.
+
+Tách biệt rõ môi trường mô phỏng với SUT gốc và kết quả kiểm thử chính thức. Giải thích các giả định và giới hạn của phương án mô phỏng.
+
+Không sửa source SUT gốc, Excel, Bug Report, oracle đã duyệt hoặc report lịch sử.
+
+Ưu tiên giải pháp đơn giản, phù hợp phạm vi bài tập sinh viên.
+
+Chỉ phân tích và đề xuất phương án khả thi, chưa triển khai.
+
+Tuân thủ AGENTS.md, ghi AI Audit, không tạo tài liệu trung gian, không commit hoặc push.
+```
+- **Output đầy đủ của AI:**
+
+## Kết luận
+
+Mock SUT khả thi để tạo hai sample commit mà không đổi workflow Full Suite chính thức. Nên có workflow mô phỏng riêng, gọi lại Collection, DDT, Fixture Script và Newman Runner, nhưng cấp backend test double ở môi trường riêng. Không sửa workflow chính, oracle hay kết quả lịch sử.
+
+## Cách tổ chức đề xuất
+
+Tạo một workflow riêng chỉ chạy thủ công hoặc trên hai nhánh sample được đặt tên rõ, chẳng hạn `ci-sim/all-pass` và `ci-sim/one-regression`. Workflow chính tiếp tục checkout EShop ở SHA đã pin và giữ nguyên cách chạy hiện tại.
+
+Test double đặt trong thư mục riêng, ví dụ `simulation/mock-sut/backend/`. Workflow simulation chép backend mock vào `eshop-sut/backend/` (đường dẫn bị `.gitignore` loại trừ) rồi tạo `.runtime/eshop-sut/` như quy trình đang dùng. Không checkout hoặc sửa source SUT gốc trong job simulation. Đặt report/artifact tên `simulation-*`, ghi rõ Mock SUT và không trộn với evidence chính thức.
+
+Mock phải là API stateful thật: Newman gửi HTTP request; handler xử lý request; database thay đổi theo logic mock; request readback đọc trạng thái mới; assertion của Collection quyết định PASS/FAIL. Runner chỉ tổng hợp kết quả. Sample regression là một thay đổi nhỏ ở handler mock, kích hoạt bởi input duy nhất của một Test Case ID, làm sai hậu điều kiện để assertion hiện có thất bại. Phải chạy full simulation để xác nhận đúng một ID FAIL và các ID còn lại PASS; không đặt status hoặc kết quả trong Runner.
+
+## Mức độ tái sử dụng và công việc cần thiết
+
+- **Collection/DDT/Newman Runner:** Có thể tái sử dụng nếu mock hỗ trợ đủ routes, request chaining, header, raw bodies, response history và readback mà Collection đang cần.
+- **Database:** Đây là phần phụ thuộc lớn. Fixture scripts không chỉ gửi request; chúng đọc/ghi SQLite trực tiếp, đối chiếu snapshot và xác minh source/disposable bằng realpath/hash. API02 chuẩn bị user/order/status; API03 chuẩn bị category/product và kiểm tra delta. Mock cần cùng schema, tên file/module và hành vi khởi tạo DB. Script fixtures hiện kiểm tra source tree `eshop-sut/backend` và clone disposable vào `.runtime/eshop-sut`; vì vậy mock phải có cấu trúc tương thích hoặc cần tham số mode/root riêng. Tách mode bằng path/state/port riêng để không thể reset nhầm DB chính thức.
+- **JWT:** Fixture tạo token từ signing key đọc trong backend source. Mock phải dùng cùng cơ chế ký/verify và claims để token hợp lệ, sai chữ ký, hết hạn, thiếu role và role khác hoa-thường được kiểm tra bằng request thật. Chỉ dùng signing key dành riêng cho simulation, lưu tạm; không đưa vào tracked files hoặc report.
+- **State transition:** Mock phải lưu và đọc lại profile, order, product/category thay vì trả response dựng sẵn. Cần hỗ trợ checkout/admin status setup của API02, các trạng thái order, delete category cho TC-039, và sản phẩm control/chaining API03.
+- **Policy TBD/checkpoint:** Không thể biến policy chưa được duyệt hoặc thiếu UI/source evidence thành PASS bằng cách mock response. Runner hiện có cơ chế phân loại BLOCKED/checkpoint, ví dụ UI evidence SEC-04. Nếu report của Full Suite chỉ xác nhận đủ 135 IDs/185 executions mà vẫn có BLOCKED, thì yêu cầu “toàn bộ PASS” chưa thỏa và quality gate phải giữ đỏ. Muốn sample all-pass cần mọi policy liên quan đã được sinh viên chốt, và mọi checkpoint bắt buộc có bằng chứng phù hợp; nếu giữ TBD thì chỉ có thể trình bày sample là completed-with-blocked, không gọi all-pass.
+
+## Hai commit mẫu
+
+1. **All-pass:** Commit test double baseline tương thích với oracle đã duyệt và workflow simulation. Tất cả request/assertion chạy thật, đủ 135 ID/185 execution và summary ghi 135 PASS, 0 FAIL, 0 BLOCKED. Chỉ tạo sample này sau khi kiểm tra policy và checkpoint không còn trạng thái chưa giải quyết.
+2. **Một regression:** Commit kế tiếp chỉ thay đổi logic mock ở một trường hợp input duy nhất đã chọn. Cùng toàn suite chạy lại; tổng hợp phải cho đúng một Test Case ID FAIL, không đổi test data/oracle. Nếu regression làm nhiều ID fail, không đạt tiêu chí sample và cần chọn mutation khác, không che các lỗi phát sinh.
+
+## Đánh giá phạm vi tối giản
+
+Mock tổng quát cho cả 3 API không còn là test double nhỏ: cần tương thích DB, auth, role, ownership, order lifecycle, category integrity và tất cả readback. Cách giảm công nhất là tạo mock chỉ đủ các routes/behavior được Collection và Fixture scripts gọi, dùng SQLite và interface tương thích, rồi tái sử dụng nguyên suite. Tuy nhiên vẫn cần một backend mock và một chế độ chạy tách biệt; có thể cần chỉnh tối thiểu ba Fixture Script để nhận mode/root/port, Runner/summarizer để ghi nhãn simulation và đảm bảo report path/artifact riêng, cùng workflow simulation. Không cần sửa Collection/DDT nếu contract mock khớp.
+
+Trước triển khai nên đối chiếu summary chính thức mới nhất để phân biệt `completed` với `PASS`; số executions hoàn tất không tự chứng minh toàn bộ testcase PASS. Kết quả mô phỏng chỉ chứng minh suite hoạt động trên test double tại commit mô phỏng, không phải bằng chứng chất lượng hoặc hành vi của EShop SUT. Không chạy test hoặc thay đổi file trong lượt phân tích này.
+
+## Tạo CI/CD Report HW06
+
+- **Tên công cụ AI:** ChatGPT (Codex).
+- **Ngày và giờ:** 2026-12-06 22:56:25 (Asia/Saigon).
+- **Prompt đầy đủ của sinh viên:**
+
+```text
+Hoàn thiện CI/CD Report cho HW06 API Testing.
+
+Đọc AGENTS.md, .github/workflows/api-testing.yml, scripts/summarize-ci.mjs và các tài liệu kiểm thử liên quan.
+
+Tạo ci-cd/CI-CD-Report.md bằng tiếng Việt, nội dung ngắn gọn, gồm:
+
+1. Mục tiêu tích hợp CI/CD.
+2. Cấu hình pipeline: GitHub Actions, Windows runner, Node.js 24.11.1, Postman/Newman, SUT commit cố định.
+3. Quy trình checkout, cài dependencies, chuẩn bị disposable SUT, chạy tuần tự ba API, tổng hợp kết quả, Quality Gate và upload artifacts.
+4. Kết quả Full Suite CI thực tế:
+
+| API | Test Cases | PASS | FAIL | BLOCKED | Executions |
+| API01 | 55 | 30 | 7 | 18 | 83/83 |
+| API02 | 40 | 24 | 3 | 13 | 48/48 |
+| API03 | 40 | 11 | 20 | 9 | 54/54 |
+| Tổng | 135 | 65 | 30 | 40 | 185/185 |
+
+Theo execution: 79 PASS, 37 FAIL, 69 BLOCKED.
+
+Runner/transport/system issues: 0.
+Incomplete executions: 0.
+Checkpoint/report evidence issues: 6.
+Policy/assumption BLOCKED executions: 64.
+Quality Gate: FAIL.
+
+5. Giải thích pipeline FAIL do kết quả kiểm thử và các checkpoint/policy chưa được giải quyết, không phải do lỗi thiết lập CI.
+6. Giải thích chênh lệch giữa CI raw (65/30/40) và Excel sau Human Review (65/31/39), liên quan đến TC-API01-045.
+7. Đường dẫn GitHub Actions run và screenshot thực tế trong thư mục evidence/ci-cd.
+8. Hạn chế: chưa hoàn thành hai sample commit all-passing và one-failing theo đề bài. Không sửa SUT, không thay đổi oracle, không giả mạo kết quả để pipeline PASS.
+9. Kết luận.
+
+Chỉ sử dụng URL và screenshot thực tế. Nếu thiếu URL hoặc screenshot, ghi rõ vị trí cần sinh viên bổ sung, không tự bịa.
+
+Không tuyên bố đã đáp ứng đầy đủ yêu cầu hai sample commit.
+
+Không triển khai Mock SUT, không sửa workflow, Runner, Excel, SUT hoặc report lịch sử. Không chạy lại Newman.
+
+Tuân thủ AGENTS.md, ghi AI Audit, không tạo tài liệu trung gian, không commit hoặc push.
+```
+- **Output đầy đủ của AI:**
+
+Đã tạo [ci-cd/CI-CD-Report.md](ci-cd/CI-CD-Report.md) bằng tiếng Việt. Báo cáo mô tả mục tiêu, cấu hình và quy trình pipeline; ghi kết quả CI raw là 135 Test Case ID/185 execution, 65 PASS, 30 FAIL, 40 BLOCKED theo case và 79 PASS, 37 FAIL, 69 BLOCKED theo execution. Quality Gate FAIL với 0 lỗi Runner/transport/system, 0 execution chưa hoàn tất, 6 vấn đề checkpoint/report evidence và 64 execution BLOCKED do policy/assumption.
+
+Báo cáo giải thích chênh lệch với Excel sau Human Review: `TC-API01-045` được điều chỉnh từ BLOCKED thành FAIL theo đánh giá SEC-06, nên Excel có 31 FAIL/39 BLOCKED còn CI raw giữ 30 FAIL/40 BLOCKED.
+
+Đã liên kết ba screenshot thực tế: `evidence/ci-cd/ci-full-suite-summary.png`, `ci-full-suite-execution.png` và `ci-full-suite-artifacts.png`. Screenshot hiển thị artifact run ID `47647403236`; không tìm thấy URL GitHub Actions trực tiếp trong workspace, nên báo cáo để chỗ `[Bổ sung URL GitHub Actions run]` cho sinh viên điền, không tự dựng URL.
+
+Báo cáo ghi rõ hai sample commit all-passing/one-failing chưa hoàn thành và không tuyên bố đáp ứng đầy đủ yêu cầu sample. Không chạy Newman, không sửa workflow, Runner, Excel, SUT hoặc report lịch sử; không commit/push.
+
+## Nhúng screenshot vào CI/CD Report
+
+- **Tên công cụ AI:** ChatGPT (Codex).
+- **Ngày và giờ:** 2026-12-06 23:01:38 (Asia/Saigon).
+- **Prompt đầy đủ của sinh viên:**
+
+```text
+bỏ screenshot vào file báo cáo luôn
+```
+- **Output đầy đủ của AI:**
+
+Đã đổi ba liên kết screenshot trong `ci-cd/CI-CD-Report.md` thành ảnh nhúng Markdown:
+
+- Job Summary và Quality Gate: `../evidence/ci-cd/ci-full-suite-summary.png`
+- Log thực thi đủ 185 lượt: `../evidence/ci-cd/ci-full-suite-execution.png`
+- Artifact Newman được upload: `../evidence/ci-cd/ci-full-suite-artifacts.png`
+
+Đã xác nhận cả ba ảnh có mặt trong báo cáo. Không thay đổi nội dung khác.
