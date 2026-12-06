@@ -1,0 +1,14 @@
+[
+  {
+    "variant": "id-abc",
+    "pathId": "abc",
+    "targetOrderKey": "TC_API02_022_023_control",
+    "resetSelector": "TC-API02-023:abc"
+  },
+  {
+    "variant": "id-12x",
+    "pathId": "12x",
+    "targetOrderKey": "TC_API02_022_023_control",
+    "resetSelector": "TC-API02-023:12x"
+  }
+]

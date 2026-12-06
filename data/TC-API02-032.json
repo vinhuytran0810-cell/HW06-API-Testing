@@ -1,0 +1,16 @@
+[
+  {
+    "variant": "content-type-omitted",
+    "contentTypeMode": "omit",
+    "requestBody": "{\"status\":\"delivered\"}",
+    "targetOrderKey": "TC_API02_032_no_content_type",
+    "resetSelector": "TC-API02-032:no_content_type"
+  },
+  {
+    "variant": "content-type-text-plain",
+    "contentTypeMode": "text-plain",
+    "requestBody": "{\"status\":\"delivered\"}",
+    "targetOrderKey": "TC_API02_032_text_plain",
+    "resetSelector": "TC-API02-032:text_plain"
+  }
+]

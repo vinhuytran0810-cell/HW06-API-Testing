@@ -1,0 +1,20 @@
+[
+  {
+    "variant": "body-null",
+    "requestBody": "null",
+    "targetOrderKey": "TC_API02_029_null",
+    "resetSelector": "TC-API02-029:null"
+  },
+  {
+    "variant": "body-number",
+    "requestBody": "7",
+    "targetOrderKey": "TC_API02_029_number",
+    "resetSelector": "TC-API02-029:number"
+  },
+  {
+    "variant": "body-array",
+    "requestBody": "[]",
+    "targetOrderKey": "TC_API02_029_array",
+    "resetSelector": "TC-API02-029:array"
+  }
+]

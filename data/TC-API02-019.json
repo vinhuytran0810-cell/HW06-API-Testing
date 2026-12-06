@@ -1,0 +1,14 @@
+[
+  {
+    "variant": "scheme-basic",
+    "targetOrderKey": "TC_API02_019_basic",
+    "authorizationScheme": "Basic",
+    "resetSelector": "TC-API02-019:basic"
+  },
+  {
+    "variant": "scheme-token",
+    "targetOrderKey": "TC_API02_019_token",
+    "authorizationScheme": "Token",
+    "resetSelector": "TC-API02-019:token"
+  }
+]

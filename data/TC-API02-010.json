@@ -1,0 +1,14 @@
+[
+  {
+    "variant": "admin-pending",
+    "targetOrderKey": "TC_API02_010_pending",
+    "state": "pending",
+    "resetSelector": "TC-API02-010:pending"
+  },
+  {
+    "variant": "admin-confirmed",
+    "targetOrderKey": "TC_API02_010_confirmed",
+    "state": "confirmed",
+    "resetSelector": "TC-API02-010:confirmed"
+  }
+]
