@@ -3584,3 +3584,215 @@ tôi chạy trong power shell thành công rồi mà
 ### Output đầy đủ của AI
 
 PowerShell output do sinh viên cung cấp xác nhận tài khoản `vinhuytran0810-cell` đã đăng nhập qua keyring trong phiên PowerShell đó. Tôi kiểm tra lại `gh auth status` một lần từ môi trường thực thi của mình; môi trường này vẫn báo tài khoản `default` có token không hợp lệ. Do trạng thái xác thực không được chia sẻ giữa hai môi trường, không thể tiếp tục truy vấn repository, kiểm tra trùng lặp hoặc tạo Issues từ phiên lệnh này. Không sửa Bug Report và không tạo Issue nào. Cần chạy các lệnh GitHub CLI trong chính PowerShell đã xác thực hoặc đồng bộ cấu hình/keyring vào môi trường công cụ.
+
+## Tương tác mới
+
+### Tên công cụ AI
+
+ChatGPT (Codex)
+
+### Ngày và giờ
+
+2026-12-06 14:41:37 (Asia/Saigon)
+
+### Prompt đầy đủ của sinh viên
+
+Bắt đầu triển khai CI/CD cho HW06 API Testing.
+
+Đọc AGENTS.md, đề bài nếu có, package.json, package-lock.json, .gitignore, ba Fixture Script, ba Newman Runner và các report chính thức.
+
+Thông tin:
+
+- GitHub repository: vinhuytran0810-cell/HW06-API-Testing.
+- SUT source: https://github.com/ttbhanh/eshop-sut.
+- SUT commit đã sử dụng: 85af3ba875c88283615e22cb108f13e2fccaf0e9.
+- SUT đang bị exclude bởi .gitignore.
+- API01: 55 test case, 83 executions.
+- API02: 40 test case, 48 executions.
+- API03: 40 test case, 54 executions.
+- Tổng: 135 test case, 185 executions.
+- Kết quả Excel hiện tại: 65 PASS, 31 FAIL, 39 BLOCKED.
+
+Đề bài yêu cầu tích hợp API test cases vào CI/CD cho toàn bộ test suite, hai sample commit: một pipeline all-passing và một pipeline có một test case failing, kèm screenshot và links.
+
+Hãy phân tích:
+
+1. Khả năng tái sử dụng ba Newman Runner và Fixture Script trên GitHub Actions.
+2. Lựa chọn Windows runner hoặc Ubuntu runner phù hợp với implementation hiện tại.
+3. Cách checkout SUT đúng commit mà không commit source SUT vào repository bài tập.
+4. Cách cài dependencies, quản lý disposable SUT, port và cleanup.
+5. Cách chạy đủ cả ba API dù API trước có exit code khác 0.
+6. Cách tổng hợp kết quả và upload Newman HTML/JSON artifacts kể cả khi pipeline FAIL.
+7. Cách thiết lập quality gate phản ánh trung thực PASS, FAIL, BLOCKED và lỗi Runner.
+8. Đề xuất phương án đáp ứng hai sample commit trong khi SUT gốc đang có bug thực tế và các case BLOCKED. Phân biệt phương án đáp ứng đầy đủ đề bài và phương án demo có giới hạn.
+
+Không được bỏ test case FAIL, đổi oracle, giả lập kết quả PASS hoặc che giấu lỗi để pipeline xanh.
+
+Chỉ phân tích và đề xuất phương án triển khai trong chat. Không tạo file, không sửa SUT, không chạy Newman, không commit hoặc push.
+
+Tuân thủ AGENTS.md và ghi AI Audit.
+
+### Output đầy đủ của AI
+
+## Hiện trạng đã kiểm tra
+
+- Chưa có `.github/workflows` trong checkout.
+- `package.json` gốc khai báo `newman` và `newman-reporter-htmlextra`; `package-lock.json` có lockfile v3. SUT backend có package.json/package-lock riêng; database SQLite được track tại commit `85af3ba875c88283615e22cb108f13e2fccaf0e9`.
+- Fixture scripts cần source tại `eshop-sut/backend/` và disposable tại `.runtime/eshop-sut/`. `.gitignore` loại trừ `eshop-sut/`, `.runtime/`, `node_modules/` và credential files.
+- Ba runner có schedule 55/83, 40/48, 40/54, ghi Newman HTML cùng `summary.json`/`index.html`. Cả ba trả exit code khác 0 khi có FAIL, BLOCKED hoặc lỗi; workflow phải tiếp tục qua API sau.
+
+Summary report chính thức được đọc trực tiếp:
+
+| API | Cases / executions | Case PASS/FAIL/BLOCKED | Execution PASS/FAIL/BLOCKED |
+|---|---:|---:|---:|
+| API01 | 55 / 83 | 30 / 7 / 18 | 42 / 7 / 34 |
+| API02 | 40 / 48 | 24 / 3 / 13 | 26 / 4 / 18 |
+| API03 | 40 / 54 | 11 / 20 / 9 | 11 / 26 / 17 |
+
+API01 summary lịch sử có 30/7/18, trong khi Excel đã được sinh viên duyệt là 30/8/17 sau điều chỉnh TC-045. Vì vậy CI phải giữ kết quả raw và ghi rõ phân loại đã được duyệt nếu áp dụng; không được giả định hai nguồn trùng nhau.
+
+## Phương án triển khai
+
+1. **Tái sử dụng runner/fixture:** Gọi ba npm scripts hiện có, mỗi API một lần, theo thứ tự trong một job. Chúng tự setup/reset/cleanup, kiểm tra disposable backend và tạo report. Không chạy song song vì cùng dùng `.runtime/eshop-sut`, port 3000 và database disposable.
+
+2. **Runner OS:** Chọn Ubuntu. Fixture scripts có nhánh Linux kiểm tra port/process bằng `lsof` hoặc fallback `ss`/`ps`; chạy tuần tự để tránh tranh chấp tài nguyên. Đây là nhận định từ source; chưa có lần chạy GitHub Actions để chứng minh runtime.
+
+3. **Checkout SUT:** Checkout repository HW06, checkout `ttbhanh/eshop-sut` tại đúng SHA `85af3ba875c88283615e22cb108f13e2fccaf0e9` vào `eshop-sut`, rồi tạo `.runtime/eshop-sut` từ riêng `backend` của commit (gồm database.sqlite, không gồm `.git`). Cài dependency trong disposable. Path checkout có thể đặt tên rõ; `.gitignore` chặn source khỏi repo HW06. Tắt persist checkout credentials nếu không cần Git authenticated. GitHub checkout hỗ trợ `repository`, `ref`, `path`; dùng SHA để tránh trôi phiên bản.
+
+4. **Dependencies/port/cleanup:** Cài Node version cụ thể (workspace đang dùng Node 24.11.1), chạy `npm ci` ở root và `npm ci` trong disposable từ hai lockfile. `setup-node` khuyến nghị khai báo Node version và hỗ trợ cache npm theo lockfile. Không cache/upload `.runtime`, `node_modules`, temp environment/state hoặc JWT. Fixture kiểm tra port 3000 và PID; chỉ dừng backend script sở hữu. Runner đã cleanup trong `finally`; thêm best-effort cleanup khi job kết thúc bất thường, có điều kiện khi fixture state tồn tại.
+
+5. **Tiếp tục chạy cả suite:** Tách API01/API02/API03 thành các step tuần tự có `continue-on-error: true`; bước tổng hợp cuối đọc kết quả thật. Cấu hình này chỉ giúp tiếp tục thu evidence, không đổi PASS/FAIL/BLOCKED.
+
+6. **Summary/artifact:** Đọc summary mới tạo; xác minh counts và planned/attempted/completed cho 185 execution. Runner hiện tạo report folder timestamp và in đường dẫn cuối, chưa xuất `reportDir`/`summaryPath` qua workflow output. Khi triển khai nên bổ sung output đó hoặc parse dòng cuối, để upload đúng ba folder mới chứ không gom lịch sử. Upload HTML/JSON đã được redaction bằng `actions/upload-artifact` với `if: always()` để artifact còn được tải khi test fail. Không upload `.runtime` hay temporary credentials.
+
+7. **Quality gate:** PASS duy nhất nếu 185 execution hoàn tất, 135 case đều PASS, không BLOCKED, không global/fixture/runner/cleanup error và summary nhất quán. Mọi FAIL, BLOCKED hoặc lỗi Runner làm workflow check thất bại; summary vẫn phải phân tách loại lỗi, counts theo case/execution và attempted/completed. Không diễn giải exit code 2 là riêng lỗi Runner vì runner dùng nó cho BLOCKED/global issue; cần đọc JSON.
+
+8. **Hai sample commit:**
+
+   - **Đầy đủ yêu cầu:** Với SUT SHA đã khai báo, Excel ghi nhận 31 FAIL và 39 BLOCKED; vì vậy full-suite run trung thực không thể xanh. Cần một SUT revision được chấp thuận, đã xác minh mọi oracle và cho toàn bộ 135 case PASS/0 BLOCKED để tạo full-green sample. Sample failing cần là regression thật và chỉ có case tương ứng FAIL. Nếu dùng SUT revision khác, phải công khai khác biệt, không ghi kết quả đó cho SHA `85af3...`.
+   - **Demo giới hạn:** Có thể thêm workflow manual chạy test subset được chọn để minh họa một trường hợp PASS và một trường hợp FAIL thật. Ghi nhãn rõ là subset, không gọi là “all API test cases passing” và không thay thế full-suite pipeline; full suite trên SHA hiện tại vẫn phải đỏ. Cách này không đáp ứng đầy đủ sample all-pass của đề.
+
+Tài liệu GitHub Actions hiện hành tham khảo: [checkout](https://github.com/actions/checkout), [setup-node](https://github.com/actions/setup-node), [upload-artifact](https://github.com/actions/upload-artifact), [workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax), [expressions](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions). Tài liệu hiện dùng các major `v7` cho các action được đề cập; khi viết workflow nên pin full commit SHA.
+
+Không tạo hoặc sửa workflow/file khác ngoài AI Audit; không sửa SUT, không chạy Newman, không commit/push. Hạn chế: chưa có runtime validation GitHub Actions; API01 raw summary lịch sử lệch một case so với Excel đã duyệt.
+
+## Tương tác CI/CD HW06
+
+- **Tên công cụ AI:** ChatGPT (Codex).
+- **Ngày và giờ:** 2026-12-06 15:07:48 (Asia/Saigon).
+- **Prompt đầy đủ của sinh viên:**
+
+```text
+Triển khai CI/CD cho HW06 API Testing theo phương án đã phân tích .
+
+Sử dụng GitHub Actions trên Ubuntu, chạy tuần tự toàn bộ ba Newman Runner.
+
+Tạo:
+
+- .github/workflows/api-testing.yml
+- scripts/summarize-ci.mjs nếu cần để tổng hợp kết quả và quality gate.
+
+Yêu cầu:
+
+1. Workflow
+
+- Trigger khi push, pull_request và workflow_dispatch.
+- Checkout repository HW06.
+- Checkout SUT từ repository nguồn đã xác minh vào eshop-sut/, pin SHA 85af3ba875c88283615e22cb108f13e2fccaf0e9.
+- Sử dụng Node.js 24.11.1.
+- Cài dependencies bằng npm ci theo lockfile thực tế.
+- Chuẩn bị disposable SUT đúng theo cơ chế của Fixture Script hiện tại.
+- Không commit source SUT hoặc credentials.
+
+2. Test Execution
+
+- Chạy tuần tự npm run test:api01, npm run test:api02 và npm run test:api03.
+- API01: 55 case, 83 executions.
+- API02: 40 case, 48 executions.
+- API03: 40 case, 54 executions.
+- Tổng: 135 test case, 185 executions.
+- Bảo đảm API trước FAIL không ngăn API sau chạy nếu môi trường vẫn an toàn.
+- Giữ nguyên toàn bộ test data và oracle.
+
+3. Reports
+
+- Chỉ sử dụng report mới được tạo trong CI run hiện tại.
+- Tổng hợp PASS, FAIL, BLOCKED theo Test Case ID và execution.
+- Phân biệt lỗi SUT, lỗi Runner và incomplete execution.
+- Hiển thị kết quả trong GitHub Actions Job Summary.
+- Upload Newman HTML, summary.json và index.html bằng artifacts kể cả khi test FAIL.
+- Không upload credential, JWT, temporary environment hoặc runtime database.
+
+4. Quality Gate
+
+- FAIL nếu còn test case FAIL, BLOCKED, thiếu execution hoặc lỗi hệ thống kiểm thử.
+- Không dùng continue-on-error để biến kết quả cuối cùng thành PASS.
+- Kiểm tra đủ 135 case và 185 executions.
+- Giữ nguyên kết quả raw của mỗi CI run; không ép số liệu khớp Excel lịch sử.
+
+5. Kiểm chứng
+
+- Kiểm tra YAML, JavaScript syntax, đường dẫn, dependencies và workflow logic.
+- Kiểm tra khả năng tương thích Linux của Fixture Script/Runner.
+- Xác minh repository nguồn và SHA nếu có thể.
+- Báo cáo rõ các blocker chưa thể kiểm chứng trên máy local.
+
+Chưa triển khai sample commit all-passing hoặc failing. Không sửa SUT, test case, oracle, Excel hoặc report lịch sử.
+
+Chỉ tạo các file thực sự cần thiết cho CI/CD. Nếu cần chỉnh sửa Runner/Fixture Script để tương thích CI, chỉ sửa tối thiểu và giải thích lý do.
+
+Tuân thủ AGENTS.md, ghi AI Audit, không tạo tài liệu trung gian, không commit hoặc push.
+
+Báo cáo kết quả triển khai và dừng để sinh viên tự commit/push.
+```
+- **Output đầy đủ của AI:**
+
+Đã tạo workflow GitHub Actions trên Ubuntu và script tổng hợp kết quả, quality gate.
+
+- [.github/workflows/api-testing.yml](.github/workflows/api-testing.yml): chạy khi `push`, `pull_request` và `workflow_dispatch`; checkout HW06 cùng EShop tại SHA `85af3ba875c88283615e22cb108f13e2fccaf0e9`; xác minh SHA; tạo disposable backend từ thư mục `backend` mà không đưa source SUT vào repository HW06; cài Node.js 24.11.1 và chạy `npm ci` theo lockfile gốc và lockfile SUT.
+- [scripts/summarize-ci.mjs](scripts/summarize-ci.mjs): lần lượt gọi ba npm Runner API01–03; đọc report mới của run hiện tại; kiểm tra 135 Test Case ID và 185 execution; tổng hợp theo case và execution; ghi GitHub Job Summary; phân loại FAIL, BLOCKED, lỗi Runner và execution thiếu. Các suite sau vẫn chạy khi suite trước chỉ có kết quả test FAIL/BLOCKED và trạng thái môi trường an toàn. Quality gate kết thúc thất bại nếu có FAIL, BLOCKED, thiếu execution, lỗi hệ thống hoặc sai lệch thống kê.
+- Artifact chỉ lấy report mới của lần chạy hiện tại và được upload kể cả khi quality gate thất bại. Runtime database, environment tạm và credentials không được đưa vào artifact.
+
+Kiểm tra tĩnh: `node --check` thành công cho script tổng hợp và cả ba cặp Fixture Script/Newman Runner; kiểm tra cấu trúc workflow, giá trị cấu hình và các đường dẫn bắt buộc; kiểm tra đúng các lệnh npm và số case/execution. Repository nguồn có remote `https://github.com/ttbhanh/eshop-sut`; checkout local hiện tại khớp SHA yêu cầu. Source có nhánh xử lý Linux, nhưng chưa chạy trên Ubuntu/GitHub Actions.
+
+Chưa chạy Newman, `npm ci` hoặc workflow trên GitHub. Không có YAML parser/actionlint sẵn trên máy để parse workflow bằng công cụ chuyên dụng. Việc checkout SHA từ GitHub và tương thích runtime thực tế cần được xác nhận ở lần chạy Actions đầu tiên. Workflow đang dùng major tags `@v7`, chưa pin action theo full commit SHA. Sample commit all-passing/failing chưa triển khai theo yêu cầu; với SUT SHA hiện tại và các FAIL/BLOCKED đã ghi nhận, full-suite run trung thực sẽ không xanh cho tới khi có revision SUT/điều kiện kiểm thử được chấp thuận mà không làm sai lệch oracle.
+
+Các action tham khảo: [checkout](https://github.com/actions/checkout), [setup-node](https://github.com/actions/setup-node), [upload-artifact](https://github.com/actions/upload-artifact), [workflow expressions](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions).
+
+Không sửa SUT, test data/oracle, Excel hoặc report lịch sử; không chạy Newman; không commit/push.
+
+## Tương tác điều chỉnh CI sang Windows
+
+- **Tên công cụ AI:** ChatGPT (Codex).
+- **Ngày và giờ:** 2026-12-06 18:28:32 (Asia/Saigon).
+- **Prompt đầy đủ của sinh viên:**
+
+```text
+Điều chỉnh workflow CI/CD vừa triển khai:
+
+- Chuyển runs-on từ Ubuntu sang windows-latest.
+- Sử dụng PowerShell (pwsh).
+- Điều chỉnh các lệnh shell, biến môi trường, đường dẫn và thao tác chuẩn bị disposable SUT tương thích Windows.
+- Kiểm tra scripts/summarize-ci.mjs tương thích Windows.
+- Giữ nguyên toàn bộ logic thực thi, tổng hợp kết quả, artifact và quality gate.
+- Xác minh các phiên bản GitHub Actions đang sử dụng là hợp lệ và tương thích với Windows runner.
+
+Không thay đổi test case, oracle, SUT hoặc kết quả lịch sử.
+
+Không chạy Full Execute local vì đã có kết quả kiểm thử chính thức của cả ba API.
+
+Tuân thủ AGENTS.md, ghi AI Audit, không commit hoặc push.
+```
+- **Output đầy đủ của AI:**
+
+Đã cập nhật [.github/workflows/api-testing.yml](.github/workflows/api-testing.yml) sang `windows-latest` và khai báo `shell: pwsh` cho các bước chạy script/lệnh.
+
+- Bước chuẩn bị disposable SUT xác minh SHA, tạo ZIP backend từ commit đã pin bằng `git archive`, giải nén bằng `Expand-Archive`, sao chép vào `.runtime/eshop-sut`, xác minh các file cần cho SUT và `npm ci`, rồi xóa file tạm.
+- Bước cài dependencies dùng PowerShell và kiểm tra exit code sau mỗi lệnh `npm ci`.
+- Không sửa `scripts/summarize-ci.mjs`: script đã chọn `npm.cmd` trên Windows, bật `shell` cho child process `.cmd`, ẩn cửa sổ child process và dùng `path`/`fs` để xử lý đường dẫn. Giữ nguyên orchestration, tổng hợp, artifact và quality gate.
+
+Kiểm tra tĩnh: các PowerShell `run` block được phân tích cú pháp thành công bằng PowerShell Parser; `node --check scripts/summarize-ci.mjs` thành công; các thiết lập runner/action và nhánh Windows của summarizer được kiểm tra. Không chạy Newman hoặc Full Execute. Không có `actionlint`/YAML parser trong môi trường để xác thực workflow bằng parser chuyên dụng; workflow chưa được chạy trên GitHub Windows runner.
+
+Đối chiếu tài liệu/release chính thức: `actions/checkout@v7` có workflow kiểm thử ma trận Windows; `actions/setup-node@v7` có ví dụ `windows-latest`; `actions/upload-artifact@v7` có cấu hình hỗ trợ Windows. Trang release hiện hiển thị checkout v7.0.1, setup-node v7.1.0 và upload-artifact v7.0.2; workflow dùng major tags `@v7`, vì vậy sẽ lấy bản cập nhật tương ứng trong major đó. Nguồn: [checkout releases](https://github.com/actions/checkout/releases), [setup-node Windows example](https://github.com/actions/setup-node/blob/main/docs/advanced-usage.md), [upload-artifact](https://github.com/actions/upload-artifact), [GitHub-hosted runners](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
+
+Chỉ cập nhật workflow và AI Audit; không sửa test case/oracle, SUT hoặc kết quả lịch sử. Không chạy Full Execute, không commit/push.

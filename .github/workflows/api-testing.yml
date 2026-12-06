@@ -1,0 +1,103 @@
+name: HW06 API Testing
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  api-tests:
+    name: Run all API suites
+    runs-on: windows-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout HW06
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Checkout pinned EShop SUT
+        uses: actions/checkout@v7
+        with:
+          repository: ttbhanh/eshop-sut
+          ref: 85af3ba875c88283615e22cb108f13e2fccaf0e9
+          path: eshop-sut
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Verify SUT commit and prepare disposable backend files
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $expected = '85af3ba875c88283615e22cb108f13e2fccaf0e9'
+          $actual = (git -C eshop-sut rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0) {
+            throw 'Không đọc được commit của SUT.'
+          }
+          if ($actual -ne $expected) {
+            throw "SUT SHA mismatch: expected $expected, got $actual"
+          }
+
+          $sourceBackend = Join-Path $PWD 'eshop-sut/backend'
+          $runtimeBackend = Join-Path $PWD '.runtime/eshop-sut'
+          $archive = Join-Path $env:RUNNER_TEMP 'eshop-backend.zip'
+          $expanded = Join-Path $env:RUNNER_TEMP 'eshop-backend-expanded'
+          New-Item -ItemType Directory -Force -Path $runtimeBackend | Out-Null
+          if (Test-Path -LiteralPath $expanded) {
+            Remove-Item -LiteralPath $expanded -Recurse -Force
+          }
+          git -C eshop-sut archive --format=zip "--output=$archive" $expected backend
+          if ($LASTEXITCODE -ne 0) {
+            throw 'Không tạo được archive backend từ commit SUT đã pin.'
+          }
+          Expand-Archive -LiteralPath $archive -DestinationPath $expanded -Force
+          Copy-Item -Path (Join-Path $expanded 'backend/*') -Destination $runtimeBackend -Recurse -Force
+
+          foreach ($relativePath in @(
+            'server.js', 'database.js', 'database.sqlite', 'package.json', 'package-lock.json'
+          )) {
+            if (-not (Test-Path -LiteralPath (Join-Path $sourceBackend $relativePath) -PathType Leaf)) {
+              throw "Thiếu file nguồn SUT: $relativePath"
+            }
+            if (-not (Test-Path -LiteralPath (Join-Path $runtimeBackend $relativePath) -PathType Leaf)) {
+              throw "Thiếu file disposable SUT: $relativePath"
+            }
+          }
+          Remove-Item -LiteralPath $archive -Force
+          Remove-Item -LiteralPath $expanded -Recurse -Force
+
+      - name: Set up Node.js 24.11.1
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.11.1
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            .runtime/eshop-sut/package-lock.json
+
+      - name: Install locked dependencies
+        shell: pwsh
+        run: |
+          npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm ci --prefix .runtime/eshop-sut
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run suites, summarize results, and enforce quality gate
+        id: ci
+        shell: pwsh
+        run: node scripts/summarize-ci.mjs
+
+      - name: Upload this run's Newman reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: hw06-api-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.ci.outputs.report_dirs }}
+          if-no-files-found: warn
+          retention-days: 30
