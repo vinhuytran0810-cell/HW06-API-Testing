@@ -3386,3 +3386,201 @@ Với các case policy/assumption TBD, report ghi HTTP 200 và các checkpoint s
 
 Giới hạn có sẵn trong Summary: tiêu đề tổng hợp tại Summary!A39:B40 bị cắt/chồng khi hiển thị. Lỗi bố cục này đã có trước lần chỉnh sửa và không được thay đổi trong phạm vi công việc. Script formula checker không chạy được vì máy không cài Python; công thức và kết quả Summary đã được tính lại, mở lại và xác minh bằng Artifact Tool.
 ~~~~
+
+## Tương tác mới
+
+### Tên công cụ AI
+
+ChatGPT (Codex)
+
+### Ngày và giờ
+
+2026-12-06 13:05:17 (Asia/Saigon)
+
+### Prompt đầy đủ của sinh viên
+
+Thực hiện Step 5 — Report Bugs cho API03: POST /api/products.
+
+Đọc API Specification, FR/SEC requirements, source SUT, sheet API03 trong Excel và report chính thức tại:\
+reports/api03-20261206T052501081Z/
+
+Tham khảo cấu trúc bug-reports/API01-Bug-Report.md và API02-Bug-Report.md.
+
+Tạo bug-reports/API03-Bug-Report.md.
+
+Đề xuất bốn nhóm bug cần xác minh:
+
+1. BUG-API03-001 — Thiếu Authentication và Authorization khi tạo sản phẩm.
+
+- FR-12, SEC-02, SEC-03.
+- Severity đề xuất High.
+- Evidence dự kiến: TC-031, 032, 033, 034, 040.
+- Xác minh việc thiếu authentication middleware trong handler.
+
+2. BUG-API03-002 — Thiếu validation trường name.
+
+- FR-15.
+- Severity đề xuất Medium.
+- Evidence dự kiến: TC-005, 006, 007.
+
+3. BUG-API03-003 — Thiếu validation trường price.
+
+- FR-15.
+- Severity đề xuất Medium.
+- Evidence dự kiến: TC-017, 018, 019, 020, 022, 038.
+
+4. BUG-API03-004 — Thiếu validation trường category_id.
+
+- FR-15.
+- Severity đề xuất Medium.
+- Evidence dự kiến: TC-024, 025, 026, 027, 039.
+
+TC-036 có nhiều trường không hợp lệ đồng thời, sử dụng làm evidence bổ sung khi phù hợp, không mặc định tạo bug riêng.
+
+Yêu cầu:
+
+- Đối chiếu đủ 20 Test Case ID FAIL để bảo đảm không bỏ sót phát hiện.
+- Xác minh từng nhóm bug và điều chỉnh cách phân nhóm nếu source/evidence không phù hợp.
+- Mỗi bug có Bug ID, Severity, Related Requirement, Test Case IDs, Preconditions, Steps to Reproduce, Expected Result, Actual Result, Root Cause và Evidence.
+- Evidence sử dụng đường dẫn tương đối tới HTML report thực tế.
+- Phân biệt kết quả quan sát runtime và nhận định từ source.
+- Không báo case BLOCKED thành bug SUT.
+- Không suy diễn record đã được tạo hoặc dữ liệu đã thay đổi nếu report không đủ bằng chứng.
+- Không báo lỗi Authorization scheme API03 là bug trùng API01 nếu nguyên nhân gốc khác nhau.
+- Nội dung bằng tiếng Việt, giữ nguyên thuật ngữ kỹ thuật và cấu trúc nhất quán với hai API trước.
+
+Chỉ tạo Bug Report Markdown và cập nhật AI Audit.
+
+Chưa tạo GitHub Issues. Không sửa SUT, Excel, Collection, Runner hoặc report lịch sử. Không chạy lại Newman.
+
+Tuân thủ AGENTS.md, không tạo tài liệu trung gian, không commit hoặc push.
+
+### Output đầy đủ của AI
+
+Đã tạo [API03-Bug-Report.md](bug-reports/API03-Bug-Report.md) với bốn nhóm bug đã đối chiếu:
+
+- BUG-API03-001: thiếu Authentication/Authorization; nguyên nhân trong source là route POST `/api/products` không gắn middleware xác thực. Đây là nguyên nhân khác với lỗi kiểm tra Authorization scheme của API01.
+- BUG-API03-002: thiếu validation `name`.
+- BUG-API03-003: thiếu validation `price`.
+- BUG-API03-004: thiếu validation `category_id`.
+
+Đã đối chiếu đủ 20 Test Case ID FAIL. TC-API03-036 chỉ được dùng làm evidence tổ hợp bổ sung, không quy kết độc lập cho một trường. TC-API03-030 và các case BLOCKED khác không được báo thành bug. Các Actual Result dựa trên Newman report; Root Cause được ghi riêng là nhận định từ source. Riêng TC-API03-039, báo cáo nêu giới hạn rằng readback xác nhận có record mới nhưng không chứng minh đầy đủ giá trị `category_id` đã lưu. 28 liên kết Evidence đều trỏ đến HTML report hiện có.
+
+Không chạy lại Newman, không sửa source, Excel, Collection, Runner hoặc report lịch sử; không tạo GitHub Issues, không commit hoặc push.
+
+## Tương tác mới
+
+### Tên công cụ AI
+
+ChatGPT (Codex)
+
+### Ngày và giờ
+
+2026-12-06 13:53:03 (Asia/Saigon)
+
+### Prompt đầy đủ của sinh viên
+
+Sử dụng bug-reports/API03-Bug-Report.md đã được sinh viên duyệt.
+
+Tạo 4 GitHub Issues mới trên repository HW06-API-Testing, label bug, với tiêu đề:
+
+- [BUG-API03-001] Missing authentication and authorization in product creation
+- [BUG-API03-002] Missing product name validation
+- [BUG-API03-003] Missing product price validation
+- [BUG-API03-004] Missing product category validation
+
+Nội dung từng Issue phải nhất quán với Bug Report đã duyệt, bao gồm Severity, Requirement, Test Case IDs, Preconditions, Steps to Reproduce, Expected Result, Actual Result, Root Cause và Evidence.
+
+Sử dụng URL GitHub đầy đủ cho các HTML evidence.
+
+Không tạo Issue trùng lặp. Không đưa JWT, password hoặc thông tin nhạy cảm lên GitHub.
+
+Sau khi tạo thành công:
+
+- Cập nhật URL của 4 Issues vào API03-Bug-Report.md.
+- Kiểm tra các Issue và đường dẫn evidence.
+- Ghi nhận AI Audit.
+- Trả về URL của 4 Issues để tôi tự chụp và đính kèm screenshot.
+
+Nếu GitHub CLI hoặc kết nối GitHub vẫn lỗi, dừng và báo cáo, không mất thời gian thử nhiều lần.
+
+Không sửa SUT, Excel, Collection, Runner hoặc report lịch sử. Không chạy Newman, không tạo tài liệu trung gian, không commit hoặc push.
+
+### Output đầy đủ của AI
+
+GitHub CLI v2.102.0 có sẵn, nhưng `gh auth status` báo token của tài khoản đang chọn không hợp lệ. Theo yêu cầu, đã dừng mà không thử đăng nhập lại hoặc tạo Issue. Không có Issue nào được tạo, không kiểm tra được Issue trùng lặp hoặc URL evidence trên GitHub; `API03-Bug-Report.md` chưa được cập nhật URL. Cần sinh viên khôi phục kết nối/xác thực GitHub rồi yêu cầu thực hiện lại.
+
+## Tương tác mới
+
+### Tên công cụ AI
+
+ChatGPT (Codex)
+
+### Ngày và giờ
+
+2026-12-06 14:06:27 (Asia/Saigon)
+
+### Prompt đầy đủ của sinh viên
+
+Tôi đã khôi phục xác thực GitHub CLI.
+
+Tiếp tục công việc tạo 4 GitHub Issues cho API03 theo yêu cầu trước đó và nội dung API03-Bug-Report.md đã duyệt.
+
+Kiểm tra trùng lặp, tạo Issues với label bug, cập nhật URL vào Bug Report, kiểm tra Evidence và ghi AI Audit.
+
+Trả về URL của 4 Issues để tôi tự chụp screenshot.
+
+Không tạo thêm tài liệu, không sửa SUT, không chạy Newman, không commit hoặc push.
+
+### Output đầy đủ của AI
+
+`gh auth status` vẫn báo token của tài khoản đang chọn không hợp lệ. Theo yêu cầu, đã dừng và không thử xác thực lại. Không có Issue nào được tạo; chưa kiểm tra được trùng lặp hoặc Evidence trên GitHub; `API03-Bug-Report.md` không thay đổi. Cần xác minh lại trạng thái `gh auth status` trong terminal mà sinh viên đã khôi phục, rồi yêu cầu tiếp tục.
+
+## Tương tác mới
+
+### Tên công cụ AI
+
+ChatGPT (Codex)
+
+### Ngày và giờ
+
+2026-12-06 14:09:43 (Asia/Saigon)
+
+### Prompt đầy đủ của sinh viên
+
+Tôi đã khôi phục xác thực GitHub CLI.
+
+Tiếp tục công việc tạo 4 GitHub Issues cho API03 theo yêu cầu trước đó và nội dung API03-Bug-Report.md đã duyệt.
+
+Kiểm tra trùng lặp, tạo Issues với label bug, cập nhật URL vào Bug Report, kiểm tra Evidence và ghi AI Audit.
+
+Trả về URL của 4 Issues để tôi tự chụp screenshot.
+
+Không tạo thêm tài liệu, không sửa SUT, không chạy Newman, không commit hoặc push.
+
+### Output đầy đủ của AI
+
+Đã kiểm tra `gh auth status` một lần. GitHub CLI tiếp tục báo token của tài khoản đang chọn không hợp lệ. Theo yêu cầu, đã dừng; không kiểm tra trùng lặp, không tạo Issue và không sửa `API03-Bug-Report.md`. Cần khắc phục xác thực GitHub CLI trước khi tiếp tục.
+
+## Tương tác mới
+
+### Tên công cụ AI
+
+ChatGPT (Codex)
+
+### Ngày và giờ
+
+2026-12-06 14:12:46 (Asia/Saigon)
+
+### Prompt đầy đủ của sinh viên
+
+PS E:\KiemThu\HW06> gh auth status                           \\
+github.com\\
+&#x20; ✓ Logged in to github.com account vinhuytran0810-cell (keyring)\\
+&#x20; \\- Active account: true\\
+&#x20; \\- Git operations protocol: https
+tôi chạy trong power shell thành công rồi mà
+
+### Output đầy đủ của AI
+
+PowerShell output do sinh viên cung cấp xác nhận tài khoản `vinhuytran0810-cell` đã đăng nhập qua keyring trong phiên PowerShell đó. Tôi kiểm tra lại `gh auth status` một lần từ môi trường thực thi của mình; môi trường này vẫn báo tài khoản `default` có token không hợp lệ. Do trạng thái xác thực không được chia sẻ giữa hai môi trường, không thể tiếp tục truy vấn repository, kiểm tra trùng lặp hoặc tạo Issues từ phiên lệnh này. Không sửa Bug Report và không tạo Issue nào. Cần chạy các lệnh GitHub CLI trong chính PowerShell đã xác thực hoặc đồng bộ cấu hình/keyring vào môi trường công cụ.
